@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "UAV-EnergyCast: code and results for 'Forecasting Ground Speed as Well as Power for Short-Horizon Energy-Distance Prediction in Multirotor UAVs'"
 type: software
 license: MIT
-version: "v1.0-jint-submission"
+version: "v1.1-jint-submission"
 repository-code: "https://github.com/DucTai810/UAV-EnergyCast"
 authors:
   - family-names: "Tai"

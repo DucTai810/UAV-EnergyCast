@@ -11,11 +11,11 @@ these rules are included because a resource cites them or the reproduction check
 - `UAV-EnergyCast/results/EXP57_generalization/fold_paired_flight_bootstrap.csv`: stored fold comparisons that the reproduction check compares with
 - `UAV-EnergyCast/results/EXP92_premium_ui_performance/premium/superseded_runs.jsonl`: timing rows of the two set-aside runs cited in Online Resource 4, S11
 
-Every other file tracked in the repository folders `UAV-EnergyCast/` and `analysis_v4/` is left out (2107 files; 638 are included). The files left out, by reason:
+Every other file tracked in the repository folders `UAV-EnergyCast/` and `analysis_v4/` is left out (2181 files; 638 are included). The files left out, by reason:
 
 | Reason | Files |
 |---|---|
-| result table not cited by Online Resources 1, 2 and 4 (per-call, per-tick, per-seed, profiling or intermediate) | 471 |
+| result table not cited by Online Resources 1, 2 and 4 (per-call, per-tick, per-seed, profiling or intermediate) | 543 |
 | register or note of the project not cited by the article or an Online Resource | 230 |
 | not cited by the resources (outside the packaged experiments) | 181 |
 | per-run raw record | 172 |
@@ -29,11 +29,11 @@ Every other file tracked in the repository folders `UAV-EnergyCast/` and `analys
 | per-event, per-episode, per-window or per-origin record | 68 |
 | preflight, release, status or report-writing script, not cited by the article or an Online Resource and not read by the reproduction check | 31 |
 | protocol of a study of an earlier stage that the article does not report (not cited by an Online Resource) | 31 |
+| working notes of the analyses after the main analyses (not cited by an Online Resource) | 31 |
 | environment, manifest or checksum record of an earlier stage or release, not cited by an Online Resource | 31 |
-| working notes of the analyses after the main analyses (not cited by an Online Resource) | 30 |
 | test of code of an earlier stage that is not included | 30 |
 | superseded run or trial | 27 |
-| script of the work after the main analyses that writes no file the article or an Online Resource reports (checks, inventories and notes) | 21 |
+| script of the work after the main analyses that writes no file the article or an Online Resource reports (checks, inventories and notes) | 22 |
 | instructions, notes and settings of the project at the top of the repository | 8 |
 | submission draft or internal note | 7 |
 | trial report superseded by CLEAN_ENVIRONMENT_REPRODUCTION_REPORT.md | 2 |
@@ -68,12 +68,14 @@ differs from the repository's file.
 
 | File | Places replaced | SHA-256 in the repository | SHA-256 as packaged |
 |---|---|---|---|
-| `UAV-EnergyCast/scripts/r1/r1_27_author_fact_sheet.py` | 2 | `545886c981480b55d75599fd086eece1c0ff3f1709138e4d0afd5b012d4dcd84` | `a0e06fec4cf917d6055502fb2417474fae77f9d555332e6c9c2f70281fb1c50e` |
+| `UAV-EnergyCast/scripts/r1/r1_27_author_fact_sheet.py` | 2 | `345a1592729a3838d7930ed074a0d640a6f2828b02c0c82fb838acaca032753c` | `369bf16b1c1991cf04065abe2276ae8a62804f6b291f527a94bb53ba5b22e37e` |
 
 Files named by Online Resources 1, 2 and 4 that this archive does not hold:
 
 | File | Reason |
 |---|---|
+| `Paper_JINT_refocused/references.bib` | bibliography file of the article's LaTeX source, not part of the repository folders packaged here; the DOI is printed in the article's list of references and is in `UAV-EnergyCast/results/R1_reference_records_g1b/reference_records.csv` (the records of the article's references), which is included |
+| `UAV-EnergyCast/data/metadata/EXP08_louo_v1/UavG_splits.csv` | split list of the leave-one-UAV-out fold of UavG; besides the flight ID and the split label it holds the scenario, the UAV, the dataset's path and the SHA-256 of each telemetry file of the dataset, and the repository's data/ folder is not tracked; the UAVs that flew each held-out scenario are in `UAV-EnergyCast/results/R1_dataset_facts/amovfly_loso_fold_uavs.csv`, which is included |
 | `UAV-EnergyCast/figures/final/FF_adaptation.pdf` | figure file |
 | `UAV-EnergyCast/figures/final/FF_adaptive_sharing.pdf` | figure file |
 | `UAV-EnergyCast/figures/final/FF_generalization_folds.pdf` | figure file |
@@ -84,7 +86,6 @@ Files named by Online Resources 1, 2 and 4 that this archive does not hold:
 | `UAV-EnergyCast/figures/print_width/PW_comparisons.pdf` | figure file |
 | `UAV-EnergyCast/figures/print_width/PW_local_budget.pdf` | figure file |
 | `UAV-EnergyCast/figures/print_width/PW_range_task_c.pdf` | figure file |
-| `UAV-EnergyCast/manuscript/figures/smart_city_final/figure_manifest.csv` | figure file, screenshot or figure manifest (the figures are printed in the article and Online Resources 1 and 4) |
 | `UAV-EnergyCast/manuscript/figures/smart_city_polished/SC_fig10_mission_evaluation.png` | figure file |
 | `UAV-EnergyCast/manuscript/figures/smart_city_polished/SC_fig9_forecasting_energy.png` | figure file |
 | `UAV-EnergyCast/manuscript/figures/smart_city_polished/SC_figmap_fleet_operations.png` | figure file |

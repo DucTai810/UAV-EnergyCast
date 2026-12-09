@@ -14,12 +14,16 @@ Blocks:
   X   60-s error relative to the MA on the source and on the other dataset's test flights, the values of the article's Fig. 6
       (results/R1_article_figures/fig_C_data.csv).
 
-Writes results/R1_author_pack/{fact_sheet.csv, summary.json} and <AUTHORS_NOTES>/AUTHOR_FACT_SHEET.md. When the fact sheet it computes
-equals the stored fact_sheet.csv, the two result files are left as they are (rule R2) and only the Markdown file is written.
+Writes results/R1_author_pack_final/{fact_sheet.csv, summary.json} and <AUTHORS_NOTES>/AUTHOR_FACT_SHEET.md. When the fact sheet it
+computes equals the stored fact_sheet.csv, the two result files are left as they are (rule R2) and only the Markdown file is
+written. Final directive of 10 Dec 2026, item E: the use column of the validation rows reads "Online Resource 1 only" (it read
+"Online Resource 1 only (answer 2)" before), and the result files go to the new folder R1_author_pack_final; the earlier folder
+results/R1_author_pack is kept as stored (rule R2). Every other cell of the two fact sheets is the same.
 
 Also (answers of 9 Dec 2026 to PHASE_5_ANSWERS_REPORT, item 5): the sentence on how the references were checked, for the AI-use
-statement of Section 5, counted from results/R1_reference_records/reference_records.csv, with the number of the dataset repository
-from the article's .aux file. The README of Online Resource 3 has the same sentence (Paper_JINT_refocused/check_esm3_contents.py).
+statement of Section 5, counted from results/R1_reference_records_g1b/reference_records.csv (the records of the article's 67
+works, which the README of Online Resource 3 also reads; the earlier R1_reference_records lacks the four works added at stop G),
+with the number of the dataset repository from the article's .aux file. The README of Online Resource 3 has the same sentence (Paper_JINT_refocused/check_esm3_contents.py).
 Run: .venv-final-clean/Scripts/python.exe -E -s -X utf8 scripts/r1/r1_27_author_fact_sheet.py
 """
 from __future__ import annotations
@@ -32,7 +36,8 @@ import pandas as pd
 
 PROJECT = Path(__file__).resolve().parents[2]
 RES = PROJECT / "results"
-OUT = RES / "R1_author_pack"
+OUT = RES / "R1_author_pack_final"
+EARLIER = RES / "R1_author_pack" / "fact_sheet.csv"     # kept as stored; the new sheet differs only in the use column
 DOC = PROJECT / "<AUTHORS_NOTES>" / "AUTHOR_FACT_SHEET.md"
 FACTS = RES / "R1_phase4_facts" / "facts.csv"
 F1 = RES / "R1_headline_family" / "family_F1.csv"
@@ -41,7 +46,7 @@ ALLH = RES / "final_phase" / "all_horizon_results.csv"
 KIN = RES / "R1_baselines" / "kinematic" / "metrics_all_horizons.csv"
 PATCH = RES / "R1_baselines" / "transformer" / "metrics_all_horizons.csv"
 FIGC = RES / "R1_article_figures" / "fig_C_data.csv"
-REFS = RES / "R1_reference_records" / "reference_records.csv"
+REFS = RES / "R1_reference_records_g1b" / "reference_records.csv"
 AUX = PROJECT.parent / "Paper_JINT_refocused" / "uav_energycast_jint_refocused.aux"
 
 
@@ -100,7 +105,7 @@ def block_c() -> list[dict]:
     f = pd.read_csv(FACTS)
     rows = []
     for r in f.itertuples():
-        use = "Online Resource 1 only (answer 2)" if "-validation-" in r.id else "article"
+        use = "Online Resource 1 only" if "-validation-" in r.id else "article"
         adj = "Holm, family F1" if r.id in ("C1-H5", "C1-H6", "C3-H7", "C3-H8", "C3-H10") else "not adjusted"
         rows.append(dict(block="C", id=r.id, statement=r.statement, value=r.value, unit=r.unit, ci_low=r.ci_low, ci_high=r.ci_high,
                          flights="" if pd.isna(r.n_units) else f"{int(r.n_units)} {kind(r)}", adjustment=adj, use=use, source_file=r.source_file, selector=r.selector))
@@ -185,11 +190,14 @@ def main() -> None:
             fs[(fs.block == "A") & fs.id.str.startswith(f"A-{d[:5]}")].flights.nunique() == 1 for d in DIRS),
     }
     assert all(checks.values()), checks
-    OUT.mkdir(parents=True, exist_ok=True)
     csv_text = fs.to_csv(index=False, lineterminator="\n")
+    # item E of 10 Dec 2026: against the earlier sheet, only the wording of the use column of the validation rows changes
+    old = EARLIER.read_text(encoding="utf-8").replace("Online Resource 1 only (answer 2)", "Online Resource 1 only")
+    assert old == csv_text, "the fact sheet differs from the earlier one beyond the use column"
+    OUT.mkdir(parents=True, exist_ok=True)
     stored = OUT / "fact_sheet.csv"
     if stored.exists() and stored.read_text(encoding="utf-8") == csv_text:
-        print("fact sheet unchanged: results/R1_author_pack is left as stored")
+        print(f"fact sheet unchanged: {rel(OUT)} is left as stored")
     else:
         stored.write_text(csv_text, encoding="utf-8", newline="\n")
         (OUT / "summary.json").write_text(json.dumps(dict(
@@ -201,7 +209,7 @@ def main() -> None:
             "X": "60-s error relative to the MA, source and other dataset (article Fig. 6)"}
     md = ["# R1 fact sheet for the author-written sections (WP4.6)", "",
           "Generated by `scripts/r1/r1_27_author_fact_sheet.py` from stored result files; do not edit by hand. The same rows, at full "
-          "precision, are in `results/R1_author_pack/fact_sheet.csv`. Intervals are flight-bootstrap 95 % CIs (missions: clustered by "
+          f"precision, are in `{rel(OUT)}/fact_sheet.csv`. Intervals are flight-bootstrap 95 % CIs (missions: clustered by "
           "flight); \"not adjusted\" means not adjusted for multiplicity. Rows marked \"Online Resource 1 only\" are not to be quoted "
           "in the article (checkpoint E, answer 2).", ""]
     for b in ("C", "H", "A", "X"):
@@ -213,7 +221,7 @@ def main() -> None:
                       f"`{r.source_file}` ({r.selector}) |")
         md.append("")
     md += ["## How the references were checked (for the AI-use statement, Section 5)", "",
-           "Read from `results/R1_reference_records/reference_records.csv` (columns doi, registry and status; every assertion "
+           f"Read from `{rel(REFS)}` (columns doi, registry and status; every assertion "
            "of the sentence is checked when it is written); the number of the dataset repository is read from the article's .aux "
            "file. The README of Online Resource 3 has the same sentence.", "",
            f"> {reference_sentence()}", ""]

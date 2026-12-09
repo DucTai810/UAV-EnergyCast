@@ -2,7 +2,7 @@
   "title": "UAV-EnergyCast: code and results for 'Forecasting Ground Speed as Well as Power for Short-Horizon Energy-Distance Prediction in Multirotor UAVs'",
   "upload_type": "software",
   "license": "MIT",
-  "version": "v1.0-jint-submission",
+  "version": "v1.1-jint-submission",
   "keywords": [
     "UAV power forecasting",
     "Multi-horizon forecasting",
