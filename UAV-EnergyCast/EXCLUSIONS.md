@@ -11,11 +11,11 @@ these rules are included because a resource cites them or the reproduction check
 - `UAV-EnergyCast/results/EXP57_generalization/fold_paired_flight_bootstrap.csv`: stored fold comparisons that the reproduction check compares with
 - `UAV-EnergyCast/results/EXP92_premium_ui_performance/premium/superseded_runs.jsonl`: timing rows of the two set-aside runs cited in Online Resource 4, S11
 
-Every other file tracked in the repository folders `UAV-EnergyCast/` and `analysis_v4/` is left out (2193 files; 654 are included). The files left out, by reason:
+Every other file tracked in the repository folders `UAV-EnergyCast/` and `analysis_v4/` is left out (2220 files; 654 are included). The files left out, by reason:
 
 | Reason | Files |
 |---|---|
-| result table not cited by Online Resources 1, 2 and 4 (per-call, per-tick, per-seed, profiling or intermediate) | 568 |
+| result table not cited by Online Resources 1, 2 and 4 (per-call, per-tick, per-seed, profiling or intermediate) | 595 |
 | register or note of the project not cited by the article or an Online Resource | 230 |
 | not cited by the resources (outside the packaged experiments) | 181 |
 | per-run raw record | 172 |
@@ -76,6 +76,7 @@ Files named by Online Resources 1, 2 and 4 that this archive does not hold:
 |---|---|
 | `Paper_JINT_refocused/references.bib` | bibliography file of the article's LaTeX source, not part of the repository folders packaged here; the DOI is printed in the article's list of references and is in `UAV-EnergyCast/results/R1_reference_records_g1b/reference_records.csv` (the records of the article's references), which is included |
 | `UAV-EnergyCast/data/metadata/EXP08_louo_v1/UavG_splits.csv` | split list of the leave-one-UAV-out fold of UavG; besides the flight ID and the split label it holds the scenario, the UAV, the dataset's path and the SHA-256 of each telemetry file of the dataset, and the repository's data/ folder is not tracked; the UAVs that flew each held-out scenario are in `UAV-EnergyCast/results/R1_dataset_facts/amovfly_loso_fold_uavs.csv`, which is included |
+| `UAV-EnergyCast/data/metadata/flight_splits.csv` | split list of the 271 AMOVFLY flights; besides the flight ID and the split label it holds the scenario, the UAV, the dataset's path and the SHA-256 of each telemetry file of the dataset, and the repository's data/ folder is not tracked; the 271 flight IDs with the same split labels are in `UAV-EnergyCast/results/EXP51_motion_audit/flight_motion_statistics.csv` (columns flight_id, split), which is included |
 | `UAV-EnergyCast/figures/final/FF_adaptation.pdf` | figure file |
 | `UAV-EnergyCast/figures/final/FF_adaptive_sharing.pdf` | figure file |
 | `UAV-EnergyCast/figures/final/FF_generalization_folds.pdf` | figure file |

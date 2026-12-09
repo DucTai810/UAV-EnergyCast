@@ -4,7 +4,7 @@ Article: Forecasting Ground Speed as Well as Power for Short-Horizon Energy–Di
 Journal: Journal of Intelligent & Robotic Systems
 Authors: Hoang Duc Tai, Phan Tan Nhat Truong, Quach The Duong, Thu Le (FPT University, Ho Chi Minh City, Vietnam)
 Corresponding author: Hoang Duc Tai, ductaiph810@gmail.com
-Repository: https://github.com/DucTai810/UAV-EnergyCast, tag v1.2-jint-submission (archived on Zenodo; DOI in the article)
+Repository: https://github.com/DucTai810/UAV-EnergyCast, tag v1.3-jint-submission (archived on Zenodo; DOI in the article)
 
 This archive has the layout of the authors' repository (https://github.com/DucTai810/UAV-EnergyCast): the project folder `UAV-EnergyCast/` and, in
 `analysis_v4/`, the motivating diagnostic of the article's introduction. Paths printed under the tables of Online Resources 1

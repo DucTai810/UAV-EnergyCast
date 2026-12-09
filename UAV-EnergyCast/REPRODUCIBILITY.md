@@ -20,4 +20,4 @@ What needs the datasets: every training, forecast, range, uncertainty and missio
 `scripts/final`, `scripts/smart_city`); the protocols in `configs/` give the inputs, seeds and decision rules, and the result
 files record the SHA-256 of their inputs.
 
-Repository commit of this archive: 602da731b004474181555db2ac1150d8c781d910
+Repository commit of this archive: 81ea1fda5e170210b093aab163c0aea41b5f73c9
