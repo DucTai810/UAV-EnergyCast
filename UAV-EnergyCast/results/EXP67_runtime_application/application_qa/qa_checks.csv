@@ -1,0 +1,102 @@
+check,passed,detail
+fleet size 20 shown (cards and table rows),True,20
+fleet and detail share the update origin,True,"(159, 159, 159)"
+page equals service: V4 constant speed energy/distance at 1-60 s,True,"[0.0579, 0.3175, 0.6604, 2.0106, 4.0478]"
+page equals service: Statistical energy/distance at 1-60 s,True,"[0.0685, 0.3426, 0.6852, 2.0557, 4.1114]"
+page equals service: Independent neural energy/distance at 1-60 s,True,"[0.06, 0.3236, 0.6642, 2.0015, 4.0105]"
+page equals service: Joint CEM-Net energy/distance at 1-60 s,True,"[0.0585, 0.3196, 0.6604, 1.9847, 3.9866]"
+page equals service: V5 method (Gate E arm) energy/distance at 1-60 s,True,"[0.06, 0.3236, 0.6642, 2.0015, 4.0105]"
+page equals service: V6 candidate (ACEM_G) energy/distance at 1-60 s,True,"[0.0589, 0.3191, 0.6673, 2.006, 4.0199]"
+page equals service: V6 adaptive policy (A4_regime_rule) energy/distance at 1-60 s,True,"[0.0589, 0.3191, 0.6673, 2.006, 4.0199]"
+page equals service: Constant power & speed energy/distance at 1-60 s,True,"[0.061, 0.3049, 0.6099, 1.8297, 3.6594]"
+"page fleet equals service fleet (20 agents: forecasts, remaining energy, energy state, proxy regime)",True,
+fleet table shows the service's remaining energy and energy state,True,"[['V-01\nUavG_P0A10VarS6_2', 'accelerating', '220 W', '5.85 m/s', '243 W', '5.85 m/s', '13.46 Wh', 'nominal', 'none', '218 m']]"
+displayed recorded history ends at the origin (no future values),True,"(40, 159)"
+displayed recorded power equals the recording at the same seconds,True,
+matured errors only from forecasts whose outcome time <= origin,True,"[{'horizon_s': 1, 'issued_at_s': 158, 'recorded_energy_wh': 0.061, 'recorded_distance_m': 5.8541, 'V4 constant speed': {'energy_error_wh': 0.0035, 'distance_error_m': -0.356}, 'Statistical': {'energy_error_wh': 0.0073, 'distance_error_m': -2.3398}, 'Independent neural': {'energy_error_wh': 0.0047, 'distance_error_m': -0.1221}, 'Joint CEM-Net': {'energy_error_wh': 0.0039, 'distance_error_m': -0.136"
+proxy-regime timeline ends at the origin,True,"(40, 159)"
+forecast issued at the origin,True,159
+V6 gate decisions equal the result files (read independently),True,"{'V6-B': ('PARTIAL', 'PARTIAL'), 'V6-C': ('PASS', 'PASS'), 'V6-D': ('PARTIAL', 'PARTIAL'), 'V6-E': ('PARTIAL', 'PARTIAL'), 'V6-F': ('FAIL', 'FAIL'), 'V6-G': ('FAIL', 'FAIL'), 'V6-H': ('FAIL', 'FAIL'), 'V6-I': ('FAIL', 'FAIL')}"
+gate strip shows every V6 gate decision,True,"V6-B: PARTIAL
+V6-C: PASS
+V6-D: PARTIAL
+V6-E: PARTIAL
+V6-F: FAIL
+V6-G: FAIL
+V6-H: FAIL
+V6-I: FAIL
+V6-J: PASS
+V6-K: PASS
+V5-H: FAIL
+Default: V4 constant speed"
+gate-derived default method (V4 constant speed) is the application default,True,"('V4 constant speed', 'V4 constant speed')"
+default shown in the gate strip,True,"AL
+V6-E: PARTIAL
+V6-F: FAIL
+V6-G: FAIL
+V6-H: FAIL
+V6-I: FAIL
+V6-J: PASS
+V6-K: PASS
+V5-H: FAIL
+Default: V4 constant speed"
+exactly one method has status default,True,"{'V4 constant speed': 'default', 'Statistical': 'reference', 'Independent neural': 'experimental', 'Joint CEM-Net': 'failed candidate', 'V5 method (Gate E arm)': 'experimental', 'V6 candidate (ACEM_G)': 'experimental', 'V6 adaptive policy (A4_regime_rule)': 'not advanced', 'Constant power & speed': 'reference'}"
+V6 methods are not the default while V6-F/V6-I do not pass,True,"{'V4 constant speed': 'default', 'Statistical': 'reference', 'Independent neural': 'experimental', 'Joint CEM-Net': 'failed candidate', 'V5 method (Gate E arm)': 'experimental', 'V6 candidate (ACEM_G)': 'experimental', 'V6 adaptive policy (A4_regime_rule)': 'not advanced', 'Constant power & speed': 'reference'}"
+each forecast method carries its gate status and provenance,True,
+v6power: no method is labelled best,True,
+v6power: provenance chips and legend present,True,25
+"power view: energy table equals the service's forecasts and statuses (every method, 1-60 s)",True,"[['V4 constant speed', 'default FCST', 'EXP19_frozen / Observed', '0.0579 Wh', '0.3175 Wh', '0.6604 Wh', '2.0106 Wh', '4.0478 Wh'], ['Statistical', 'reference FCST', 'SelectedMA_power / SelectedMA_speed', '0.0685 Wh', '0.3426 Wh', '0.6852 Wh', '2.0557 Wh', '4.1114 Wh']]"
+power chart rendered,True,
+v6motion: no method is labelled best,True,
+v6motion: provenance chips and legend present,True,25
+motion view: path-length table equals the service's forecasts,True,"[['V4 constant speed', 'default FCST', 'EXP19_frozen / Observed', '5.9 m', '29.3 m', '58.5 m', '175.6 m', '351.2 m'], ['Statistical', 'reference FCST', 'SelectedMA_power / SelectedMA_speed', '3.6 m', '18.2 m', '36.4 m', '109.1 m', '218.3 m']]"
+v6regime: no method is labelled best,True,
+v6regime: provenance chips and legend present,True,25
+"regime view labelled as proxy regime, not an autopilot flight mode",True,"UAV-ENERGYCAST / OPERATIONS
+
+Flight Regime (proxy)
+ACTUAL MODEL INFERENCE
+V6 RESEARCH METHODS · GATE-LABELLED
+TELEMETRY REPLAY
+Dataset
+AMOVFLY
+M100D
+Selected recording (detail charts)
+V-01 · UavG_P0A1"
+regime view shows the service's proxy regime,True,accelerating
+v6compare: no method is labelled best,True,
+v6compare: provenance chips and legend present,True,18
+comparison view lists every method with its gate status,True,"[['V4 constant speed', 'V4 forecasting reference', 'default FCST', '4.048 Wh', '351 m', '0.071 Wh (n=10)', '13.7 m (n=11)', '81.4 m (n=10)', 'frozen V4 EXP19 power with constant recorded ground speed'], ['Statistical', 'Moving-average baseline', 'reference FCST', '4.111 Wh', '218 m', '0.068 Wh (n=10)', '1.4 m (n=11)', '43.8 m (n=10)', 'source-selected moving-average power and speed']]"
+comparison view states no ranking,True,
+v6range: no method is labelled best,True,
+v6range: provenance chips and legend present,True,47
+one range card per method,True,8
+extrapolation labelled not validated beyond 60 s,True,
+no range interval shown as validated (V6-G not PASS),True,
+simulated budget labelled simulated,True,
+v6reliability: no method is labelled best,True,
+v6reliability: provenance chips and legend present,True,17
+reliability flags labelled uncalibrated,True,
+EXP19 interval table equals the service,True,"[['+1 s', '0.0491 Wh', '0.0579 Wh', '0.0657 Wh']]"
+v6missions: no method is labelled best,True,
+v6missions: provenance chips and legend present,True,20
+"user mission: every feasible candidate ranked, each FEASIBLE (infeasible UAVs are not ranked)",True,"(9, 9)"
+allocation table equals the service ranking,True,"[['1', 'V-10', 'feasible', '15 s', '1.155 + 1.497 + 2.861 Wh', '5.513 Wh', '2.00 Wh', '1.271 Wh', 'EXTRAP'], ['2', 'V-13', 'feasible', '22 s', '1.068 + 0.964 + 0.949 Wh', '2.980 Wh', '2.00 Wh', '8.013 Wh', 'EXTRAP']]"
+mission labelled advisory/simulated,True,
+v6rth: no method is labelled best,True,
+v6rth: provenance chips and legend present,True,26
+Return-to-Home table equals the service margins (20 UAVs),True,"[['V-01', 'S-CENTRAL', '282 m', '48 s', '3.255 Wh', '8.206 Wh', 'feasible']]"
+v6charging: no method is labelled best,True,
+v6charging: provenance chips and legend present,True,13
+charging table lists 20 UAVs,True,20
+event export and frame export offered,True,
+v6perf: no method is labelled best,True,
+v6perf: provenance chips and legend present,True,10
+performance view shows live session freshness,True,
+performance view shows the measured V6-J / V6-K decisions,True,
+pipeline latency not presented as browser latency,True,
+"timeline seek back: page equals service at the earlier origin; history, matured errors and fleet end there",True,119
+seek forward again restores identical forecasts (stored forecasts are immutable),True,159
+an experimental planning method is labelled experimental with a banner,True,experimental
+"CSV export carries method status, provenance and proxy regime for every method and horizon",True,40
+no console or page errors,True,[]

@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-05T04:24:40+00:00",
+  "rule": "technical readiness (complete manuscript, verified claims, JINT formatting checked against the official guidelines, data-rights statement) is reported separately. The gate is BLOCKED while any author-controlled item (authors, affiliations, contributions, funding, competing interests, approvals, AI-use disclosure wording, final approval) is unconfirmed; PASS only when all are confirmed by the authors and the technical items are complete; FAIL if a technical item is missing.",
+  "technical": {
+    "final_build": true,
+    "no_pending_keys": true,
+    "claims_hold": true,
+    "jint_checklist": true,
+    "data_rights_statement": true
+  },
+  "author_controlled_unconfirmed": [
+    "author names and affiliations",
+    "corresponding author",
+    "author contributions (CRediT)",
+    "funding",
+    "competing interests",
+    "ethics/institutional requirements",
+    "AI-use disclosure wording",
+    "dataset reuse rights (AMOVFLY, M100D)",
+    "conference-extension reuse permission",
+    "code/data release (DOI, licence)",
+    "final approval by all authors"
+  ],
+  "todo_markers_in_manuscript": 16,
+  "V6_N": "BLOCKED",
+  "note": "BLOCKED never authorises submission; submission, publication and payment need the authors' explicit approval"
+}

@@ -1,0 +1,27 @@
+{
+ "written": "2026-12-08T15:31:53+00:00",
+ "rows": 187,
+ "rows_per_block": {
+  "A": 38,
+  "C": 83,
+  "H": 18,
+  "X": 48
+ },
+ "checks": {
+  "phase4_facts_checks_hold": true,
+  "family_F1_has_10": true,
+  "family_F2_has_8": true,
+  "table3_cells": true,
+  "one_flight_count_per_training_dataset_in_table3": true
+ },
+ "all_checks_hold": true,
+ "inputs": [
+  "results/R1_phase4_facts/facts.csv",
+  "results/R1_headline_family/family_F1.csv",
+  "results/R1_headline_family/family_F2_folds.csv",
+  "results/final_phase/all_horizon_results.csv",
+  "results/R1_baselines/kinematic/metrics_all_horizons.csv",
+  "results/R1_baselines/transformer/metrics_all_horizons.csv",
+  "results/R1_article_figures/fig_C_data.csv"
+ ]
+}

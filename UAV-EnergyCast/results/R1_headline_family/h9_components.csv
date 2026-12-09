@@ -1,0 +1,3 @@
+id,split,unit,n_units,candidate,reference,candidate_mean,reference_mean,difference,ci_low,ci_high,relative,p_perm,p_boot_stored,ci_source
+H9a,source_test,flight,41,ACEM-Net,Source-selected MA,0.1613904464181107,0.23527092304720876,-0.07388047662909804,-0.1034873444450101,-0.0434694137400362,-0.3140229811325788,4.999750012499375e-05,,final_phase all_horizon_paired_vs_ma.csv
+H9b,source_test,flight,27,ACEM-Net,Source-selected MA,0.4980792671325029,0.7264567192586251,-0.22837745212612215,-0.3216394417475933,-0.1399282198274101,-0.3143717252132921,4.999750012499375e-05,,final_phase all_horizon_paired_vs_ma.csv

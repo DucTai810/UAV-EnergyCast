@@ -1,0 +1,317 @@
+{
+ "created_utc": "2026-12-08T07:12:34+00:00",
+ "written_by": "UAV-EnergyCast/scripts/r1/r1_16_scientific_register.py",
+ "source": "UAV-EnergyCast/results/final_phase/final_gate_registry.json",
+ "source_sha256": "6c693e416a946522e2e95f0f5972eece16538f54798212f326ac47ef9fd50a37",
+ "integrity_finding": "UAV-EnergyCast/results/R1_integrity_check/integrity_finding.json",
+ "integrity_finding_sha256": "4e9da28ace92aecc3ae2a99fab4a0f66d3cf640957c378d7fc73a439592a8682",
+ "note": "Pre-specified scientific decisions of the final decision register, copied field by field from the source file. The full register, including the entries left out here, is kept unchanged in the project repository.",
+ "decisions_of_final_studies": {
+  "EXP70": "FAIL",
+  "EXP71": "PASS",
+  "EXP72": "FAIL",
+  "EXP73": "PARTIAL",
+  "EXP74": "PASS"
+ },
+ "entries": [
+  {
+   "id": "FG01",
+   "name": "Historical integrity and corrections",
+   "decision": "FAIL",
+   "rationale": "1 files of the inventory of earlier artifacts changed and 0 are missing (listed in the register inputs).",
+   "rule": "FAIL if any file of the initial manifest is missing or has a different SHA-256. Otherwise PASS if every correction-register item classified 'unresolved' is resolved in the final article (no '???' in its bibliography, no \\todo in its source) and every claim check of the final build holds; PARTIAL if an item still needs an author decision.",
+   "evidence": [
+    "UAV-EnergyCast/reproducibility/final_research_phase_initial_manifest.json",
+    "results/EXP69_final_preflight_audit/correction_register.csv",
+    "results/EXP69_final_preflight_audit/correction_register_addendum.csv",
+    "Paper_JINT_final/uav_energycast_jint_final.bbl",
+    "Paper_JINT_final/claim_checks.csv"
+   ],
+   "original_criteria": [
+    "EXP69 initial manifest and correction register"
+   ],
+   "inputs": {
+    "correction_items": 35,
+    "unresolved_items": [
+     "CR_G_todo_article_category"
+    ],
+    "bibliography_question_marks": 0,
+    "todo_lines": 0,
+    "author_confirmation_markers": 11,
+    "claim_checks": 218,
+    "claim_checks_failed": 0,
+    "manifest": {
+     "files": 6631,
+     "missing": [],
+     "changed": [
+      "UAV-EnergyCast/src/energycast_final/common.py"
+     ],
+     "n_missing": 0,
+     "n_changed": 1
+    }
+   },
+   "rationale_revision": "One code file (src/energycast_final/common.py) changed 8.4 min after the inventory; the change affected only how file paths are displayed, and no reported number depends on it.",
+   "rationale_revision_source": "UAV-EnergyCast/results/R1_integrity_check/integrity_finding.json"
+  },
+  {
+   "id": "FG02",
+   "name": "Residual learning",
+   "decision": "FAIL",
+   "rationale": "No residual configuration met its criterion on source validation for any target or training dataset; against the historical single-task models the 60-s error changed by -2.4% to +5.7%. No residual configuration is promoted, and the shared, adaptive and shrinkage follow-ups were not run.",
+   "rule": "The frozen decision of the residual anchoring study (FINAL-R). FAIL is a no-go: no residual configuration is promoted and its conditional follow-ups are not run.",
+   "evidence": [
+    "results/EXP70_residual_forecasting/gate_R.json"
+   ],
+   "original_criteria": [
+    "EXP70 FINAL-R (gate_R.json decision)"
+   ],
+   "inputs": {
+    "decision": "FAIL",
+    "advancing": [],
+    "relative_change_range": [
+     -0.02442775547717802,
+     0.05691905573422711
+    ]
+   }
+  },
+  {
+   "id": "FG03",
+   "name": "Energy accuracy preservation",
+   "decision": "PASS",
+   "rationale": "Candidates that passed their own criterion, checked on source validation against the frozen power tolerance (five-horizon mean within 2% and endpoint power within 5% of the historical model): history 60 s for power trained on AMOVFLY: five-horizon energy MAE -8.7% vs the historical model, endpoint power -3.9%, tolerance held; history 90 s for power trained on M100D: five-horizon energy MAE -18.6% vs the historical model, endpoint power -7.8%, tolerance held; history 60 s for speed trained on M100D: five-horizon path-length MAE -67.1% vs the historical model (speed: no power tolerance).",
+   "rule": "Applies to a final-phase mechanism that is promoted to a default. PASS if every promoted mechanism keeps the power tolerance frozen with the residual protocol (five-horizon mean within 2% and endpoint power within 5% of the historical model on source validation); FAIL otherwise; NOT_APPLICABLE if no mechanism is promoted (the historical defaults are unchanged). The per-candidate tolerance results are reported in the rationale either way.",
+   "evidence": [
+    "results/EXP70_residual_forecasting/gate_R.json",
+    "results/EXP71_temporal_context/gate_T.json",
+    "results/EXP72_multi_domain/gate_M.json",
+    "results/EXP73_online_adaptation/gate_O.json"
+   ],
+   "original_criteria": [
+    "EXP70 FINAL-R criterion R3 and the five-horizon tolerance"
+   ],
+   "inputs": {
+    "promotion_check": "results/final_phase/promotion_check.json",
+    "promoted": [
+     "history length|AMOVFLY_to_M100D|power_w|history 60 s",
+     "history length|M100D_to_AMOVFLY|power_w|history 90 s",
+     "history length|M100D_to_AMOVFLY|hspeed_mps|history 60 s"
+    ]
+   }
+  },
+  {
+   "id": "FG04",
+   "name": "Multi-domain and temporal-context benefit",
+   "decision": "PARTIAL",
+   "rationale": "History length: the criterion passed (a longer history helped on source validation for AMOVFLY and M100D); the multiscale follow-up was not triggered. Pooled training on both datasets: the criterion failed; it benefited the validation flights of neither dataset. Pooled training sees both datasets in training, so it is not a transfer test.",
+   "rule": "Combine the frozen decisions FINAL-T and FINAL-M. Pooled training is not a transfer test (both datasets are seen in training); its scope is stated in the rationale.",
+   "evidence": [
+    "results/EXP71_temporal_context/gate_T.json",
+    "results/EXP72_multi_domain/gate_M.json"
+   ],
+   "original_criteria": [
+    "EXP71 FINAL-T (gate_T.json decision)",
+    "EXP72 FINAL-M (gate_M.json decision)"
+   ],
+   "inputs": {
+    "history_length": "PASS",
+    "pooled_training": "FAIL",
+    "history_benefit": {
+     "AMOVFLY_to_M100D": true,
+     "M100D_to_AMOVFLY": true
+    },
+    "pooled_benefit": {
+     "AMOVFLY": [],
+     "M100D": []
+    }
+   }
+  },
+  {
+   "id": "FG05",
+   "name": "Online adaptation",
+   "decision": "PARTIAL",
+   "rationale": "Prequential bias correction from matured errors only; causality tests passed and the overhead was 0.031 ms per update. The criterion on source calibration was met only for ACEM-Net speed trained on AMOVFLY; for every other base model and target the correction raised the error. Any claim is restricted to that model, target and training dataset, after feedback has matured.",
+   "rule": "The frozen decision FINAL-O, provided its causality tests passed and its overhead met the latency bound; FAIL if a causality test failed. A PARTIAL restricts any claim to the base model, target and training dataset that met the criterion, and to the regime after matured feedback.",
+   "evidence": [
+    "results/EXP73_online_adaptation/gate_O.json"
+   ],
+   "original_criteria": [
+    "EXP73 FINAL-O (gate_O.json decision)"
+   ],
+   "inputs": {
+    "decision": "PARTIAL",
+    "passing": [
+     "ACEM_G hspeed_mps trained on AMOVFLY"
+    ],
+    "latency_ok": true,
+    "causality_tests": {
+     "module": "tests/final/test_online.py",
+     "returncode": 0,
+     "summary": "---------------------------------------------------------------------- / Ran 6 tests in 0.155s / OK"
+    }
+   }
+  },
+  {
+   "id": "FG06",
+   "name": "Conditional range",
+   "decision": "PASS",
+   "rationale": "Local energy-budget distance (allowance declared at the origin): the criterion passed on source validation; trained on AMOVFLY: the independent energy-motion method, the Residual TCN; trained on M100D: the independent energy-motion method, the Residual TCN, each at least 5% better than the moving average without a higher optimistic error. This is an engineering advancement on source validation, not cross-dataset or independent confirmation: trained on M100D, every learned method was much less accurate than the moving average on AMOVFLY test flights. Earlier threshold-distance criteria: passed (energy-motion method against constant speed) and failed (adaptive range policy).",
+   "rule": "The frozen decision FINAL-C of the local energy-budget distance (the estimand of this phase, with its optimism check). The earlier threshold-distance decisions are reported in the rationale and are not re-decided.",
+   "evidence": [
+    "results/EXP74_local_budget_range/gate_C.json",
+    "results/EXP55_trajectory_range/gate_E.json",
+    "results/EXP63_adaptive_range/gate_F.json"
+   ],
+   "original_criteria": [
+    "EXP74 FINAL-C (gate_C.json decision)",
+    "EXP55 Gate E (V5)",
+    "EXP63 Gate V6-F"
+   ],
+   "inputs": {
+    "decision": "PASS",
+    "passing": {
+     "AMOVFLY": [
+      "D_plus_L",
+      "RES_local"
+     ],
+     "M100D": [
+      "D_plus_L",
+      "RES_local"
+     ]
+    },
+    "threshold_distance_earlier": "PASS",
+    "adaptive_range_policy": "FAIL"
+   }
+  },
+  {
+   "id": "FG07",
+   "name": "Uncertainty",
+   "decision": "PARTIAL",
+   "rationale": "Frozen interval criteria: the criterion of the first uncertainty study was partly met and that of the joint-uncertainty study failed. Local-budget intervals (descriptive, no frozen criterion): 90% coverage of the independent energy-motion method on source validation 0.927 and 0.926, on the other dataset's test flights 0.630 and 0.805; the 95% level was unavailable with the calibration flights of M100D.",
+   "rule": "Combine the frozen interval decisions of the earlier uncertainty studies. The local-budget intervals have no frozen criterion and are reported descriptively (coverage, width, availability of each level, calibration flights).",
+   "evidence": [
+    "results/EXP56_joint_uncertainty/gate_F.json",
+    "results/EXP64_joint_uncertainty/gate_G.json",
+    "results/EXP74_local_budget_range/uncertainty_primary.csv"
+   ],
+   "original_criteria": [
+    "EXP56 Gate F (V5)",
+    "EXP64 Gate V6-G",
+    "EXP74 intervals (descriptive)"
+   ],
+   "inputs": {
+    "first_study": "PARTIAL",
+    "joint_study": "FAIL"
+   }
+  },
+  {
+   "id": "FG08",
+   "name": "External validation",
+   "decision": "FAIL",
+   "rationale": "KIOS 2024 under its frozen protocol, evaluated once (11 flights in 6 recording chains): the protocol was valid and the hypothesis was not supported (criterion failed). KIOS 2023 was not evaluable under its frozen protocol and is exploratory. No cohort of the development datasets is called independent.",
+   "rule": "The decision of the frozen external protocol on KIOS 2024 (evaluated once). KIOS 2023 was not evaluable under its frozen protocol and is exploratory. Both are reported; no other cohort is called independent.",
+   "evidence": [
+    "results/EXP65_independent_validation/independent_results.json",
+    "results/EXP57_generalization/independent/independent_results.json"
+   ],
+   "original_criteria": [
+    "EXP65 Gate V6-H (KIOS 2024)",
+    "EXP57 KIOS 2023 confirmatory status and Amendment 1"
+   ],
+   "inputs": {
+    "kios2024": "FAIL",
+    "kios2023": "NOT_EVALUABLE"
+   }
+  },
+  {
+   "id": "FG09",
+   "name": "Decision utility",
+   "decision": "FAIL",
+   "rationale": "Frozen mission criteria: the criterion of the first simulation failed and that of the second failed. In the primary scenario each policy received 648 requests; truth-evaluable assignments per policy ranged from 35 to 171, so violation rates rest on small denominators. No forecasting policy is reported as reducing violations.",
+   "rule": "Combine the frozen mission decisions. The denominator audit is descriptive; it changes no decision.",
+   "evidence": [
+    "results/EXP58_mission_decisions/gate_H.json",
+    "results/EXP66_robust_mission_decisions/gate_I.json",
+    "results/EXP75_mission_audit/violation_estimators.csv"
+   ],
+   "original_criteria": [
+    "EXP58 Gate H (V5)",
+    "EXP66 Gate V6-I",
+    "EXP75 denominator audit"
+   ],
+   "inputs": {
+    "first": "FAIL",
+    "second": "FAIL",
+    "requests": 648,
+    "evaluable": {
+     "CurrentPower_ConstantSpeed": 45,
+     "HighestBattery": 153,
+     "Independent": 46,
+     "Joint_CEM_Net": 42,
+     "MovingAverage": 35,
+     "Nearest": 171,
+     "Random": 162,
+     "V4_frozen": 44,
+     "V5_method": 43,
+     "V6_adaptive": 39,
+     "V6_forecasting": 39
+    }
+   }
+  },
+  {
+   "id": "FG10",
+   "name": "CPU and interactive application",
+   "decision": "PASS",
+   "rationale": "Frozen runtime criteria: first prototype passed; pipeline deadline passed; browser freshness passed (one laptop processor, 20 virtual UAVs at 1 Hz). Model latency of every final candidate is recorded. The application default is unchanged, so the application was not re-benchmarked.",
+   "rule": "Combine the frozen runtime decisions (first prototype; pipeline and browser criteria of the second). BLOCKED until the final-candidate latency file exists. The application is re-benchmarked only if a final-phase method becomes its default.",
+   "evidence": [
+    "results/EXP59_cpu_application/gate_I.json",
+    "results/EXP67_runtime_application/gate_JK.json",
+    "results/EXP76_runtime_and_synthesis/model_latency.csv"
+   ],
+   "original_criteria": [
+    "EXP59 Gate I (V5)",
+    "EXP67 Gates V6-J and V6-K",
+    "EXP76 model latency"
+   ],
+   "inputs": {
+    "first": "PASS",
+    "pipeline": "PASS",
+    "browser": "PASS",
+    "final_latency": true
+   }
+  },
+  {
+   "id": "FG12",
+   "name": "Reproducibility",
+   "decision": "PARTIAL",
+   "rationale": "Every number of the article has a source file and selector (208 numbers). Clean-environment reproduction: fresh checkout of commit 9175fd99135f with the final-phase virtual environment on the development machine (not a separate machine or container); 4571 untracked input files supplied and verified by SHA-256. Unit tests: 90 in 3 suites, all passed. Numerical core: 7 of 7 evaluators completed from stored predictions; 57 rewritten files or arrays compared: 32 byte-identical, 17 equal without volatile fields, 8 byte-identical arrays. Training subset: the seed-42 neural refit of the residual study gave the stored checkpoint SHA-256 (bit-identical weights); the ridge fits were refitted in both directions. Apart from these, the 15 recorded fit runs of the residual, history-length and pooled studies (7.1 process-hours by the run log) were not rerun, so this is not a full end-to-end reproduction.",
+   "rule": "PASS if a clean-environment reproduction record exists in which every rerun output matches its committed SHA-256 or value, and every number of the article has a source file and selector; PARTIAL if traceability holds and the clean reproduction is incomplete or has documented mismatches; BLOCKED if neither record exists.",
+   "evidence": [
+    "Paper_JINT_final/number_sources.csv",
+    "results/EXP76_runtime_and_synthesis/clean_reproduction.json"
+   ],
+   "original_criteria": [
+    "number_sources.csv of the article",
+    "EXP76 clean_reproduction.json"
+   ],
+   "inputs": {
+    "traceability": {
+     "numbers": 208,
+     "without_source": 0
+    },
+    "clean_reproduction": "fresh checkout of commit 9175fd99135f with the final-phase virtual environment on the development machine (not a separate machine or container); 4571 untracked input files supplied and verified by SHA-256. Unit tests: 90 in 3 suites, all passed. Numerical core: 7 of 7 evaluators completed from stored predictions; 57 rewritten files or arrays compared: 32 byte-identical, 17 equal without volatile fields, 8 byte-identical arrays. Training subset: the seed-42 neural refit of the residual study gave the stored checkpoint SHA-256 (bit-identical weights); the ridge fits were refitted in both directions. Apart from these, the 15 recorded fit runs of the residual, history-length and pooled studies (7.1 process-hours by the run log) were not rerun, so this is not a full end-to-end reproduction."
+   }
+  }
+ ],
+ "left_out": [
+  {
+   "id": "FG11",
+   "reason": "concerns the preparation of the article (novelty and literature audit of the manuscript)"
+  },
+  {
+   "id": "FG13",
+   "reason": "concerns the preparation of the article (submission items)"
+  }
+ ],
+ "entries_in_source": 13
+}

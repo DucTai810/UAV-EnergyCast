@@ -1,0 +1,55 @@
+{
+ "status": "POST_HOC_DESCRIPTIVE",
+ "copy_kept": "UavR_P0A30VarS8_1",
+ "copy_dropped": "UavR_P0A30VarS8_8",
+ "folds": [
+  "LOUO_UavR",
+  "LOSO_FAVS"
+ ],
+ "checks": 56,
+ "all_checks_equal": true,
+ "fold_ci_side_changes": [],
+ "F2_one_copy": {
+  "all_survive_holm": true,
+  "intersection_union_holds": true,
+  "largest_p_holm": 0.01809909504524774,
+  "two_folds": {
+   "LOUO_UavR": {
+    "difference": -44.22753792625,
+    "p_perm": 4.999750012499375e-05,
+    "p_holm": 0.00039998000099995
+   },
+   "LOSO_FAVS": {
+    "difference": -47.77792786402439,
+    "p_perm": 4.999750012499375e-05,
+    "p_holm": 0.00039998000099995
+   }
+  }
+ },
+ "kios": {
+  "flights": {
+   "KIOS 2023 (Zenodo 7643456)": 7,
+   "KIOS 2024 (Zenodo 13682870)": 20
+  },
+  "used": {
+   "KIOS 2023 (Zenodo 7643456)": 7,
+   "KIOS 2024 (Zenodo 13682870)": 11
+  },
+  "timestamp_ranges": {
+   "KIOS 2023 (Zenodo 7643456)": [
+    1671627480.0,
+    1675941198.0
+   ],
+   "KIOS 2024 (Zenodo 13682870)": [
+    1720598267.0,
+    1722504230.0
+   ]
+  },
+  "duplicate_groups": 0,
+  "duplicate_groups_with_used_flight": 0
+ },
+ "method": {
+  "folds": "paired_bootstrap of each stored source with its own seed (EXP57/EXP95: configs/v5/EXP57_generalization.json; EXP62: configs/v6/EXP62_regime_aware.json with the per-fold offsets of scripts/v6/exp62_folds.py); F2: permutation test and Holm of scripts/r1/r1_17_headline_family.py",
+  "kios": "sha256 of the signal columns rounded to 4 decimals, and identical row count, means and standard deviations"
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-12-04T11:25:21+00:00",
+  "protocol_sha256": "889feb27255cc9c533a78a6499e755e797ae0cba486dcdbf7052da24cbabbb8c",
+  "motion_audit": {
+    "velocity_available_fraction": 1.0,
+    "pearson_r": 0.9704771563144352,
+    "moving_seconds": 2784,
+    "median_flight_path_ratio": 1.012614062345087,
+    "flights_with_ratio": 7,
+    "criteria": {
+      "velocity_available": true,
+      "pearson": true,
+      "path_ratio": true
+    },
+    "passed": true,
+    "vertical_sign": {
+      "r": 0.9968404621786792,
+      "n_seconds": 425,
+      "resolved": true,
+      "vz_sign": 1.0
+    }
+  },
+  "median_power_w": 847656758.0,
+  "status": "NOT_EVALUABLE",
+  "reason": "unit check failed (median power outside [50, 5000] W)"
+}

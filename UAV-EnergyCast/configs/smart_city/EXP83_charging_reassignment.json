@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP83_charging_and_reassignment_evaluation",
+  "directive": "sections 5.3 and 9.6",
+  "frozen_before": "any EXP83 outcome is scored; committed with scripts/smart_city/exp82_benchmark.py (suite exp83)",
+  "episodes": "the EXP82 episodes (EXP78 protocol, strict gaps, R_continuation)",
+  "policies": ["MovingAverage", "Power_CS", "ACEM_Net", "Reliability_Selected", "RiskAware_Selected", "RiskAware_MA"],
+  "factors": {
+    "reassignment": {"none": "EXP82 runs (no interruption)", "monitor_abort": "MonitorAbort (src/energycast_smartcity/risk_policy.py): EN_ROUTE missions are re-planned every 5 s with the issuing policy's current forecast and aborted when the risk-adjusted margin of the rest of the mission is negative; the UAV returns to the nearest station and the request is re-queued once with priority + 1 (kappa of the policy's EXP81 factors for risk-aware policies, 1.0 otherwise)"},
+    "charging": {"forecast": "EXP82 runs (recharge advisories with each policy's own power input)", "none": "no charging: idle UAVs never return to charge (control for the charging module)"}
+  },
+  "records": "per abort: previous mission, progress (m of the outbound leg), reason, energy consumed before interruption, remaining energy, predicted margin, station, re-queued request and its subsequent outcome",
+  "metrics": "completion rate over all requests, violation rate among truth-evaluable assignments, aborts, successful re-assignments (re-queued request later completed within reserve), unnecessary aborts (the aborted mission's evaluation-only replay from the assignment would have completed within the reserve), charge sessions, queue waits, reserve breaches while idle or returning, idle exhaustions, recharge advisories and early advisories",
+  "decision": "descriptive (no advancement criterion); the application uses the EXP82 default policy with no automatic reassignment unless monitor_abort lowers the violation rate of that policy without lowering its completion rate by more than 0.02 in both within-domain strata (rule fixed here before scoring)"
+}

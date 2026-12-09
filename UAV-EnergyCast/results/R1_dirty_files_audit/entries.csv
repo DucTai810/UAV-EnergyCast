@@ -1,0 +1,15 @@
+record,commit,entry,kind,taken,writer,modules_read,imported_by_run,named_in_run_code,used_by_run,run_output_cited
+EXP67_runtime_application/benchmarks/protocol_profile_V6_optimised.json,4199f57,Paper_JIRS_v6/build_esm.py,code,start,scripts/v6/exp67_profile.py,35,False,,False,True
+EXP67_runtime_application/benchmarks/protocol_profile_V6_optimised.json,4199f57,UAV-EnergyCast/scripts/v6/exp68_figures.py,code,start,scripts/v6/exp67_profile.py,35,False,,False,True
+EXP67_runtime_application/benchmarks/protocol_profile_browser.json,7099645,UAV-EnergyCast/scripts/v6/exp68_synthesis.py,code,start,scripts/v6/exp67_profile.py,35,False,,False,True
+EXP77_mission_simulator_correction/controlled_comparison_record.json,1739406,UAV-EnergyCast/src/energycast_smartcity/episodes.py,code,end,scripts/smart_city/exp77_controlled_comparison.py,43,True,UAV-EnergyCast/scripts/smart_city/exp77_controlled_comparison.py,True,True
+EXP77_mission_simulator_correction/controlled_comparison_record.json,1739406,UAV-EnergyCast/src/energycast_smartcity/simulator.py,code,end,scripts/smart_city/exp77_controlled_comparison.py,43,True,UAV-EnergyCast/scripts/smart_city/exp77_controlled_comparison.py; UAV-EnergyCast/src/energycast_smartcity/episodes.py,True,True
+EXP77_mission_simulator_correction/controlled_comparison_record.json,1739406,UAV-EnergyCast/configs/smart_city/EXP78_mission_protocol.json,configuration,end,scripts/smart_city/exp77_controlled_comparison.py,43,False,,False,True
+EXP77_mission_simulator_correction/forecast_store_check.json,68bd183,UAV-EnergyCast/src/energycast_smartcity/simulator.py,code,end,scripts/smart_city/exp77_forecast_store.py,37,False,,False,True
+EXP84_end_to_end_performance/summary.json,f577348,Paper_JINT_submission/build_esm.py,code,end,scripts/smart_city/exp84_performance.py,46,False,,False,True
+EXP84_end_to_end_performance/summary.json,f577348,Paper_JINT_submission/check_readiness.py,code,end,scripts/smart_city/exp84_performance.py,46,False,,False,True
+EXP85_smart_city_application_validation/summary.json,7b37cb1,Paper_JINT_submission/build_esm4.py,code,end,scripts/smart_city/exp85_app_validation.py,37,False,,False,True
+EXP85_smart_city_application_validation/summary.json,7b37cb1,Paper_JINT_submission/build_paper.py,code,end,scripts/smart_city/exp85_app_validation.py,37,False,,False,True
+EXP93_premium_ui_validation/summary.json,cefa489,Paper_JINT_refocused/build_esm4.py,code,end,scripts/polish/pl_ui.py,3,False,,False,True
+EXP93_premium_ui_validation/summary.json,cefa489,Paper_JINT_refocused/build_paper.py,code,end,scripts/polish/pl_ui.py,3,False,,False,True
+EXP93_premium_ui_validation/summary.json,cefa489,Paper_JINT_refocused/refocus_sections.py,code,end,scripts/polish/pl_ui.py,3,False,,False,True

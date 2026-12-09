@@ -1,0 +1,5 @@
+app,view,updates,bytes_mean,processing_ms_p50,processing_ms_p95,serialization_ms_p50,serialization_ms_p95,transport_ms_p50,transport_ms_p95,render_ms_p50,render_ms_p95,end_to_end_ms_p50,end_to_end_ms_p95,parse_ms_p50,parse_ms_p95,frontend_state_update_ms_p50,frontend_state_update_ms_p95,map_update_ms_p50,map_update_ms_p95,achieved_update_interval_ms_p50
+V5_app,fleet,31,32231.6129,999.7800,1183.7500,1.0100,1.1400,2.4100,3.1600,11.7000,17.1500,1011.4000,1196.7500,,,,,,,1500.8000
+V5_app,power,30,30101.7333,1070.2100,1195.3615,0.9650,1.0900,1.9800,2.6265,8.8000,16.9600,1080.7000,1205.5000,,,,,,,1999.9000
+V6_app,fleet,31,49611.8387,97.4090,120.5490,0.7300,1.1845,3.1760,3.8290,23.2000,32.8500,126.2000,151.2000,0.2000,0.3000,4.1000,5.8500,0.0000,0.1000,1001.5500
+V6_app,power,31,48341.9032,92.6020,112.5810,0.7330,0.9255,3.0270,3.9030,12.8000,25.7500,110.5000,128.0500,0.2000,0.3500,5.6000,6.3500,,,1001.2000

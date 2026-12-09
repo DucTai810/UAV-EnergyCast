@@ -1,0 +1,159 @@
+{
+  "created_utc": "2026-12-09T07:50:41+00:00",
+  "script": "UAV-EnergyCast/scripts/r1/r1_31_exp77_rerun.py",
+  "rule": "UAV-EnergyCast/configs/r1/R1_exp77_rerun.json",
+  "rule_sha256": "789cf234112198ff15300fdc71b7fa1f4850b32ba69e0acba7fe8f827973e9d9",
+  "repository_head": "3e78ba0738d62a4efd5bc038aa0bd9c4d9ff5860",
+  "environment": {
+    "python": "3.14.4",
+    "executable": ".venv-final-clean/Scripts/python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "libraries": {
+      "numpy": "2.4.4",
+      "pandas": "3.0.3",
+      "scipy": "1.17.1",
+      "torch": "2.14.0+cpu",
+      "xgboost": "3.2.0",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.9"
+    },
+    "all_distributions": [
+      "Jinja2==3.1.6",
+      "MarkupSafe==3.0.4",
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "certifi==2026.11.20",
+      "click==8.5.1",
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "fastapi==0.165.0",
+      "filelock==4.3.2",
+      "fonttools==4.69.1",
+      "fsspec==2026.9.0",
+      "greenlet==3.5.6",
+      "h11==0.16.0",
+      "httpcore==1.0.9",
+      "httpx==0.28.1",
+      "idna==3.20",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "matplotlib==3.10.9",
+      "mpmath==1.3.0",
+      "networkx==3.7",
+      "numpy==2.4.4",
+      "opentelemetry-api==1.45.3",
+      "packaging==26.4",
+      "pandas==3.0.3",
+      "pillow==13.0.0",
+      "pip==26.0.1",
+      "playwright==1.65.3",
+      "psutil==7.2.2",
+      "pydantic==2.14.4",
+      "pydantic_core==2.50.5",
+      "pyparsing==3.3.3",
+      "python-dateutil==4.0.0",
+      "scikit-learn==1.8.0",
+      "scipy==1.17.1",
+      "setuptools==84.2.1",
+      "starlette==1.10.0",
+      "sympy==1.14.0",
+      "threadpoolctl==3.8.0",
+      "torch==2.14.0+cpu",
+      "typing-inspection==0.4.5",
+      "typing_extensions==4.16.0",
+      "tzdata==2026.6",
+      "uav-energycast==0.1.0",
+      "uav-energycast==0.1.0",
+      "uvicorn==0.49.0",
+      "websockets==16.0",
+      "xgboost==3.2.0"
+    ]
+  },
+  "stored_record_environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "input_checks": {
+    "forecast_store": {
+      "manifest": "UAV-EnergyCast/results/EXP77_mission_simulator_correction/forecast_store_manifest.csv",
+      "files": 250,
+      "differing_or_missing": []
+    }
+  },
+  "runs": [
+    {
+      "commit": "1739406",
+      "worktree_head": "17394062b350d088c4728a856fa182396a62f4f5",
+      "role": "the commit the record names (modules before the edits committed in 603228d)",
+      "script_sha256": "554df9194e8b3d0afe885fff46cb3c2928d4bca1fde1a494b0ef9b3b0ea9fa34",
+      "copies": {
+        "data": {
+          "copied": 302,
+          "already_in_worktree_same": 0,
+          "already_in_worktree_different": 0
+        },
+        "checkpoints/smart_city/forecast_store": {
+          "copied": 250,
+          "already_in_worktree_same": 0,
+          "already_in_worktree_different": 0
+        }
+      },
+      "exp66_input_sha256_as_recorded": true,
+      "outputs_present_before_run": [],
+      "worktree_status_before_run": [],
+      "command": ".venv-final-clean/Scripts/python.exe -E -s -X utf8 scripts/smart_city/exp77_controlled_comparison.py",
+      "cwd": "<worktree>/UAV-EnergyCast",
+      "started_utc": "2026-12-09T07:50:47+00:00",
+      "seconds": 10.8,
+      "exit_code": 1,
+      "output_tail": [
+        "        newline=\"\",",
+        "    )",
+        "FileNotFoundError: [Errno 2] No such file or directory: '<WORKSPACE>\\\\tmp_r1_exp77\\\\wt_1739406\\\\UAV-EnergyCast\\\\results\\\\EXP24_strong_baselines_v1\\\\MDFA_flight_splits.csv'"
+      ]
+    },
+    {
+      "commit": "603228d",
+      "worktree_head": "603228da0af985851e621594bae096786a528585",
+      "role": "the commit that added the edited modules",
+      "script_sha256": "554df9194e8b3d0afe885fff46cb3c2928d4bca1fde1a494b0ef9b3b0ea9fa34",
+      "copies": {
+        "data": {
+          "copied": 302,
+          "already_in_worktree_same": 0,
+          "already_in_worktree_different": 0
+        },
+        "checkpoints/smart_city/forecast_store": {
+          "copied": 250,
+          "already_in_worktree_same": 0,
+          "already_in_worktree_different": 0
+        }
+      },
+      "exp66_input_sha256_as_recorded": true,
+      "outputs_present_before_run": [],
+      "worktree_status_before_run": [],
+      "command": ".venv-final-clean/Scripts/python.exe -E -s -X utf8 scripts/smart_city/exp77_controlled_comparison.py",
+      "cwd": "<worktree>/UAV-EnergyCast",
+      "started_utc": "2026-12-09T07:51:03+00:00",
+      "seconds": 10.1,
+      "exit_code": 1,
+      "output_tail": [
+        "        newline=\"\",",
+        "    )",
+        "FileNotFoundError: [Errno 2] No such file or directory: '<WORKSPACE>\\\\tmp_r1_exp77\\\\wt_603228d\\\\UAV-EnergyCast\\\\results\\\\EXP24_strong_baselines_v1\\\\MDFA_flight_splits.csv'"
+      ]
+    }
+  ]
+}

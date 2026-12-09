@@ -1,0 +1,15 @@
+direction,cohort,model,distance_mae_60s_m,flights
+AMOVFLY_to_M100D,target_test (exposed),finetuned_seed42,78.80137634277344,27
+AMOVFLY_to_M100D,target_test (exposed),zero_shot_seed42,167.90760803222656,27
+AMOVFLY_to_M100D,target_test (exposed),finetuned_seed43,77.22991180419922,27
+AMOVFLY_to_M100D,target_test (exposed),zero_shot_seed43,163.2703857421875,27
+AMOVFLY_to_M100D,target_test (exposed),finetuned_seed44,74.76670837402344,27
+AMOVFLY_to_M100D,target_test (exposed),zero_shot_seed44,165.61724853515625,27
+AMOVFLY_to_M100D,target_test (exposed),scratch_seed42,76.44210052490234,27
+AMOVFLY_to_M100D,target_test (exposed),scratch_seed43,74.09180450439453,27
+AMOVFLY_to_M100D,target_test (exposed),scratch_seed44,76.82440948486328,27
+AMOVFLY_to_M100D,target_test (exposed),finetuned_ensemble,73.45469665527344,27
+AMOVFLY_to_M100D,target_test (exposed),zero_shot_ensemble,165.30284118652344,27
+AMOVFLY_to_M100D,target_test (exposed),scratch_ensemble,71.72640991210938,27
+AMOVFLY_to_M100D,target_test (exposed),Persistence,211.69235229492188,27
+AMOVFLY_to_M100D,target_test (exposed),SelectedMA_source,184.9790802001953,27

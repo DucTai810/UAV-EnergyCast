@@ -1,0 +1,75 @@
+{
+  "created_utc": "2026-12-09T15:49:26+07:00",
+  "archive": "Paper_JINT_refocused/ESM_3.zip",
+  "archive_sha256": "c6cd0f0b370da55f57be1d81b4f174523322f4ed93d1a36c77e5fef3c340882a",
+  "archive_commit": "43e3dc60013a2931b8c0d34ccd98d7955c9aecfc",
+  "records": 27,
+  "taken_start": 15,
+  "taken_end": 12,
+  "start_records": [
+    "EXP61_adaptive_energy_motion/selection_lock_validation.json",
+    "EXP62_regime_aware_forecasting/selection_lock_validation.json",
+    "EXP66_robust_mission_decisions/protocol.json",
+    "EXP67_runtime_application/benchmarks/protocol_A_model_only.json",
+    "EXP67_runtime_application/benchmarks/protocol_B_paced_15min.json",
+    "EXP67_runtime_application/benchmarks/protocol_B_paced_30min.json",
+    "EXP67_runtime_application/benchmarks/protocol_B_paced_5min.json",
+    "EXP67_runtime_application/benchmarks/protocol_B_throughput.json",
+    "EXP67_runtime_application/benchmarks/protocol_C_api.json",
+    "EXP67_runtime_application/benchmarks/protocol_D_browser.json",
+    "EXP67_runtime_application/benchmarks/protocol_E_recording.json",
+    "EXP67_runtime_application/benchmarks/protocol_profile_V5_app.json",
+    "EXP67_runtime_application/benchmarks/protocol_profile_V6_optimised.json",
+    "EXP67_runtime_application/benchmarks/protocol_profile_V6_reference.json",
+    "EXP67_runtime_application/benchmarks/protocol_profile_browser.json"
+  ],
+  "records_with_code_or_configuration_outside_exp77": 5,
+  "entries_code_outside_exp77": 10,
+  "entries_configuration_outside_exp77": 0,
+  "entries_manuscript_source_outside_exp77": 9,
+  "used_by_run_outside_exp77": [],
+  "exp77_entries": {
+    "EXP77_mission_simulator_correction/controlled_comparison_record.json": [
+      "UAV-EnergyCast/src/energycast_smartcity/episodes.py",
+      "UAV-EnergyCast/src/energycast_smartcity/simulator.py",
+      "UAV-EnergyCast/configs/smart_city/EXP78_mission_protocol.json"
+    ],
+    "EXP77_mission_simulator_correction/forecast_store_check.json": [
+      "UAV-EnergyCast/src/energycast_smartcity/simulator.py"
+    ]
+  },
+  "packaged_byte_identical": 14,
+  "packaged": 26,
+  "packaged_not_identical": [
+    "EXP67_runtime_application/benchmarks/protocol_A_model_only.json",
+    "EXP67_runtime_application/benchmarks/protocol_B_paced_15min.json",
+    "EXP67_runtime_application/benchmarks/protocol_B_paced_30min.json",
+    "EXP67_runtime_application/benchmarks/protocol_B_paced_5min.json",
+    "EXP67_runtime_application/benchmarks/protocol_B_throughput.json",
+    "EXP67_runtime_application/benchmarks/protocol_C_api.json",
+    "EXP67_runtime_application/benchmarks/protocol_D_browser.json",
+    "EXP67_runtime_application/benchmarks/protocol_E_recording.json",
+    "EXP67_runtime_application/benchmarks/protocol_profile_V5_app.json",
+    "EXP67_runtime_application/benchmarks/protocol_profile_V6_optimised.json",
+    "EXP67_runtime_application/benchmarks/protocol_profile_V6_reference.json",
+    "EXP67_runtime_application/benchmarks/protocol_profile_browser.json"
+  ],
+  "records_hashed_in_esm2": [
+    "EXP63_adaptive_range/AMOVFLY_to_M100D/policy_frozen.json",
+    "EXP63_adaptive_range/M100D_to_AMOVFLY/policy_frozen.json",
+    "EXP64_joint_uncertainty/gate_G.json",
+    "EXP84_end_to_end_performance/summary.json",
+    "EXP85_smart_city_application_validation/summary.json",
+    "EXP93_premium_ui_validation/summary.json"
+  ],
+  "esm2_prefix_matches_archive_copy": [
+    "EXP63_adaptive_range/AMOVFLY_to_M100D/policy_frozen.json",
+    "EXP63_adaptive_range/M100D_to_AMOVFLY/policy_frozen.json",
+    "EXP64_joint_uncertainty/gate_G.json",
+    "EXP85_smart_city_application_validation/summary.json",
+    "EXP93_premium_ui_validation/summary.json"
+  ],
+  "esm2_prefix_matches_repository_only": [
+    "EXP84_end_to_end_performance/summary.json"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "status": "DESCRIPTIVE (protocol configs/r1/R1_baselines.json version 3; exploratory: every test cohort was scored before)",
+ "created_utc": "2026-12-08T09:28:39+00:00",
+ "approved_by": "Hoang Duc Tai",
+ "approved_on": "2026-12-08",
+ "model": "PatchTST",
+ "fits": 24,
+ "fits_wall_s_sum": 6858.470529000042,
+ "fits_cpu_s_sum": 17594.484375,
+ "checks": 16,
+ "all_checks_equal": true,
+ "decision_rule_triggered": false,
+ "comparisons_main": 16,
+ "ci_below_zero": 6,
+ "ci_above_zero": 7,
+ "ci_includes_zero": 3,
+ "server": "local web server on port 8000 running and idle during every fit (not stopped: answer 5 of checkpoint C unanswered)",
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 1801,
+  "unit": "flight",
+  "ci_of_tables": "fp_all_horizons.boot_ci (1,000, seed 7601)"
+ }
+}

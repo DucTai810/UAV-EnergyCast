@@ -1,0 +1,19 @@
+{
+ "experiment": "EXP47",
+ "record_version": 16992976,
+ "reservation": "results/EXP47_independent_validation/reserved_log_manifest.json",
+ "selection": "Exactly the five reserved original logs, first lexicographic processed segment per log; no substitutions",
+ "timestamp": "Each topic timestamp in microseconds since boot; causal previous-sample as-of on common 1Hz grid starting at first battery timestamp, maximum age0.6seconds; no interpolation",
+ "power": "battery_status_0.voltage_v * current_a; voltage>0,current>=0,connected true where present; invalid values NaN",
+ "speed": "vehicle_local_position_0 sqrt(vx^2+vy^2+vz^2), SI m/s; v_xy_valid/v_z_valid true where present",
+ "acceleration": "vehicle_acceleration_0 norm(xyz[0..2]), bias-corrected body FRD m/s2 including gravity; distribution/definition differences from other datasets remain a domain-shift limitation",
+ "windows": {"lookback":30,"horizon":60,"stride":5},
+ "models": ["CurrentPower", "MovingAverage", "EXP19_AMOV_source", "EXP19_MDFA_source"],
+ "horizons_s": [1,5,10,30,60],
+ "sensor_gate": "Require nonempty common windows, >10 positive finite power samples and power std>1W. All-zero signals invalid. No target-driven preprocessing relaxation.",
+ "calibration": "None fitted or adapted; point forecasting only",
+ "metrics": ["power_mae_w","power_rmse_w","energy_mae_wh","energy_rmse_wh"],
+ "statistics": "Macro original-log errors; paired original-log bootstrap2000seed1047; exploratory precision of small prespecified prospective subset, no broad physical-range or architecture superiority claim",
+ "physical_endurance": "Not evaluated; no calibrated usable Wh/end-of-depletion truth",
+ "references": ["https://doi.org/10.1038/s41597-026-06716-3", "https://docs.px4.io/main/en/msg_docs/BatteryStatus", "https://docs.px4.io/main/en/msg_docs/VehicleLocalPosition", "https://docs.px4.io/main/en/msg_docs/VehicleAcceleration"]
+}

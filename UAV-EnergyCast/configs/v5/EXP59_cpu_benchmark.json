@@ -1,0 +1,28 @@
+{
+  "experiment_id": "EXP59_cpu_application",
+  "locked_before": "any V5 benchmark measurement",
+  "hardware": "the existing local CPU workstation only; no Jetson Nano, no purchase; hardware identity, power plan and concurrent processes recorded",
+  "torch_threads": 1,
+  "update_deadline_s": 1.0,
+  "fleet_sizes": [1, 5, 10, 20],
+  "replay": "virtual UAVs replay recorded AMOVFLY test flights in a fixed order; at tick k each agent uses origin 29 + (k mod 300) of its own flight; agents without a complete causal window at that origin report UNAVAILABLE (counted in availability)",
+  "pipelines": {
+    "V4_frozen": "EXP19 frozen point and 90% energy interval + observed speed + V4 constant-speed range",
+    "Statistical": "source-selected MA power + EXP52 source-selected MA speed + trajectory range",
+    "Independent_neural": "EXP53 D_power_only (3 members) + E_speed_only (3 members) + trajectory range",
+    "Joint_CEM_Net": "EXP53 selected joint model J (3 members, one pass each for both targets) + trajectory range",
+    "Joint_uncertainty": "Joint_CEM_Net + paired residual range scenarios from the EXP56 calibration pairs (measured even if Gate F fails; labelled not validated)",
+    "Complete_V5_mission": "the Gate E V5 arm + trajectory range + Return-to-Home + task allocation + charging + reassignment + JSON serialisation"
+  },
+  "stages_timed_separately": ["window assembly", "power inference", "speed inference", "uncertainty", "energy/distance integration and range", "mission decisions", "JSON serialisation", "HTTP/WebSocket transport (application QA)", "browser rendering (application QA)"],
+  "throughput": {"warmup_calls": 10, "calls_per_configuration": 200},
+  "paced_streaming": {"durations_min": [5, 15, 30], "pipeline": "Complete_V5_mission", "agents": 20, "separate_runs": true, "tick_s": 1.0},
+  "metrics": ["p50", "p95", "p99", "maximum latency", "deadline misses", "queue delay", "throughput (agent-forecasts/s)", "peak RSS", "RSS growth", "process CPU utilisation", "system CPU utilisation", "model size (bytes)", "parameter count", "prediction availability"],
+  "shared_encoder_question": "Joint_CEM_Net versus Independent_neural at identical agents, inputs and horizons: median and p95 per-tick inference latency and parameter count; a lower parameter count is not reported as lower latency unless measured",
+  "gate_I": {
+    "criterion": "Complete_V5_mission at 20 agents: zero deadline misses in each paced run, p99 tick processing < 1000 ms, and RSS growth < 100 MB over the 30 min run",
+    "decision": "PASS if all three hold in every paced run; PARTIAL if misses <= 1% of ticks and p99 < 1000 ms; FAIL otherwise",
+    "fallback": "if the V5 pipeline fails, the V4 pipeline stays the application default (no silent model change)"
+  },
+  "historical_failures_preserved": "V4 EXP31 10/90 deadline misses and EXP40 0/300 are cited unchanged"
+}

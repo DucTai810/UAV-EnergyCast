@@ -1,0 +1,6 @@
+job,role,tag,lr,seed,score,parameters,selected_update,completed_updates,stop_reason,training_seconds,checkpoint_sha256
+RES_fixed_P,tuning,RES_fixed_P_lr0.001_seed42,0.001,42,0.20713752597426455,15852,1520,1600,maximum_updates,156.60144720000244,b0bdf86a9e6a2e1e7a6c560e502da4e86d631d61c499902977be2e0a12f0a074
+RES_fixed_P,tuning,RES_fixed_P_lr0.0003_seed42,0.0003,42,0.21096064849743873,15852,1600,1600,maximum_updates,147.2351572999978,906becf4aab98e28c8c14d935225a513bb7ae7b6cfc4bef7a653e7cd6242ba4d
+RES_fixed_P,member,RES_fixed_P_lr0.001_seed42,0.001,42,0.20713752597426455,15852,1520,1600,maximum_updates,156.60144720000244,b0bdf86a9e6a2e1e7a6c560e502da4e86d631d61c499902977be2e0a12f0a074
+RES_fixed_P,member,RES_fixed_P_lr0.001_seed43,0.001,43,0.20347888017819318,15852,1600,1600,maximum_updates,146.90728300000046,6706abfa3f4acb1f6bab301ae5ef2ac60fb91c1dabe89c73d59ee58d0a085136
+RES_fixed_P,member,RES_fixed_P_lr0.001_seed44,0.001,44,0.20387563812421394,15852,1440,1600,maximum_updates,136.8005645000012,a93383dad89b33a5a8fbebf1133b3c2f21df52f70f123dd7c7a1ed776ff42901

@@ -1,0 +1,21 @@
+{
+  "protocol_id":"EXP41_independent_range_protocol_v1",
+  "freeze_before_new_raw_cohort_access":true,
+  "hypotheses":["Frozen learned energy forecasts may or may not improve conditional range errors versus MA under shift","Source energy calibration may lose coverage under independent domain shift","Mission warning tradeoffs depend on uncertainty width and motion assumptions"],
+  "models":["Persistence","MovingAverage","Frozen EXP24 source-selected family for each original source domain","Frozen EXP19 for each original source domain"],
+  "checkpoints_and_selection_locks":"Use exact paths/SHA256 in range_phase_preflight_v1.json and the original EXP19/20/24 selection/calibration manifests; no new selection on independent outcomes",
+  "preprocessing":"Flight-level deduplication and immutable hashes; causal1Hz previous sample within0.6s;30consecutive common3 observed inputs; stride5;60future power labels; no interpolation/backfill",
+  "features":["power_w","speed3d_mps","acceleration_norm_mps2"],
+  "horizons_s":[1,5,10,30,60],
+  "calibration":"Original static source-only quantile/CQR; no default target recalibration or delayed feedback",
+  "eligibility":"Documented time/power units, velocity/acceleration semantics; finite30s observed input and full60s future power; range additionally requires complete battery-prefix budget accounting and valid horizontal motion",
+  "battery":"Use calibrated usableWh only with documentation; otherwise existing5/10/20/30Wh scenarios,reserves5/10/20%;never recording-end depletion",
+  "mission":"Same seven synthetic route definitions in configs/mission_scenarios_v1.json; recorded future power is exogenous reference,not physical route counterfactual",
+  "statistical_analysis":"Per-flight macro means/std/median/quartiles;paired matched-origin flight bootstrap2000resamples seed83;training seeds separate;report multiplicity and all censor/abstention denominators",
+  "exclusions":"Unit/frame ambiguity and missing channels reported; do not silently relax age/quality criteria after inspecting scores",
+  "selection_on_new_outcomes":false,
+  "candidate_metadata":"ArduEvents_ArduLogs DOI10.5281/zenodo.11525490,v2,CCBY4.0 metadata; raw schema/units still require a separate feasibility audit",
+  "new_raw_data_accessed_at_freeze":false,
+  "independent_confirmation_claimed":false,
+  "release":"No public upload or submission without approval"
+}

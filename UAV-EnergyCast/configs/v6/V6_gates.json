@@ -1,0 +1,81 @@
+{
+  "gates": "UAV-EnergyCast V6 scientific acceptance gates (Master Prompt V6 section 29)",
+  "frozen_before": "any V6 model is trained or any V6 outcome is scored. Method details that depend on upstream results (which V6 model is 'selected', the EXP63 selector, EXP64 calibration methods, EXP66 scenarios) are fixed in their own configs, each committed before its evaluation; the decision rules below do not change.",
+  "statuses": ["PASS", "PARTIAL", "FAIL", "BLOCKED", "NOT_APPLICABLE"],
+  "separation": "technical completion, scientific confirmation and journal readiness are evaluated separately; a gate on an exposed cohort is never described as independent confirmation",
+  "definitions": {
+    "meaningful_improvement": "configs/v6/V6_protocol.json improvement_threshold (>= 5% lower, paired flight-bootstrap 95% CI upper bound < 0)",
+    "selected_V6_forecaster": "per direction, among EXP61 ACEM_G, ACEM_noR, Fixed_fusion, Partial_sharing and EXP62 R1, R2: the lowest source-validation 60 s distance MAE (3-seed ensemble); a multi-task candidate must also satisfy V6-C in that direction to be eligible; power for single-task speed candidates is D_power_only",
+    "V5_method": "the V5 Gate E arm (D_power_only power with the EXP52 downstream speed model), the V5 application method",
+    "evaluable_range_direction": "at least 5 source-validation flights with an eligible Task C anchor at the primary 10 Wh / 10% condition (V5 Gate E rule)"
+  },
+  "V6_A_historical_integrity": {
+    "rule": "PASS if, at the end of V6, every file of reproducibility/v6_initial_manifest.json has its recorded SHA-256, every V5 checkpoint matches reproducibility/v5_checkpoint_manifest.csv, the V5 release archive hash matches, EXP01 has not been rerun, and the V5 negative-results file is unchanged; FAIL otherwise (each discrepancy listed)."
+  },
+  "V6_B_adaptive_sharing_benefit": {
+    "per_direction": {
+      "B1": "ACEM_G 60 s distance MAE <= 0.95 x E_speed_only (matched independent) with paired CI upper bound < 0 (source validation)",
+      "B2": "ACEM_G 60 s distance MAE lower than both Fixed_fusion and Partial_sharing with paired CI upper bound < 0 (isolates adaptive gating from non-adaptive sharing)",
+      "B3": "V6-C holds for ACEM_G in the direction",
+      "B4": "at least 2 of the 3 ACEM_G seeds have a 60 s distance MAE below the mean of the 3 E_speed_only seed MAEs",
+      "B5": "ACEM_G batch-1 CPU latency p95 <= 2 x (D_power_only p95 + E_speed_only p95), same measurement session"
+    },
+    "decision": "PASS if B1-B5 hold in both directions; PARTIAL if B1, B3, B4 and B5 hold in at least one direction (benefit over independent models without isolated gating benefit, or in one direction only); FAIL otherwise",
+    "promotion": "ACEM_G is promoted as the principal V6 forecaster for a direction only if B1, B3, B4 and B5 hold there; otherwise it is reported as an evaluated, non-promoted candidate"
+  },
+  "V6_C_energy_preservation": {
+    "rule_per_direction": "C1: 60 s energy MAE <= 1.05 x D_power_only; C2: mean over the 5 horizons of power endpoint MAE <= 1.05 x D_power_only (source validation, 3-seed ensembles)",
+    "applies_to": "ACEM_G for the gate; the same check is reported for every multi-task candidate",
+    "decision": "PASS if C1 and C2 hold in both directions; PARTIAL if in one; FAIL otherwise"
+  },
+  "V6_D_flight_regime_usefulness": {
+    "pairs": ["R1_regime_conditioned versus E_speed_only", "ACEM_G versus ACEM_noR"],
+    "per_direction": "a pair succeeds when the regime-aware model has a meaningful improvement in 60 s distance MAE on source validation (and, for ACEM, V6-C holds)",
+    "decision": "PASS if at least one pair succeeds in both directions; PARTIAL if at least one pair succeeds in one direction, or if a regime-aware model is lower with CI upper bound < 0 but by less than 5% in both directions; FAIL otherwise",
+    "secondary": "R2_regime_balanced is judged on worst-group (largest proxy-regime macro-flight MAE among regimes with >= 5 validation flights) without macro deterioration > 5%; reported, not part of the decision"
+  },
+  "V6_E_generalization": {
+    "candidate": "the EXP62 fold candidate (configs/v6/EXP62_regime_aware.json fold_candidate)",
+    "E1_LOUO": "fold-test 60 s distance MAE lower than the V5 fold E_speed_only in at least 2 of 3 folds, and in no fold higher with paired CI lower bound > 0",
+    "E2_LOSO": "the same in at least 3 of 5 folds, and in no fold higher with CI lower bound > 0",
+    "E3_cross_dataset": "in each direction's target test, a meaningful improvement over the V5 E_speed_only of the same direction",
+    "decision": "PASS if E1, E2 and E3 (both directions) hold; PARTIAL if at least one of E1, E2, E3 (either direction) holds; FAIL otherwise. Always labelled: exposed cohorts, scope limited to AMOVFLY UAVs and scenarios and the two datasets; never independent confirmation."
+  },
+  "V6_F_conditional_range": {
+    "comparison": "the selected V6 range method (the EXP63 adaptive policy if it advances, otherwise the selected V6 forecaster) versus the V5 method; also reported against V4 (EXP19 power + observed speed) and SelectedMA energy-motion",
+    "per_direction": "Task C MAE at 10 Wh / 10% (source validation, eligible flights) <= 0.95 x V5 method with paired CI upper bound < 0, AND overestimation rate not higher than the V5 method's by more than 0.05, AND mean optimistic (positive-part) error not higher than the V5 method's",
+    "decision": "PASS if both directions are evaluable and pass; PARTIAL if every evaluable direction passes but one direction is NOT_EVALUABLE, or if one of two evaluable directions passes; FAIL if no evaluable direction passes; NOT_APPLICABLE if no direction is evaluable",
+    "secondary": "other budgets (5, 20 Wh), Task B, Task D and the exposed test cohorts are reported separately and never rescue the gate"
+  },
+  "V6_G_joint_uncertainty": {
+    "target": "Task C (truncated threshold distance) at 10 Wh / 10% reserve; calibration on source calibration flights only, one anchor per flight (V4/V5 primary unit); all-origin results are a secondary sensitivity analysis",
+    "availability_rule": "a nominal level a is feasible with n calibration flights only if ceil((n + 1) a) <= n; infeasible levels are NOT_EVALUABLE, never imputed",
+    "two_sided_criteria": "empirical coverage of the nominal 90% interval in [0.85, 0.95] on source-validation anchors, AND median normalised width (width / observed Task C distance) <= 1.0, AND finite-interval availability >= 0.8",
+    "one_sided_criteria": "nominal 90% lower bound: violation rate <= 0.15, positive lower-bound availability >= 0.8, median lower bound >= 0.5 x median observed Task C distance, abstention <= 0.2",
+    "decision": "PASS if the two-sided criteria hold in both directions; PARTIAL if the one-sided criteria hold in at least one direction or the two-sided criteria hold in one direction; FAIL if neither holds in any evaluable direction; NOT_APPLICABLE if no direction is evaluable. Coverage of fixed-horizon distance or energy is never used as evidence for Task C."
+  },
+  "V6_H_independent_confirmation": {
+    "rule": "PASS only if a new, untouched, rights-cleared dataset passes the EXP65 frozen eligibility and schema audit and the selected method meets the frozen confirmatory criterion there; FAIL if evaluated and not met; BLOCKED if no eligible dataset with reuse rights exists within the bounded search. Exposed cohorts (including KIOS) never count."
+  },
+  "V6_I_mission_decisions": {
+    "scenario": "historical primary: R_continuation route response, primary mission types (traffic, bridge), primary_V4_matched model mapping, all budgets and multipliers (configs/v5/EXP58_mission_decisions.json)",
+    "comparison": "the selected V6 forecasting policy versus (a) V4_frozen and (b) MovingAverage",
+    "criterion": "reserve-violation rate over evaluable assignments lower with paired-episode bootstrap 95% CI upper bound < 0, AND completion rate over all requests not lower by more than 0.02",
+    "decision": "PASS if both references are beaten; PARTIAL if one; FAIL if none. A policy that rejects more requests is never ranked better on violations alone; new scenarios are reported separately and cannot change this decision."
+  },
+  "V6_J_computational_pipeline": {
+    "rule": "PASS if the V6 benchmark pipeline (including the V6 models integrated in the application) runs paced 5-, 15- and 30-minute workloads with 20 virtual UAVs on the laptop CPU with zero missed one-second processing deadlines and P99 < 1,000 ms; PARTIAL if misses are <= 1% of ticks; FAIL otherwise. Pipeline latency is never presented as browser latency."
+  },
+  "V6_K_interactive_application": {
+    "rule": "measured in a real browser, without simultaneous video recording, for at least 5 minutes per workload: an update is on time if it is rendered within 1,000 ms of its scheduled 1 Hz tick. PASS if at 20 UAVs >= 95% of updates are on time, P95 freshness <= 1,000 ms, dropped updates <= 1%, and the application QA tests pass; PARTIAL if these hold at 5 or 10 UAVs but not at 20 (the sustainable workload is reported); FAIL if they do not hold at 5 UAVs. Recording runs are reported separately."
+  },
+  "V6_L_scientific_distinction": {
+    "rule": "PASS if the literature audit identifies a specific methodological distinction and the experiment isolating it passes its gate (V6-B or V6-D PASS); PARTIAL if the supported contributions are empirical (evaluated combinations, measured diagnostics, negative results, protocols) without a validated new method; FAIL if no finding beyond V5 is supported."
+  },
+  "V6_M_reproducibility": {
+    "rule": "PASS if (i) a fresh virtual environment built from the V6 lock file runs the full V6 test suite, (ii) the EXP61-EXP68 result tables regenerate from stored predictions and checkpoints with identical values, (iii) the manuscript compiles from source, and (iv) all release checksums verify; PARTIAL if (i) and (iv) hold but (ii) or (iii) is incomplete; FAIL otherwise. Third-party reproduction needs the datasets from their original sources (not redistributed); this is recorded as a limitation, not hidden."
+  },
+  "V6_N_journal_readiness": {
+    "rule": "technical readiness (complete manuscript, verified claims, JINT formatting checked against the official guidelines, data-rights statement) is reported separately. The gate is BLOCKED while any author-controlled item (authors, affiliations, contributions, funding, competing interests, approvals, AI-use disclosure wording, final approval) is unconfirmed; PASS only when all are confirmed by the authors and the technical items are complete; FAIL if a technical item is missing."
+  }
+}

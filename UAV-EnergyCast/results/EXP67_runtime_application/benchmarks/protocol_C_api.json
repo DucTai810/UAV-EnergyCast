@@ -1,0 +1,254 @@
+{
+  "created_utc": "2026-12-04T20:01:49+00:00",
+  "run": "C_api",
+  "config": {
+    "experiment_id": "EXP67_runtime_application",
+    "locked_before": "any EXP67 profiling or benchmark measurement (only functional, untimed checks ran before this file was committed)",
+    "hardware": "the existing local laptop CPU only; no GPU, no Jetson, no purchase. Hardware identity, power plan and concurrent processes are recorded in every protocol file. Timing runs start only after results/EXP67_runtime_application/MACHINE_IDLE_OK exists (other training jobs finished).",
+    "update_period_s": 1.0,
+    "deadline_s": 1.0,
+    "fleet_sizes": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "dataset": "AMOVFLY",
+    "replay": "virtual UAV i replays the i-th held-out AMOVFLY test recording (V5Service order); every update uses the same origin for all agents; the selected recording for the detail charts is agent V-01's recording; workloads start at origin 60 and advance one recorded second per update; in-process runs longer than 400 updates cycle the origin as 60 + (k mod 400) so that all 20 recordings stay active (shortest of the 20 selected recordings: 527 s); browser and API runs (300 updates) do not wrap",
+    "simulated_budget": {
+      "initial_wh": 10.0,
+      "reserve_fraction": 0.1
+    },
+    "application_workload_per_update": "fleet frame for N agents (planning method = gate-derived default) with Return-to-Home, charging, allocation and reassignment, plus the detail forecast of the selected recording (all display methods incl. the V6 candidate and the frozen adaptive policy, energy/distance at 1/5/10/30/60 s, range, matured errors, proxy regime timeline, uncertainty and reliability flags), then JSON serialisation",
+    "modes": {
+      "V5_app": "energycast_v5.app_service.V5Service, unchanged (the V5 interactive application path; per-agent batch-1 inference, matured errors re-predicted every update)",
+      "V6_reference": "V6Service(optimised=False): the V6 models composed from existing functions on the V5 architecture (no cross-update cache, per-agent batch-1 inference, models read from disk inside exp65_independent.v6_predict and exp24_neural_predict on every call)",
+      "V6_optimised": "V6Service(optimised=True): models loaded once, one batched inference per update for all agents + selected recording + matured origins, LRU store of immutable historical forecasts keyed by (direction, flight, origin, model set), windows sliced from per-flight arrays"
+    },
+    "cache": {
+      "max_pairs": 2400,
+      "note": "20 agents x 120 s of history; bounded so memory cannot grow without limit"
+    },
+    "torch_threads": {
+      "candidates": [
+        1,
+        2,
+        4
+      ],
+      "rule": "benchmark A (model-only, V6 optimised batch at 20 agents) is run at each candidate; the application uses the candidate with the lowest p95 per-update model latency at 20 agents (ties: fewer threads). Declared before measuring; the chosen value is written to results/EXP67_runtime_application/benchmarks/thread_choice.json and used by every later run",
+      "default_before_choice": 1
+    },
+    "profiling": {
+      "configurations": [
+        "V5_app",
+        "V6_reference",
+        "V6_optimised"
+      ],
+      "fleet_sizes": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "updates_per_configuration": 30,
+      "warmup_updates": 3,
+      "stages": [
+        "window_assembly",
+        "power_inference",
+        "motion_inference",
+        "joint_inference",
+        "model_loading",
+        "model_inference (bank overhead)",
+        "regime_descriptors",
+        "adaptive_policy",
+        "uncertainty",
+        "range",
+        "fleet_state",
+        "mission",
+        "matured_errors",
+        "forecast_assembly (incl. historical chart data)",
+        "serialisation_clean",
+        "serialisation_json",
+        "transport",
+        "browser_render",
+        "map_update",
+        "frontend_state_update"
+      ],
+      "browser": "Playwright + local Chrome, headless, no recording: V5 app (port 8002) and V6 app (port 8003), 20 UAVs, 30 updates each on the fleet and power views; per message: bytes, server processing, serialisation, transport, render"
+    },
+    "benchmarks": {
+      "A_model_only": "batched inference of every application model for N windows (V6 optimised _infer) and, for reference, the V5 bank at batch 1 per agent; 10 warm-up + 200 timed calls per fleet size and thread count",
+      "B_pipeline": "in-process application update (V6Service.frame + json.dumps) at each fleet size: throughput 10 warm-up + 120 sequential updates per mode (V5_app, V6_reference: 30 updates); paced 1 Hz runs of V6_optimised at 20 agents for 5, 15 and 30 min (separate runs)",
+      "C_backend_api": "WebSocket client (Python websockets, no browser) against the running V6 backend on port 8003, paced 1 Hz, 5 min per fleet size 1/5/10/20 (optimised); plus one 5-min 20-agent run against a backend started with ENERGYCAST_V6_OPTIMISED=0 (before optimisation)",
+      "D_browser": "Playwright + Chrome (headless, no video) on the V6 command center, paced 1 Hz by the application's own replay clock, 5 min per fleet size 1/5/10/20",
+      "E_recording": "the D protocol at 20 agents with Playwright video recording enabled, 5 min, reported separately and never used for Gate V6-K",
+      "metrics": [
+        "p50",
+        "p95",
+        "p99",
+        "max latency",
+        "deadline misses",
+        "queue delay",
+        "throughput",
+        "peak RSS",
+        "RSS growth",
+        "process and system CPU",
+        "achieved update rate",
+        "dropped updates",
+        "freshness (render or receipt time minus scheduled tick)",
+        "message bytes"
+      ],
+      "all_runs_reported": true,
+      "failed_runs": "kept with a _failed_attemptN suffix; at most one rerun per failed long run"
+    },
+    "definitions": {
+      "scheduled_tick": "T_k = T_0 + k x 1 s on the client clock",
+      "dropped_update": "a scheduled tick for which no request was sent because the previous update was still pending, or whose response was discarded as stale",
+      "freshness_browser": "time from the scheduled tick to the browser paint of its update (double requestAnimationFrame after the React commit)",
+      "freshness_api": "time from the scheduled tick to receipt of the complete WebSocket message by the client",
+      "on_time": "freshness <= 1000 ms",
+      "deadline_miss_pipeline": "update processing (in-process) completes more than 1 s after its scheduled tick"
+    },
+    "gates": {
+      "V6_J": "configs/v6/V6_gates.json V6_J_computational_pipeline (applied to benchmark B paced runs at 20 agents)",
+      "V6_K": "configs/v6/V6_gates.json V6_K_interactive_application (applied to benchmark D without recording; the application QA checks must pass)",
+      "claim_rule": "if 20 UAVs at 1 s is not sustained end-to-end, the largest sustained fleet size is reported and real-time operation at 20 UAVs is not claimed"
+    }
+  },
+  "config_sha256": "6648758cd6da26ae0727f13b9a962670e4f3a58a5e75abf17839f8308a1283ea",
+  "script_sha256": "2eff644e29fa7ccde2cb5e6f6cbac509eab4fc73c167c308a877c3f916184d74",
+  "app_service_sha256": "f60a16bb7b690122e4ed76bee408e2438014c6ef9c6d4d6b6900404b2706c514",
+  "backend_sha256": "fe7d50712e43a55bd1f0b950068a38a24fc3b0b1dab9d9ec05d74d22d3b8342f",
+  "git": {
+    "branch": "v6",
+    "commit": "45f6dbe7943a682bca2d5c707a35969c8bd59f3b",
+    "dirty_files": [
+      "M UAV-EnergyCast/results/logs/v6_run_log.csv",
+      "?? Paper_JIRS_v6/Fig1.pdf",
+      "?? Paper_JIRS_v6/Fig10.pdf",
+      "?? Paper_JIRS_v6/Fig11.pdf",
+      "?? Paper_JIRS_v6/Fig2.pdf",
+      "?? Paper_JIRS_v6/Fig3.pdf",
+      "?? Paper_JIRS_v6/Fig4.pdf",
+      "?? Paper_JIRS_v6/Fig5.pdf",
+      "?? Paper_JIRS_v6/Fig6.pdf",
+      "?? Paper_JIRS_v6/Fig7.pdf",
+      "?? Paper_JIRS_v6/Fig8.pdf",
+      "?? Paper_JIRS_v6/Fig9.pdf",
+      "?? Paper_JIRS_v6/claim_checks.csv",
+      "?? Paper_JIRS_v6/number_sources.csv",
+      "?? UAV-EnergyCast/results/EXP67_runtime_application/"
+    ]
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 12,
+    "RAM_bytes": 16849256448,
+    "RAM_available_bytes": 3298099200,
+    "cpu_freq_mhz": {
+      "current": 1700.0,
+      "max": 1700.0
+    },
+    "power_plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "on_ac_power": true,
+    "battery_percent": 100,
+    "python": "3.14.4",
+    "software": {
+      "torch": "2.14.0+cpu",
+      "numpy": "2.4.4",
+      "pandas": "3.0.3",
+      "psutil": "7.2.2",
+      "fastapi": "0.165.0",
+      "uvicorn": "0.49.0",
+      "websockets": "16.0",
+      "playwright": "1.65.3"
+    },
+    "system_cpu_percent_1s": 10.2,
+    "top_processes": [
+      {
+        "pid": 0,
+        "name": "System Idle Process",
+        "cpu_percent": 1045.5,
+        "rss_mb": 0.0
+      },
+      {
+        "pid": 8528,
+        "name": "python.exe",
+        "cpu_percent": 60.1,
+        "rss_mb": 307.7
+      },
+      {
+        "pid": 5400,
+        "name": "svchost.exe",
+        "cpu_percent": 20.1,
+        "rss_mb": 28.1
+      },
+      {
+        "pid": 6836,
+        "name": "WmiPrvSE.exe",
+        "cpu_percent": 17.5,
+        "rss_mb": 43.7
+      },
+      {
+        "pid": 24416,
+        "name": "Code.exe",
+        "cpu_percent": 16.1,
+        "rss_mb": 213.3
+      },
+      {
+        "pid": 1360,
+        "name": "Code.exe",
+        "cpu_percent": 5.8,
+        "rss_mb": 407.5
+      },
+      {
+        "pid": 14988,
+        "name": "claude.exe",
+        "cpu_percent": 4.8,
+        "rss_mb": 357.4
+      },
+      {
+        "pid": 4,
+        "name": "System",
+        "cpu_percent": 4.5,
+        "rss_mb": 0.2
+      },
+      {
+        "pid": 1788,
+        "name": "dwm.exe",
+        "cpu_percent": 4.3,
+        "rss_mb": 84.4
+      },
+      {
+        "pid": 22572,
+        "name": "Code.exe",
+        "cpu_percent": 2.6,
+        "rss_mb": 475.1
+      },
+      {
+        "pid": 2504,
+        "name": "logioptionsplus_agent.exe",
+        "cpu_percent": 2.1,
+        "rss_mb": 130.9
+      },
+      {
+        "pid": 24228,
+        "name": "Code.exe",
+        "cpu_percent": 2.1,
+        "rss_mb": 358.4
+      }
+    ],
+    "concurrent_python": [
+      {
+        "pid": 1160,
+        "cmd": "<REPOSITORY>/UAV-EnergyCast\\.venv-final-clean\\Scripts\\python.exe scripts/v6/exp67_benchmark.py C"
+      }
+    ]
+  },
+  "torch_threads": 2,
+  "machine_idle_flag": true,
+  "threads": 2,
+  "ticks": 300
+}

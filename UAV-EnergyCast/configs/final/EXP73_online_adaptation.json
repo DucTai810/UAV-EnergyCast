@@ -1,0 +1,39 @@
+{
+  "experiment_id": "EXP73_online_adaptation",
+  "directive": "docs/final_phase/FINAL_MASTER_PROMPT.md section 7 (strictly causal prequential adaptation; not zero-shot generalisation)",
+  "frozen_before": "any adapted forecast is scored; committed with src/energycast_final/online.py, its tests and scripts/final/exp73_online.py",
+  "distinct_from_history": "EXP38 adapted the width of calibration intervals from delayed feedback (interval calibration); EXP10/EXP37 adapted on target prefixes. EXP73 corrects the point forecasts of a frozen model with per-step bias estimates from matured errors inside each flight; the frozen predictors and checkpoints are not changed.",
+  "information_regime": "prequential: within one flight, at forecast origin t the adapter may use the errors of forecasts issued at earlier origins t' whose target time t' + h <= t (the observation has arrived). Origins are on the 5-s grid of the joint_task windows; forecasts exist only at eligible origins.",
+  "tick_order": "at each origin t: (1) ingest observations up to t; (2) mature every stored forecast step (t', h) with t' + h <= t that has not matured yet; (3) update the per-step bias of each target in order of target time t' + h, then h; (4) issue the base forecast at t plus the current biases. Issued forecasts are stored immutably; residuals are relative to the frozen base forecast (never to an adapted forecast), so corrections are not applied twice.",
+  "reset": "all adapter state is reset at the start of every flight (no continuous-history carry-over is defined)",
+  "bases_frozen": {
+    "SelectedMA": "power: A3-lock window; speed: EXP52 window (causal statistical comparator, row B of the ladder when combined with the same correction)",
+    "Historical_TCNs": "D_power_only / E_speed_only (EXP53)",
+    "RES_local": "EXP70 primary candidate (frozen after EXP70)",
+    "ACEM_G": "EXP61 ACEM-Net ensemble"
+  },
+  "ladder": {
+    "A": "frozen base, no updates",
+    "B": "SelectedMA with and without correction C (statistical comparator under the same information budget)",
+    "C": "per target and per step h = 1..60: b_h <- (1 - alpha) b_h + alpha * clip(r, -c_h, c_h), r = y(t' + h) - y_hat_base(t', h); adapted forecast max(0, y_hat_base(t, h) + b_h); alpha in {0.05, 0.15, 0.4}; c_h = 3 x the std of the base model's step-h residual on source validation",
+    "D": "bounded affine/RLS correction: run only if C improves a base by >= 5% at 60 s on source validation; otherwise NOT RUN",
+    "E": "lightweight residual-head update: run only if C shows that potential and D does not capture it; otherwise NOT RUN (no full-network fine-tuning)"
+  },
+  "selection": "alpha per base and target by source-validation macro-flight 60-s cumulative MAE of the adapted trajectory; written to a lock before any other split is scored",
+  "trajectory_consistency": "the full 60-step adapted trajectory is re-integrated for energy (Wh) and distance (m); horizons 1/5/10/30/60 are read from it",
+  "evaluation": {
+    "gate_split": "source calibration flights (source data not used for the alpha selection)",
+    "exploratory": "source_test and target_test (exposed cohorts), and KIOS 2024 only if compatible stored predictions exist (exposed)",
+    "phases": "cold start = origins with no matured 60-s step yet (t - first issued origin of the flight < 60 s); post-warm-up = the rest; all origins",
+    "reported": "macro-flight MAE/RMSE at 1/5/10/30/60 s, signed bias, update counts per flight, share of clipped residuals, error drift by phase, runtime per update"
+  },
+  "gate_FINAL_O": {
+    "improvement": "adapted base vs the same frozen base on source calibration flights: 60-s cumulative MAE <= 0.95 x and paired 95% CI upper bound < 0",
+    "stability": "on cold-start and on post-warm-up origins separately, the adapted 60-s cumulative MAE is not above the frozen base by more than 2%",
+    "statistical_control": "the adapted neural base is also compared with SelectedMA + C (same information) and reported",
+    "causality": "tests/final/test_online.py passes (future-mutation invariance, maturity timing, per-flight reset, replay-seek determinism)",
+    "latency": "mean adapter overhead per UAV update < 1 ms on this CPU",
+    "decision": "per base and target; PASS if improvement, stability, causality and latency hold for at least one neural base and one target in both directions; PARTIAL if in one direction; FAIL otherwise. A pass applies only to this prequential regime."
+  },
+  "bootstrap": {"replicates": 2000, "seed": 7301}
+}

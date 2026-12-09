@@ -1,0 +1,14 @@
+{
+  "flight_inventory_rows": 271,
+  "flight_info_rows": 270,
+  "in_inventory_not_in_flight_info": [
+    "UavR_P0A30VarS8_8"
+  ],
+  "in_flight_info_not_in_inventory": [],
+  "cells_that_differ": {
+    "UavR|FAVS": {
+      "inventory": 19,
+      "flight_info": 18
+    }
+  }
+}

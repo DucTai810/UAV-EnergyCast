@@ -1,0 +1,126 @@
+{
+  "created_utc": "2026-12-04T17:32:16+00:00",
+  "config": {
+    "experiment_id": "EXP66_robust_mission_decisions",
+    "locked_before": "the EXP61/62 selection lock, the EXP63 policies, the EXP64 calibrators and any V6 mission outcome; written after the EXP58 denominator breakdown only (historical, V5 policies)",
+    "parent_protocol": "configs/v5/EXP58_mission_decisions.json (engine, truth, censoring, seeds, fleets, multipliers, routes, reserve, mission types); unchanged unless stated",
+    "engine": "energycast.mission_intelligence (V4, unchanged) and scripts/v5/exp58_missions.py (imported, not edited): Truth, recorded_cost, path_time, build_missions, legs, simulate, episode_metrics, paired",
+    "historical_reference": {
+      "name": "H_EXP58",
+      "rule": "the EXP58 protocol re-run with the V6 policies added; the V5 policies must reproduce the stored EXP58 decisions exactly (row-level check of assigned, truth_evaluable, completed, reserve_violation); the EXP58 Gate H result (FAIL) is preserved and is not re-decided"
+    },
+    "new_scenario": {
+      "name": "S_local",
+      "justification": "EXP58 denominator breakdown (R_continuation, primary mapping, traffic+bridge, 648 requests per policy): 324 requests (half) had no available agent (M100D median 0 available agents: incomplete power prefix or window at the request times), every forecasting policy assigned 0 missions at 5 Wh, and 9-18 of 30-61 assignments at 10-20 Wh were censored because the true route outlasted the recording. Missions 600-1100 m from agents need 2-4 min of flight at the recorded speeds, which exceeds both the small declared budgets and the remaining recordings.",
+      "changes": {
+        "mission_and_agent_geometry": "mission waypoints and agent start positions drawn uniformly in [450, 750] x [450, 750] m (around S-CENTRAL at (570, 600)), same random generator order and seeds as EXP58 (rng.uniform(450, 750) replaces rng.uniform(600, 1100) and rng.uniform(600, 1000))",
+        "initial_budgets_wh": [
+          10,
+          20,
+          40
+        ]
+      },
+      "unchanged": "engine, stations, mission types and timing, deadlines, service and hover times, reserve fraction 0.1, seeds, fleet sizes, multipliers, routes, mappings, agent availability rule, truth and censoring",
+      "status": "secondary; reported separately from H_EXP58, never pooled; chosen to enlarge the truth-evaluable denominator, not for any policy's performance (no V6 policy had been simulated)"
+    },
+    "policies": {
+      "Random": "EXP58",
+      "Nearest": "EXP58",
+      "HighestBattery": "EXP58",
+      "CurrentPower_ConstantSpeed": "EXP58",
+      "MovingAverage": "EXP58 (source-selected MA power + source-selected MA speed); mandatory strong baseline",
+      "V4_frozen": "EXP58",
+      "Independent": "EXP58",
+      "Joint_CEM_Net": "EXP58",
+      "V5_method": "EXP58",
+      "V6_forecasting": "selected V6 forecaster of the EXP61/62 source-validation lock for the mapped direction: average power = mean of its 60-s power trajectory (V5 D_power_only if the selected model is speed-only); planning speed = mean of its 60-s speed trajectory",
+      "V6_adaptive": "EXP63 frozen V6 range method for the mapped direction (adaptive policy if it advanced, else A1 = V6_forecasting; then reported as coinciding)",
+      "V6_uncertainty": "only if Gate V6-G passes: power = 60-s energy upper bound / 60 s and speed = 60-s distance lower bound / 60 s from the EXP64 selected calibrated method at the 90% level, applied to the V6 point forecasts; otherwise NOT_APPLICABLE and not simulated"
+    },
+    "gate_V6_I": {
+      "scenario": "H_EXP58 (R_continuation, primary mission types traffic and bridge, primary model mapping, all budgets and multipliers)",
+      "candidate": "V6_adaptive (the V6 range method; identical to V6_forecasting when the adaptive policy did not advance); V6_uncertainty replaces it as candidate only if simulated",
+      "references": [
+        "V4_frozen",
+        "MovingAverage"
+      ],
+      "criterion": "reserve-violation rate over evaluable assignments lower with paired-episode bootstrap 95% CI upper bound < 0, AND completion rate over all requests not lower by more than 0.02 (mean difference >= -0.02); the EXP58 criterion with MovingAverage as the second reference (Master Prompt V6 15.10)",
+      "decision": "PASS if both references are beaten; PARTIAL if one; FAIL if none",
+      "secondary": "the same comparison on S_local and versus V5_method and CurrentPower_ConstantSpeed, reported, not part of the gate"
+    },
+    "statistics": {
+      "primary": "paired episode-level bootstrap, 2,000 replicates, seed 6601 (EXP58 method; approximate because episodes reuse flights)",
+      "sensitivity": "cluster bootstrap over dataset x seed (6 clusters: the flight order and geometry are drawn per seed), seed 6602",
+      "false_rejection": "reported descriptively, not used for ranking (no reliable uncertainty for it)",
+      "trade_off": "completion-versus-violation and assignment-coverage table per policy; policies with lower assignment rates are never ranked better on violations alone"
+    },
+    "reporting": [
+      "total requests",
+      "assigned",
+      "truth-evaluable",
+      "censored",
+      "rejected (unassigned with at least one available agent)",
+      "no available agent",
+      "completed",
+      "reserve violations",
+      "false-feasible and false rejections",
+      "warning lead time (Return-to-Home)",
+      "reassignment frequency and unnecessary switches",
+      "interruptions",
+      "response time",
+      "remaining reserve",
+      "charging feasibility",
+      "decision runtime"
+    ],
+    "claims": "trace-driven simulation on exposed test flights; no physical safety, no physical energy saving, no route-conditioned forecasting; budgets are declared scenarios, not capacities",
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 6601,
+      "cluster_seed": 6602
+    }
+  },
+  "config_sha256": "0dbebe59fe28ea2cb48b9232a8211faa1ddb7c30e8d850c52802a93b16786f2b",
+  "git": {
+    "branch": "v6",
+    "commit": "e316f1e197b61d8e7c3b20966f8c4bbe9aaab331",
+    "dirty_files": [
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/folds/",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/logs/"
+    ]
+  },
+  "parent_config_sha256": "34a97136b422d85819b824d541a8b0d4b71d79a60b3c99310570dd1b6f1f4293",
+  "simulator_sha256": "2ef0e10c7dadc440ae78744dda0c8e8c31e5454d49671df24cf42ef762ab24c9",
+  "engine_sha256": "b174416df910029380035006d0f5bfd39c1de154961557904c79b17d82cd5fb4",
+  "policies": [
+    "Random",
+    "Nearest",
+    "HighestBattery",
+    "CurrentPower_ConstantSpeed",
+    "MovingAverage",
+    "V4_frozen",
+    "Independent",
+    "Joint_CEM_Net",
+    "V5_method",
+    "V6_forecasting",
+    "V6_adaptive"
+  ],
+  "v6_uncertainty": "NOT_APPLICABLE (Gate V6-G MISSING)",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "lock_sha256": "2c9b792e14163beee6aa45d833c92a43b0a0a1d632ccf36bba56463572790050",
+  "policy_sha256": {
+    "AMOVFLY_to_M100D": "bbee63f6967481ee21efacbe53e7e1258af14c3bb182f1cf5aefa33284c23e79",
+    "M100D_to_AMOVFLY": "4ae0838c175cc6dccfcaede3ad277142753bd25996cad5cc30772695ecc3897f"
+  }
+}

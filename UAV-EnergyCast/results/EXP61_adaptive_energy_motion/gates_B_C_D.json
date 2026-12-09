@@ -1,0 +1,260 @@
+{
+  "created_utc": "2026-12-04T17:26:04+00:00",
+  "lock_file": "results\\EXP61_adaptive_energy_motion\\selection_lock_validation.json",
+  "lock_sha256": "2c9b792e14163beee6aa45d833c92a43b0a0a1d632ccf36bba56463572790050",
+  "latency_file": "results\\EXP61_adaptive_energy_motion\\latency_cpu_batch1.csv",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "B5_rule": "3-member ensemble batch-1 p95 at the configured torch threads (3); ACEM_G p95 <= 2 x (D_power_only p95 + E_speed_only p95), all measured in this session",
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "B": {
+        "B1": false,
+        "B1_bootstrap": {
+          "n_flights": 41,
+          "difference": -0.431273605765366,
+          "ci95_low": -1.1657244206928625,
+          "ci95_high": 0.22133212511132347,
+          "relative": -0.021323266445848296,
+          "reference_mean": 20.225494384765625,
+          "ratio": 0.9786767959594727
+        },
+        "B2": true,
+        "B2_vs_Fixed_fusion": {
+          "n_flights": 41,
+          "difference": -1.094496668838873,
+          "ci95_low": -1.6998255293543745,
+          "ci95_high": -0.5278438466351207,
+          "relative": -0.052396551432429744,
+          "reference_mean": 20.888715744018555,
+          "ratio": 0.9476035833358765
+        },
+        "B2_vs_Partial_sharing": {
+          "n_flights": 41,
+          "difference": -0.7063015495858541,
+          "ci95_low": -1.3021142465312308,
+          "ci95_high": -0.14236997656705946,
+          "relative": -0.034452859013139464,
+          "reference_mean": 20.500520706176758,
+          "ratio": 0.9655472636222839
+        },
+        "B3": true,
+        "B4": true,
+        "B4_seed_mae": {
+          "seed42": 21.340349197387695,
+          "seed43": 19.651836395263672,
+          "seed44": 20.47941780090332
+        },
+        "B4_E_seed_mae": {
+          "seed42": 21.090312957763672,
+          "seed43": 20.8052978515625,
+          "seed44": 20.46706771850586
+        },
+        "B4_E_seed_mean": 20.787559509277344,
+        "B5": true,
+        "B5_p95_ms": {
+          "ACEM_G": 19.57764499948098,
+          "D_power_only": 10.181080000074871,
+          "E_speed_only": 9.455410000464326
+        }
+      },
+      "B_full": false,
+      "B_core": false,
+      "promoted": false,
+      "C": {
+        "C1_ratio": 0.9462458494135606,
+        "C2_ratio": 0.944193757470641,
+        "C1": true,
+        "C2": true,
+        "pass": true
+      },
+      "D": {
+        "R1_vs_E": {
+          "n_flights": 41,
+          "difference": 0.016453158564683868,
+          "ci95_low": -0.6848815057335831,
+          "ci95_high": 0.7586292168716093,
+          "relative": 0.0008134861008429451,
+          "reference_mean": 20.225494384765625,
+          "ratio": 1.0008134841918945
+        },
+        "R1_vs_E_success": false,
+        "R1_vs_E_weak": false,
+        "ACEM_G_vs_ACEM_noR": {
+          "n_flights": 41,
+          "difference": -0.9446654726819295,
+          "ci95_low": -1.415583995638824,
+          "ci95_high": -0.5084114330570874,
+          "relative": -0.045550444617420714,
+          "reference_mean": 20.7388858795166,
+          "ratio": 0.9544496536254883
+        },
+        "ACEM_G_vs_ACEM_noR_success": false,
+        "ACEM_G_vs_ACEM_noR_weak": true,
+        "R2_secondary": {
+          "worst_group_R2": {
+            "regime": "vertical",
+            "mae_60s": 65.0783462524414,
+            "macro_regime_mean": 36.711080169677736,
+            "regimes_with_5_flights": [
+              "vertical",
+              "low_speed",
+              "accelerating",
+              "decelerating",
+              "steady"
+            ]
+          },
+          "worst_group_E": {
+            "regime": "vertical",
+            "mae_60s": 97.0057373046875,
+            "macro_regime_mean": 45.78847160339355,
+            "regimes_with_5_flights": [
+              "vertical",
+              "low_speed",
+              "accelerating",
+              "decelerating",
+              "steady"
+            ]
+          },
+          "worst_group_ratio": 0.6708711057783662,
+          "macro_ratio": 1.0211713823785475,
+          "criterion_met": true
+        }
+      },
+      "D_success": false,
+      "D_weak": true
+    },
+    "M100D_to_AMOVFLY": {
+      "B": {
+        "B1": true,
+        "B1_bootstrap": {
+          "n_flights": 27,
+          "difference": -6.667642699347602,
+          "ci95_low": -11.585581501324972,
+          "ci95_high": -1.8623943390669653,
+          "relative": -0.14963836771389838,
+          "reference_mean": 44.55837631225586,
+          "ratio": 0.850361704826355
+        },
+        "B2": true,
+        "B2_vs_Fixed_fusion": {
+          "n_flights": 27,
+          "difference": -8.46989596331561,
+          "ci95_low": -13.383535664169877,
+          "ci95_high": -3.910458278656006,
+          "relative": -0.1826958770156511,
+          "reference_mean": 46.36063003540039,
+          "ratio": 0.8173041343688965
+        },
+        "B2_vs_Partial_sharing": {
+          "n_flights": 27,
+          "difference": -7.163862687570077,
+          "ci95_low": -11.59282389305256,
+          "ci95_high": -2.8954713865562756,
+          "relative": -0.15900402457060844,
+          "reference_mean": 45.05459976196289,
+          "ratio": 0.8409959673881531
+        },
+        "B3": true,
+        "B4": true,
+        "B4_seed_mae": {
+          "seed42": 40.976680755615234,
+          "seed43": 39.08122253417969,
+          "seed44": 39.04960632324219
+        },
+        "B4_E_seed_mae": {
+          "seed42": 47.69786071777344,
+          "seed43": 45.43510818481445,
+          "seed44": 46.86958312988281
+        },
+        "B4_E_seed_mean": 46.6675173441569,
+        "B5": true,
+        "B5_p95_ms": {
+          "ACEM_G": 19.47380499987048,
+          "D_power_only": 9.714235000501503,
+          "E_speed_only": 9.348154999861435
+        }
+      },
+      "B_full": true,
+      "B_core": true,
+      "promoted": true,
+      "C": {
+        "C1_ratio": 0.9186289678344741,
+        "C2_ratio": 0.9718837637714389,
+        "C1": true,
+        "C2": true,
+        "pass": true
+      },
+      "D": {
+        "R1_vs_E": {
+          "n_flights": 27,
+          "difference": -4.564348538716634,
+          "ci95_low": -7.32680678985737,
+          "ci95_high": -2.1452339887619023,
+          "relative": -0.10243525272847974,
+          "reference_mean": 44.55837631225586,
+          "ratio": 0.8975648880004883
+        },
+        "R1_vs_E_success": true,
+        "R1_vs_E_weak": true,
+        "ACEM_G_vs_ACEM_noR": {
+          "n_flights": 27,
+          "difference": -9.07813333581995,
+          "ci95_low": -13.134305169847275,
+          "ci95_high": -5.166547679901126,
+          "relative": -0.19327978160152465,
+          "reference_mean": 46.9688720703125,
+          "ratio": 0.8067201375961304
+        },
+        "ACEM_G_vs_ACEM_noR_success": true,
+        "ACEM_G_vs_ACEM_noR_weak": true,
+        "R2_secondary": {
+          "worst_group_R2": {
+            "regime": "accelerating",
+            "mae_60s": 58.10350799560547,
+            "macro_regime_mean": 43.577846908569335,
+            "regimes_with_5_flights": [
+              "vertical",
+              "low_speed",
+              "accelerating",
+              "decelerating",
+              "steady"
+            ]
+          },
+          "worst_group_E": {
+            "regime": "accelerating",
+            "mae_60s": 58.97538375854492,
+            "macro_regime_mean": 45.6020622253418,
+            "regimes_with_5_flights": [
+              "vertical",
+              "low_speed",
+              "accelerating",
+              "decelerating",
+              "steady"
+            ]
+          },
+          "worst_group_ratio": 0.9852162765653368,
+          "macro_ratio": 0.988635280848914,
+          "criterion_met": true
+        }
+      },
+      "D_success": true,
+      "D_weak": true
+    }
+  },
+  "V6_B": "PARTIAL",
+  "V6_C": "PASS",
+  "V6_D": "PARTIAL",
+  "note": "Decided on source validation before any calibration or test scoring of the V6 candidates."
+}

@@ -1,0 +1,278 @@
+{
+  "created_utc": "2026-12-04T17:24:52+00:00",
+  "split": "source validation only (3-seed ensembles)",
+  "git": {
+    "branch": "v6",
+    "commit": "5d224edd930a2e8ea81af9ebb659766a25744d12",
+    "dirty_files": [
+      "M UAV-EnergyCast/results/logs/v6_run_log.csv",
+      "?? UAV-EnergyCast/docs/EXP66_MISSION_DECISION_PROTOCOL.md",
+      "?? UAV-EnergyCast/results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/",
+      "?? UAV-EnergyCast/results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/",
+      "?? UAV-EnergyCast/results/EXP61_adaptive_energy_motion/logs/fit_AMOVFLY_to_M100D_acem.log",
+      "?? UAV-EnergyCast/results/EXP61_adaptive_energy_motion/logs/fit_M100D_to_AMOVFLY_acem.log",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/AMOVFLY_to_M100D/",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/M100D_to_AMOVFLY/",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/fit_AMOVFLY_to_M100D_R.log",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/fit_M100D_to_AMOVFLY_R.log"
+    ]
+  },
+  "configs": {
+    "V6_protocol.json": "bcd1da8687c81fea0ffcf8d748e7efb21bd2b2117b9177217078f37878fea837",
+    "V6_gates.json": "04fe1f749ac4d7a8aee36421cd1177d99e41826ccbf81f7003813d51aa028ce2",
+    "EXP61_acem_net.json": "1a1c6a4be2f20a23cd6f2479b550a3de5f24e42a8d1571ddfa8009d2eafaf630",
+    "EXP62_regime_aware.json": "40cd7a76ff68119017f84a13d38bf523debc699bd4e91ec577324262b546afc1"
+  },
+  "thresholds": {
+    "meaningful_ratio": 0.95,
+    "energy_tolerance_ratio": 1.05,
+    "min_group_flights": 5
+  },
+  "note": "No calibration or test prediction was scored before this file was written.",
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "validation_flights": 41,
+      "distance_mae_60s_m": {
+        "ACEM_G": 19.794221878051758,
+        "ACEM_noR": 20.7388858795166,
+        "Fixed_fusion": 20.888715744018555,
+        "Partial_sharing": 20.500520706176758,
+        "R1_regime_conditioned": 20.241947174072266,
+        "R2_regime_balanced": 20.653696060180664,
+        "E_speed_only": 20.225494384765625,
+        "G_joint_integrated": 21.869449615478516,
+        "H_speed_member": 21.105058670043945,
+        "G_capacity_matched": 20.716602325439453,
+        "EXP52_SelectedMA": 26.068710327148438,
+        "EXP52_Persistence": 69.44695281982422
+      },
+      "energy_mae_60s_wh": {
+        "ACEM_G": 0.13817904889583588,
+        "ACEM_noR": 0.13921506702899933,
+        "Fixed_fusion": 0.14107096195220947,
+        "Partial_sharing": 0.14048783481121063,
+        "D_power_only": 0.14602869749069214,
+        "G_joint_integrated": 0.14483286440372467,
+        "H_power_member": 0.15007144212722778,
+        "G_capacity_matched": 0.14071589708328247,
+        "V4_SelectedMA_power": 0.18667790293693542
+      },
+      "power_endpoint_mae_mean_w": {
+        "ACEM_G": 18.134682846069335,
+        "ACEM_noR": 18.32798042297363,
+        "Fixed_fusion": 18.226395225524904,
+        "Partial_sharing": 18.916174697875977,
+        "D_power_only": 19.206526947021484,
+        "G_joint_integrated": 18.609643745422364
+      },
+      "gate_C_inputs": {
+        "ACEM_G": {
+          "C1_ratio": 0.9462458494135606,
+          "C2_ratio": 0.944193757470641,
+          "C1": true,
+          "C2": true,
+          "pass": true
+        },
+        "ACEM_noR": {
+          "C1_ratio": 0.9533404695188279,
+          "C2_ratio": 0.9542579183383232,
+          "C1": true,
+          "C2": true,
+          "pass": true
+        },
+        "Fixed_fusion": {
+          "C1_ratio": 0.966049580502499,
+          "C2_ratio": 0.9489688206410177,
+          "C1": true,
+          "C2": true,
+          "pass": true
+        },
+        "Partial_sharing": {
+          "C1_ratio": 0.9620563438920307,
+          "C2_ratio": 0.9848826261017204,
+          "C1": true,
+          "C2": true,
+          "pass": true
+        }
+      },
+      "gate_B_inputs": {
+        "B1": false,
+        "B1_bootstrap": {
+          "n_flights": 41,
+          "difference": -0.431273605765366,
+          "ci95_low": -1.1657244206928625,
+          "ci95_high": 0.22133212511132347,
+          "relative": -0.021323266445848296,
+          "reference_mean": 20.225494384765625,
+          "ratio": 0.9786767959594727
+        },
+        "B2": true,
+        "B2_vs_Fixed_fusion": {
+          "n_flights": 41,
+          "difference": -1.094496668838873,
+          "ci95_low": -1.6998255293543745,
+          "ci95_high": -0.5278438466351207,
+          "relative": -0.052396551432429744,
+          "reference_mean": 20.888715744018555,
+          "ratio": 0.9476035833358765
+        },
+        "B2_vs_Partial_sharing": {
+          "n_flights": 41,
+          "difference": -0.7063015495858541,
+          "ci95_low": -1.3021142465312308,
+          "ci95_high": -0.14236997656705946,
+          "relative": -0.034452859013139464,
+          "reference_mean": 20.500520706176758,
+          "ratio": 0.9655472636222839
+        },
+        "B3": true,
+        "B4": true,
+        "B4_seed_mae": {
+          "seed42": 21.340349197387695,
+          "seed43": 19.651836395263672,
+          "seed44": 20.47941780090332
+        },
+        "B4_E_seed_mae": {
+          "seed42": 21.090312957763672,
+          "seed43": 20.8052978515625,
+          "seed44": 20.46706771850586
+        },
+        "B4_E_seed_mean": 20.787559509277344,
+        "B5": "pending latency stage"
+      },
+      "selected_V6_forecaster": "ACEM_G",
+      "eligible_candidates": [
+        "ACEM_G",
+        "ACEM_noR",
+        "Fixed_fusion",
+        "Partial_sharing",
+        "R1_regime_conditioned",
+        "R2_regime_balanced"
+      ]
+    },
+    "M100D_to_AMOVFLY": {
+      "validation_flights": 27,
+      "distance_mae_60s_m": {
+        "ACEM_G": 37.8907356262207,
+        "ACEM_noR": 46.9688720703125,
+        "Fixed_fusion": 46.36063003540039,
+        "Partial_sharing": 45.05459976196289,
+        "R1_regime_conditioned": 39.99403381347656,
+        "R2_regime_balanced": 44.05198287963867,
+        "E_speed_only": 44.55837631225586,
+        "G_joint_integrated": 44.593170166015625,
+        "H_speed_member": 47.13362121582031,
+        "G_capacity_matched": 45.15190887451172,
+        "EXP52_SelectedMA": 165.62088012695312,
+        "EXP52_Persistence": 191.71148681640625
+      },
+      "energy_mae_60s_wh": {
+        "ACEM_G": 0.5376395583152771,
+        "ACEM_noR": 0.5757849812507629,
+        "Fixed_fusion": 0.5781351923942566,
+        "Partial_sharing": 0.5756480097770691,
+        "D_power_only": 0.5852630138397217,
+        "G_joint_integrated": 0.5678655505180359,
+        "H_power_member": 0.5806621313095093,
+        "G_capacity_matched": 0.5725791454315186,
+        "V4_SelectedMA_power": 0.7845475077629089
+      },
+      "power_endpoint_mae_mean_w": {
+        "ACEM_G": 69.16814041137695,
+        "ACEM_noR": 70.47372512817383,
+        "Fixed_fusion": 70.45266571044922,
+        "Partial_sharing": 69.57468109130859,
+        "D_power_only": 71.16914901733398,
+        "G_joint_integrated": 70.2837532043457
+      },
+      "gate_C_inputs": {
+        "ACEM_G": {
+          "C1_ratio": 0.9186289678344741,
+          "C2_ratio": 0.9718837637714389,
+          "C1": true,
+          "C2": true,
+          "pass": true
+        },
+        "ACEM_noR": {
+          "C1_ratio": 0.9838055158709306,
+          "C2_ratio": 0.9902285765846269,
+          "C1": true,
+          "C2": true,
+          "pass": true
+        },
+        "Fixed_fusion": {
+          "C1_ratio": 0.987821165395876,
+          "C2_ratio": 0.9899326700293937,
+          "C1": true,
+          "C2": true,
+          "pass": true
+        },
+        "Partial_sharing": {
+          "C1_ratio": 0.9835714818205038,
+          "C2_ratio": 0.9775960799301248,
+          "C1": true,
+          "C2": true,
+          "pass": true
+        }
+      },
+      "gate_B_inputs": {
+        "B1": true,
+        "B1_bootstrap": {
+          "n_flights": 27,
+          "difference": -6.667642699347602,
+          "ci95_low": -11.585581501324972,
+          "ci95_high": -1.8623943390669653,
+          "relative": -0.14963836771389838,
+          "reference_mean": 44.55837631225586,
+          "ratio": 0.850361704826355
+        },
+        "B2": true,
+        "B2_vs_Fixed_fusion": {
+          "n_flights": 27,
+          "difference": -8.46989596331561,
+          "ci95_low": -13.383535664169877,
+          "ci95_high": -3.910458278656006,
+          "relative": -0.1826958770156511,
+          "reference_mean": 46.36063003540039,
+          "ratio": 0.8173041343688965
+        },
+        "B2_vs_Partial_sharing": {
+          "n_flights": 27,
+          "difference": -7.163862687570077,
+          "ci95_low": -11.59282389305256,
+          "ci95_high": -2.8954713865562756,
+          "relative": -0.15900402457060844,
+          "reference_mean": 45.05459976196289,
+          "ratio": 0.8409959673881531
+        },
+        "B3": true,
+        "B4": true,
+        "B4_seed_mae": {
+          "seed42": 40.976680755615234,
+          "seed43": 39.08122253417969,
+          "seed44": 39.04960632324219
+        },
+        "B4_E_seed_mae": {
+          "seed42": 47.69786071777344,
+          "seed43": 45.43510818481445,
+          "seed44": 46.86958312988281
+        },
+        "B4_E_seed_mean": 46.6675173441569,
+        "B5": "pending latency stage"
+      },
+      "selected_V6_forecaster": "ACEM_G",
+      "eligible_candidates": [
+        "ACEM_G",
+        "ACEM_noR",
+        "Fixed_fusion",
+        "Partial_sharing",
+        "R1_regime_conditioned",
+        "R2_regime_balanced"
+      ]
+    }
+  },
+  "fold_candidate": {
+    "candidate": "ACEM_G",
+    "rule": "the folds evaluate one V6 forecasting structure: the candidate with the lowest AMOVFLY_to_M100D source-validation 60 s distance MAE among ACEM_G, ACEM_noR, Fixed_fusion, Partial_sharing (EXP61), R1 and R2, provided that its energy (if multi-task) passes the V6-C tolerance; it is fixed and not reselected per fold (V5 EXP57 rule)"
+  }
+}

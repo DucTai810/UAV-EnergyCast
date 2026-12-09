@@ -1,0 +1,9 @@
+{
+  "created_utc": "2026-12-05T10:23:50+00:00",
+  "fitted_on": "source validation flights only",
+  "gamma": {
+    "AMOVFLY_to_M100D": 1.25,
+    "M100D_to_AMOVFLY": 2.0
+  },
+  "config_sha256": "002123121663cc2157b60ee03a8d5c5e8a088a0b21fd764099ad765a4083c311"
+}

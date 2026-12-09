@@ -1,0 +1,294 @@
+{
+  "created_utc": "2026-12-04T17:24:52+00:00",
+  "split": "source validation only (3-seed ensembles)",
+  "git": {
+    "branch": "v6",
+    "commit": "5d224edd930a2e8ea81af9ebb659766a25744d12",
+    "dirty_files": [
+      "M UAV-EnergyCast/results/logs/v6_run_log.csv",
+      "?? UAV-EnergyCast/docs/EXP66_MISSION_DECISION_PROTOCOL.md",
+      "?? UAV-EnergyCast/results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/",
+      "?? UAV-EnergyCast/results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/",
+      "?? UAV-EnergyCast/results/EXP61_adaptive_energy_motion/logs/fit_AMOVFLY_to_M100D_acem.log",
+      "?? UAV-EnergyCast/results/EXP61_adaptive_energy_motion/logs/fit_M100D_to_AMOVFLY_acem.log",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/AMOVFLY_to_M100D/",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/M100D_to_AMOVFLY/",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/fit_AMOVFLY_to_M100D_R.log",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/fit_M100D_to_AMOVFLY_R.log"
+    ]
+  },
+  "configs": {
+    "V6_protocol.json": "bcd1da8687c81fea0ffcf8d748e7efb21bd2b2117b9177217078f37878fea837",
+    "V6_gates.json": "04fe1f749ac4d7a8aee36421cd1177d99e41826ccbf81f7003813d51aa028ce2",
+    "EXP61_acem_net.json": "1a1c6a4be2f20a23cd6f2479b550a3de5f24e42a8d1571ddfa8009d2eafaf630",
+    "EXP62_regime_aware.json": "40cd7a76ff68119017f84a13d38bf523debc699bd4e91ec577324262b546afc1"
+  },
+  "thresholds": {
+    "meaningful_ratio": 0.95,
+    "energy_tolerance_ratio": 1.05,
+    "min_group_flights": 5
+  },
+  "note": "No calibration or test prediction was scored before this file was written.",
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "validation_flights": 41,
+      "distance_mae_60s_m": {
+        "ACEM_G": 19.794221878051758,
+        "ACEM_noR": 20.7388858795166,
+        "Fixed_fusion": 20.888715744018555,
+        "Partial_sharing": 20.500520706176758,
+        "R1_regime_conditioned": 20.241947174072266,
+        "R2_regime_balanced": 20.653696060180664,
+        "E_speed_only": 20.225494384765625,
+        "G_joint_integrated": 21.869449615478516,
+        "H_speed_member": 21.105058670043945,
+        "G_capacity_matched": 20.716602325439453,
+        "EXP52_SelectedMA": 26.068710327148438,
+        "EXP52_Persistence": 69.44695281982422
+      },
+      "energy_mae_60s_wh": {
+        "ACEM_G": 0.13817904889583588,
+        "ACEM_noR": 0.13921506702899933,
+        "Fixed_fusion": 0.14107096195220947,
+        "Partial_sharing": 0.14048783481121063,
+        "D_power_only": 0.14602869749069214,
+        "G_joint_integrated": 0.14483286440372467,
+        "H_power_member": 0.15007144212722778,
+        "G_capacity_matched": 0.14071589708328247,
+        "V4_SelectedMA_power": 0.18667790293693542
+      },
+      "power_endpoint_mae_mean_w": {
+        "ACEM_G": 18.134682846069335,
+        "ACEM_noR": 18.32798042297363,
+        "Fixed_fusion": 18.226395225524904,
+        "Partial_sharing": 18.916174697875977,
+        "D_power_only": 19.206526947021484,
+        "G_joint_integrated": 18.609643745422364
+      },
+      "gate_D_inputs": {
+        "R1_vs_E": {
+          "n_flights": 41,
+          "difference": 0.016453158564683868,
+          "ci95_low": -0.6848815057335831,
+          "ci95_high": 0.7586292168716093,
+          "relative": 0.0008134861008429451,
+          "reference_mean": 20.225494384765625,
+          "ratio": 1.0008134841918945
+        },
+        "R1_vs_E_success": false,
+        "R1_vs_E_weak": false,
+        "ACEM_G_vs_ACEM_noR": {
+          "n_flights": 41,
+          "difference": -0.9446654726819295,
+          "ci95_low": -1.415583995638824,
+          "ci95_high": -0.5084114330570874,
+          "relative": -0.045550444617420714,
+          "reference_mean": 20.7388858795166,
+          "ratio": 0.9544496536254883
+        },
+        "ACEM_G_vs_ACEM_noR_success": false,
+        "ACEM_G_vs_ACEM_noR_weak": true,
+        "R2_secondary": {
+          "worst_group_R2": {
+            "regime": "vertical",
+            "mae_60s": 65.0783462524414,
+            "macro_regime_mean": 36.711080169677736,
+            "regimes_with_5_flights": [
+              "vertical",
+              "low_speed",
+              "accelerating",
+              "decelerating",
+              "steady"
+            ]
+          },
+          "worst_group_E": {
+            "regime": "vertical",
+            "mae_60s": 97.0057373046875,
+            "macro_regime_mean": 45.78847160339355,
+            "regimes_with_5_flights": [
+              "vertical",
+              "low_speed",
+              "accelerating",
+              "decelerating",
+              "steady"
+            ]
+          },
+          "worst_group_ratio": 0.6708711057783662,
+          "macro_ratio": 1.0211713823785475,
+          "criterion_met": true
+        }
+      },
+      "selected_V6_forecaster": "ACEM_G",
+      "worst_group": {
+        "R2_regime_balanced": {
+          "regime": "vertical",
+          "mae_60s": 65.0783462524414,
+          "macro_regime_mean": 36.711080169677736,
+          "regimes_with_5_flights": [
+            "vertical",
+            "low_speed",
+            "accelerating",
+            "decelerating",
+            "steady"
+          ]
+        },
+        "E_speed_only": {
+          "regime": "vertical",
+          "mae_60s": 97.0057373046875,
+          "macro_regime_mean": 45.78847160339355,
+          "regimes_with_5_flights": [
+            "vertical",
+            "low_speed",
+            "accelerating",
+            "decelerating",
+            "steady"
+          ]
+        },
+        "R1_regime_conditioned": {
+          "regime": "vertical",
+          "mae_60s": 126.20832061767578,
+          "macro_regime_mean": 50.777106857299806,
+          "regimes_with_5_flights": [
+            "vertical",
+            "low_speed",
+            "accelerating",
+            "decelerating",
+            "steady"
+          ]
+        }
+      }
+    },
+    "M100D_to_AMOVFLY": {
+      "validation_flights": 27,
+      "distance_mae_60s_m": {
+        "ACEM_G": 37.8907356262207,
+        "ACEM_noR": 46.9688720703125,
+        "Fixed_fusion": 46.36063003540039,
+        "Partial_sharing": 45.05459976196289,
+        "R1_regime_conditioned": 39.99403381347656,
+        "R2_regime_balanced": 44.05198287963867,
+        "E_speed_only": 44.55837631225586,
+        "G_joint_integrated": 44.593170166015625,
+        "H_speed_member": 47.13362121582031,
+        "G_capacity_matched": 45.15190887451172,
+        "EXP52_SelectedMA": 165.62088012695312,
+        "EXP52_Persistence": 191.71148681640625
+      },
+      "energy_mae_60s_wh": {
+        "ACEM_G": 0.5376395583152771,
+        "ACEM_noR": 0.5757849812507629,
+        "Fixed_fusion": 0.5781351923942566,
+        "Partial_sharing": 0.5756480097770691,
+        "D_power_only": 0.5852630138397217,
+        "G_joint_integrated": 0.5678655505180359,
+        "H_power_member": 0.5806621313095093,
+        "G_capacity_matched": 0.5725791454315186,
+        "V4_SelectedMA_power": 0.7845475077629089
+      },
+      "power_endpoint_mae_mean_w": {
+        "ACEM_G": 69.16814041137695,
+        "ACEM_noR": 70.47372512817383,
+        "Fixed_fusion": 70.45266571044922,
+        "Partial_sharing": 69.57468109130859,
+        "D_power_only": 71.16914901733398,
+        "G_joint_integrated": 70.2837532043457
+      },
+      "gate_D_inputs": {
+        "R1_vs_E": {
+          "n_flights": 27,
+          "difference": -4.564348538716634,
+          "ci95_low": -7.32680678985737,
+          "ci95_high": -2.1452339887619023,
+          "relative": -0.10243525272847974,
+          "reference_mean": 44.55837631225586,
+          "ratio": 0.8975648880004883
+        },
+        "R1_vs_E_success": true,
+        "R1_vs_E_weak": true,
+        "ACEM_G_vs_ACEM_noR": {
+          "n_flights": 27,
+          "difference": -9.07813333581995,
+          "ci95_low": -13.134305169847275,
+          "ci95_high": -5.166547679901126,
+          "relative": -0.19327978160152465,
+          "reference_mean": 46.9688720703125,
+          "ratio": 0.8067201375961304
+        },
+        "ACEM_G_vs_ACEM_noR_success": true,
+        "ACEM_G_vs_ACEM_noR_weak": true,
+        "R2_secondary": {
+          "worst_group_R2": {
+            "regime": "accelerating",
+            "mae_60s": 58.10350799560547,
+            "macro_regime_mean": 43.577846908569335,
+            "regimes_with_5_flights": [
+              "vertical",
+              "low_speed",
+              "accelerating",
+              "decelerating",
+              "steady"
+            ]
+          },
+          "worst_group_E": {
+            "regime": "accelerating",
+            "mae_60s": 58.97538375854492,
+            "macro_regime_mean": 45.6020622253418,
+            "regimes_with_5_flights": [
+              "vertical",
+              "low_speed",
+              "accelerating",
+              "decelerating",
+              "steady"
+            ]
+          },
+          "worst_group_ratio": 0.9852162765653368,
+          "macro_ratio": 0.988635280848914,
+          "criterion_met": true
+        }
+      },
+      "selected_V6_forecaster": "ACEM_G",
+      "worst_group": {
+        "R2_regime_balanced": {
+          "regime": "accelerating",
+          "mae_60s": 58.10350799560547,
+          "macro_regime_mean": 43.577846908569335,
+          "regimes_with_5_flights": [
+            "vertical",
+            "low_speed",
+            "accelerating",
+            "decelerating",
+            "steady"
+          ]
+        },
+        "E_speed_only": {
+          "regime": "accelerating",
+          "mae_60s": 58.97538375854492,
+          "macro_regime_mean": 45.6020622253418,
+          "regimes_with_5_flights": [
+            "vertical",
+            "low_speed",
+            "accelerating",
+            "decelerating",
+            "steady"
+          ]
+        },
+        "R1_regime_conditioned": {
+          "regime": "accelerating",
+          "mae_60s": 53.12073516845703,
+          "macro_regime_mean": 42.369023132324216,
+          "regimes_with_5_flights": [
+            "vertical",
+            "low_speed",
+            "accelerating",
+            "decelerating",
+            "steady"
+          ]
+        }
+      }
+    }
+  },
+  "fold_candidate": {
+    "candidate": "ACEM_G",
+    "rule": "the folds evaluate one V6 forecasting structure: the candidate with the lowest AMOVFLY_to_M100D source-validation 60 s distance MAE among ACEM_G, ACEM_noR, Fixed_fusion, Partial_sharing (EXP61), R1 and R2, provided that its energy (if multi-task) passes the V6-C tolerance; it is fixed and not reselected per fold (V5 EXP57 rule)"
+  }
+}

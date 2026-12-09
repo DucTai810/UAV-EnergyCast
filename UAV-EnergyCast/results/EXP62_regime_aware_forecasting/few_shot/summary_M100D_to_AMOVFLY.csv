@@ -1,0 +1,15 @@
+direction,cohort,model,distance_mae_60s_m,flights
+M100D_to_AMOVFLY,target_test (exposed),finetuned_seed42,26.253963470458984,41
+M100D_to_AMOVFLY,target_test (exposed),zero_shot_seed42,75.51703643798828,41
+M100D_to_AMOVFLY,target_test (exposed),finetuned_seed43,25.164539337158203,41
+M100D_to_AMOVFLY,target_test (exposed),zero_shot_seed43,85.77711486816406,41
+M100D_to_AMOVFLY,target_test (exposed),finetuned_seed44,26.51089096069336,41
+M100D_to_AMOVFLY,target_test (exposed),zero_shot_seed44,76.1959457397461,41
+M100D_to_AMOVFLY,target_test (exposed),scratch_seed42,26.906991958618164,41
+M100D_to_AMOVFLY,target_test (exposed),scratch_seed43,26.91575050354004,41
+M100D_to_AMOVFLY,target_test (exposed),scratch_seed44,25.307233810424805,41
+M100D_to_AMOVFLY,target_test (exposed),finetuned_ensemble,24.549713134765625,41
+M100D_to_AMOVFLY,target_test (exposed),zero_shot_ensemble,73.33668518066406,41
+M100D_to_AMOVFLY,target_test (exposed),scratch_ensemble,25.259000778198242,41
+M100D_to_AMOVFLY,target_test (exposed),Persistence,67.45213317871094,41
+M100D_to_AMOVFLY,target_test (exposed),SelectedMA_source,29.22990608215332,41

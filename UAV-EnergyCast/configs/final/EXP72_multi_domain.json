@@ -1,0 +1,32 @@
+{
+  "experiment_id": "EXP72_multi_domain",
+  "directive": "docs/final_phase/FINAL_MASTER_PROMPT.md section 6",
+  "frozen_before": "any EXP72 model is fitted or scored; committed with its fit and evaluation scripts",
+  "question": "Does training on the authorised training portions of both AMOVFLY and M100D improve held-out flights of each dataset, and is any change attributable to data rather than architecture?",
+  "not_a_transfer_test": "Both datasets are seen in training: pooled results on held-out flights are not single-source zero-shot transfer and are reported separately from the historical cross-dataset protocol, which is preserved unchanged.",
+  "training_data": "AMOVFLY source-train windows of direction AMOVFLY_to_M100D (12,000-window cap, seed 42, identical to EXP53/EXP70) + all 1,436 M100D source-train windows of direction M100D_to_AMOVFLY; flights, UAV identities and splits are the original ones, so no flight appears in two splits",
+  "validation": "AMOVFLY validation (41 flights) + M100D validation (27 flights); learning-rate selection uses the macro-flight score over all 68 validation flights with pooled source-train scales",
+  "normalisation_and_anchors": "source statistics (floors, loss scales, global normalisers) from the pooled training windows only. One moving-average anchor window per target for both datasets, selected on pooled validation among {5, 10, 20, 30} s (power: mean over 5 horizons of standardised energy MAE, the A3 rule; speed: 60-s distance MAE, the EXP52 rule). No dataset-name routing, no target-test statistics.",
+  "configurations": {
+    "POOL_RES_local": "AnchoredForecaster local, pooled data, uniform sampling",
+    "POOL_DIRECT_global": "AnchoredForecaster global (direct comparator), pooled data, uniform sampling",
+    "POOL_RES_local_balanced": "POOL_RES_local with domain-balanced sampling (each dataset carries half of the sampling weight; flights within a dataset weighted by window count)"
+  },
+  "not_run": {
+    "domain_and_regime_balanced": "not justified: EXP62 regime-balanced training (R2) did not pass its gate and the regime proxies are not autopilot modes",
+    "leave_one_UAV_out_refits": "not rerun (cost); historical EXP08/EXP57/EXP62 held-out-UAV and held-out-scenario results are reported as they are; per-UAV errors of the pooled models on AMOVFLY test flights are given as diagnostics",
+    "few_shot_target_adaptation": "not run: the data cannot separate a designated adaptation subset from evaluation flights without reusing exposed cohorts"
+  },
+  "single_domain_references": "EXP70 RES_local and DIRECT_global of the matching source direction (AMOVFLY flights: AMOVFLY_to_M100D models; M100D flights: M100D_to_AMOVFLY models) on the same flights and origins",
+  "training": "learning rate in {1e-3, 3e-4} with seed 42, seeds 43 and 44 at the chosen rate, 3-seed ensemble; EXP52 budget keys; loss pointwise 1 + integrated 1",
+  "gate_FINAL_M": {
+    "evaluated_on": "source validation of each dataset (AMOVFLY 41 flights, M100D 27 flights)",
+    "data_benefit": "POOL_RES_local vs the single-domain RES_local on that dataset's validation flights: 60-s cumulative MAE <= 0.95 x and paired 95% CI upper bound < 0",
+    "architecture_under_pooling": "POOL_RES_local vs POOL_DIRECT_global, same criterion (descriptive)",
+    "data_effect_for_direct_architecture": "POOL_DIRECT_global vs single-domain DIRECT_global (descriptive), so that a data benefit is not attributed to the anchored architecture",
+    "decision": "PASS if a pooled configuration benefits at least one target on both datasets without degrading the other target by more than 5% at 60 s; PARTIAL if on one dataset; FAIL otherwise. Balanced vs uniform sampling is a secondary comparison."
+  },
+  "exploratory": "test flights of both datasets (exposed); per-UAV breakdown on AMOVFLY test; effective units reported as flights and UAVs",
+  "compute_budget": "3 configurations x 2 targets x 5 fits = 30 fits",
+  "bootstrap": {"replicates": 2000, "seed": 7201}
+}

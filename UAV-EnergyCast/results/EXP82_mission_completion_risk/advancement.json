@@ -1,0 +1,260 @@
+{
+  "criteria": {
+    "candidates": [
+      "RiskAware_Selected",
+      "Reliability_Selected"
+    ],
+    "references": [
+      "MovingAverage",
+      "Power_CS"
+    ],
+    "decision_strata": [
+      "AMOVFLY_within",
+      "M100D_within"
+    ],
+    "evaluable_if": "both candidate and reference have >= 30 truth-evaluable assignments in the stratum",
+    "criteria_vs_each_reference": {
+      "risk": "violation rate among truth-evaluable assignments lower by at least 0.02 (absolute) with the flight-clustered 95% CI upper bound below 0",
+      "utility": "completion rate over all requests not lower by more than 0.02 (point estimate; maximum acceptable completion degradation)",
+      "coverage": "assignment rate at least 0.8 x the reference's (minimum useful assignment coverage)"
+    },
+    "decision": "ADVANCES if all three criteria hold against both references in both decision strata; PARTIAL if they hold in exactly one evaluable decision stratum and the other is not evaluable or fails; FAIL otherwise. Transfer strata are reported separately and never rescue a decision.",
+    "application_default": "RiskAware_Selected if it ADVANCES; else Reliability_Selected if it ADVANCES; else the MovingAverage policy (validated statistical baseline). Neural and new policies remain available in research-comparison mode with their status shown."
+  },
+  "candidates": {
+    "RiskAware_Selected": {
+      "strata": {
+        "AMOVFLY_within": {
+          "checks": {
+            "MovingAverage": {
+              "evaluable": true,
+              "risk": false,
+              "utility": true,
+              "coverage": true,
+              "passes": false,
+              "violation_difference": -0.002163951297188672,
+              "ci": [
+                -0.010066453727370478,
+                0.006073399877247253
+              ],
+              "candidate": {
+                "evaluable": 841,
+                "violation_rate": 0.01070154577883472,
+                "completion_rate": 0.7111111111111111,
+                "assignment_rate": 0.8504273504273504
+              },
+              "reference": {
+                "evaluable": 855,
+                "violation_rate": 0.012865497076023392,
+                "completion_rate": 0.7213675213675214,
+                "assignment_rate": 0.8572649572649572
+              }
+            },
+            "Power_CS": {
+              "evaluable": true,
+              "risk": true,
+              "utility": true,
+              "coverage": true,
+              "passes": true,
+              "violation_difference": -0.031778362372715224,
+              "ci": [
+                -0.04521548847627831,
+                -0.017516292173624833
+              ],
+              "candidate": {
+                "evaluable": 841,
+                "violation_rate": 0.01070154577883472,
+                "completion_rate": 0.7111111111111111,
+                "assignment_rate": 0.8504273504273504
+              },
+              "reference": {
+                "evaluable": 871,
+                "violation_rate": 0.04247990815154994,
+                "completion_rate": 0.7128205128205128,
+                "assignment_rate": 0.8700854700854701
+              }
+            }
+          },
+          "evaluable": true,
+          "passes": false
+        },
+        "M100D_within": {
+          "checks": {
+            "MovingAverage": {
+              "evaluable": true,
+              "risk": false,
+              "utility": true,
+              "coverage": true,
+              "passes": false,
+              "violation_difference": -0.08917910447761195,
+              "ci": [
+                -0.24358974358974358,
+                0.098444079846869
+              ],
+              "candidate": {
+                "evaluable": 80,
+                "violation_rate": 0.075,
+                "completion_rate": 0.23052959501557632,
+                "assignment_rate": 0.43613707165109034
+              },
+              "reference": {
+                "evaluable": 67,
+                "violation_rate": 0.16417910447761194,
+                "completion_rate": 0.17445482866043613,
+                "assignment_rate": 0.4797507788161994
+              }
+            },
+            "Power_CS": {
+              "evaluable": true,
+              "risk": false,
+              "utility": true,
+              "coverage": true,
+              "passes": false,
+              "violation_difference": -0.125,
+              "ci": [
+                -0.2891566265060241,
+                0.0492776523390453
+              ],
+              "candidate": {
+                "evaluable": 80,
+                "violation_rate": 0.075,
+                "completion_rate": 0.23052959501557632,
+                "assignment_rate": 0.43613707165109034
+              },
+              "reference": {
+                "evaluable": 85,
+                "violation_rate": 0.2,
+                "completion_rate": 0.2118380062305296,
+                "assignment_rate": 0.5264797507788161
+              }
+            }
+          },
+          "evaluable": true,
+          "passes": false
+        }
+      },
+      "decision": "FAIL"
+    },
+    "Reliability_Selected": {
+      "strata": {
+        "AMOVFLY_within": {
+          "checks": {
+            "MovingAverage": {
+              "evaluable": true,
+              "risk": false,
+              "utility": true,
+              "coverage": true,
+              "passes": false,
+              "violation_difference": 0.0011695906432748534,
+              "ci": [
+                -0.008288670208119462,
+                0.011084615243862296
+              ],
+              "candidate": {
+                "evaluable": 855,
+                "violation_rate": 0.014035087719298246,
+                "completion_rate": 0.7205128205128205,
+                "assignment_rate": 0.8632478632478633
+              },
+              "reference": {
+                "evaluable": 855,
+                "violation_rate": 0.012865497076023392,
+                "completion_rate": 0.7213675213675214,
+                "assignment_rate": 0.8572649572649572
+              }
+            },
+            "Power_CS": {
+              "evaluable": true,
+              "risk": true,
+              "utility": true,
+              "coverage": true,
+              "passes": true,
+              "violation_difference": -0.028444820432251695,
+              "ci": [
+                -0.042587686281023586,
+                -0.012996117354992507
+              ],
+              "candidate": {
+                "evaluable": 855,
+                "violation_rate": 0.014035087719298246,
+                "completion_rate": 0.7205128205128205,
+                "assignment_rate": 0.8632478632478633
+              },
+              "reference": {
+                "evaluable": 871,
+                "violation_rate": 0.04247990815154994,
+                "completion_rate": 0.7128205128205128,
+                "assignment_rate": 0.8700854700854701
+              }
+            }
+          },
+          "evaluable": true,
+          "passes": false
+        },
+        "M100D_within": {
+          "checks": {
+            "MovingAverage": {
+              "evaluable": true,
+              "risk": false,
+              "utility": true,
+              "coverage": true,
+              "passes": false,
+              "violation_difference": 0.004241948153967001,
+              "ci": [
+                -0.1255552034560364,
+                0.16010322090401005
+              ],
+              "candidate": {
+                "evaluable": 95,
+                "violation_rate": 0.16842105263157894,
+                "completion_rate": 0.24610591900311526,
+                "assignment_rate": 0.5389408099688473
+              },
+              "reference": {
+                "evaluable": 67,
+                "violation_rate": 0.16417910447761194,
+                "completion_rate": 0.17445482866043613,
+                "assignment_rate": 0.4797507788161994
+              }
+            },
+            "Power_CS": {
+              "evaluable": true,
+              "risk": false,
+              "utility": true,
+              "coverage": true,
+              "passes": false,
+              "violation_difference": -0.03157894736842107,
+              "ci": [
+                -0.17035920245605068,
+                0.11219952707110233
+              ],
+              "candidate": {
+                "evaluable": 95,
+                "violation_rate": 0.16842105263157894,
+                "completion_rate": 0.24610591900311526,
+                "assignment_rate": 0.5389408099688473
+              },
+              "reference": {
+                "evaluable": 85,
+                "violation_rate": 0.2,
+                "completion_rate": 0.2118380062305296,
+                "assignment_rate": 0.5264797507788161
+              }
+            }
+          },
+          "evaluable": true,
+          "passes": false
+        }
+      },
+      "decision": "FAIL"
+    }
+  },
+  "application_default": "MovingAverage",
+  "created_utc": "2026-12-05T10:46:13+00:00",
+  "protocol_sha256": "d9725861b5e6677a0562f028452d0490cd57d93cb196fe2cd83977eba7f53bb5",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 8201,
+    "cluster": "flight of the fleet dataset's test pool"
+  }
+}

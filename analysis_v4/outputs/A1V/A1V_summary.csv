@@ -1,0 +1,5 @@
+scope,max_abs_pp,at,at_most_2pp_holds,min_pp,max_pp,substantial_portion_supported,cells,of,min_time_coverage_pct,max_time_coverage_pct
+"power effect, observed speed (as deployed)",6.20300751879699,AMOVFLY_to_MDFA 20 Wh,False,,,,,,,
+"power effect, realized mean speed",1.86129588568612,MDFA_to_AMOVFLY 5 Wh,True,,,,,,,
+speed effect,,,,35.41666666666667,77.66005923900661,True,,,,
+time intervals empirically conservative,,,,,,,6.0,6.0,97.42424242424241,100.0

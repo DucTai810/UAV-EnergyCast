@@ -1,0 +1,9 @@
+protocol,scope,policies,requests,available,available_share,assigned,assignment_share,censored,censored_share_of_assigned,evaluable
+"EXP58 schedule on the corrected simulator (EXP77, legacy prefix ledger, no waiting)",AMOVFLY / primary_V4_matched,10,9720,4990,0.5133744855967078,2465,0.2536008230452675,42,0.017038539553752535,2423
+"EXP58 schedule on the corrected simulator (EXP77, legacy prefix ledger, no waiting)",AMOVFLY / secondary_within_domain,10,9720,4986,0.512962962962963,2468,0.25390946502057615,50,0.02025931928687196,2418
+"EXP58 schedule on the corrected simulator (EXP77, legacy prefix ledger, no waiting)",M100D / primary_V4_matched,10,9720,1638,0.1685185185185185,469,0.04825102880658436,231,0.4925373134328358,238
+"EXP58 schedule on the corrected simulator (EXP77, legacy prefix ledger, no waiting)",M100D / secondary_within_domain,10,9720,1643,0.1690329218106996,445,0.045781893004115226,204,0.4584269662921348,241
+"EXP78 protocol (staggered launches, warm-up, waiting, charging)",AMOVFLY_to_M100D_transfer,10,3210,1914,0.5962616822429907,1974,0.6149532710280374,948,0.48024316109422494,1026
+"EXP78 protocol (staggered launches, warm-up, waiting, charging)",AMOVFLY_within,10,11700,9061,0.7744444444444445,10243,0.8754700854700854,1518,0.1481987698916333,8725
+"EXP78 protocol (staggered launches, warm-up, waiting, charging)",M100D_to_AMOVFLY_transfer,10,11700,8958,0.7656410256410257,10226,0.874017094017094,1473,0.1440445922159202,8753
+"EXP78 protocol (staggered launches, warm-up, waiting, charging)",M100D_within,10,3210,1949,0.6071651090342679,1951,0.6077881619937695,831,0.4259354177344951,1120

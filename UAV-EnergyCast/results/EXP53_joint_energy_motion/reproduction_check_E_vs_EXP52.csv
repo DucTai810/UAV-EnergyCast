@@ -1,0 +1,5 @@
+direction,lr,exp53_score,exp52_score,exp53_selected_update,exp52_selected_update,max_abs_weight_difference,identical_weights,options_differ
+AMOVFLY_to_M100D,0.001,0.18981558871363444,0.19212787223397582,1440,1520,6.016880989074707,False,"['channels', 'point_weights', 'integrated_weights']"
+AMOVFLY_to_M100D,0.0003,0.20785101666209763,0.2093358196292155,1520,1600,6.016880989074707,False,"['channels', 'point_weights', 'integrated_weights']"
+M100D_to_AMOVFLY,0.001,0.36652853850833544,0.34525049993229645,1520,1280,9.621915817260742,False,"['channels', 'point_weights', 'integrated_weights']"
+M100D_to_AMOVFLY,0.0003,0.4245301453271638,0.4102951052547509,1600,1600,9.621915817260742,False,"['channels', 'point_weights', 'integrated_weights']"

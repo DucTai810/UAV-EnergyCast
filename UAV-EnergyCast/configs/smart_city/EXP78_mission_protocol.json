@@ -1,0 +1,49 @@
+{
+  "experiment_id": "EXP78_mission_scenario_validity",
+  "directive": "UAV_ENERGYCAST_FINAL_SMART_CITY_AND_SUBMISSION.md section 6 (and 10.3 for the advancement rules, which are frozen in EXP82_benchmark_protocol.json)",
+  "frozen_before": "any mission outcome under this protocol is scored. The dataset constants are derived from source-development flights only (train, validation and calibration splits; never test) by scripts/smart_city/exp78_protocol.py derive, frozen write-once in configs/smart_city/EXP78_protocol_constants.json and committed before the first scored run. The original EXP58 protocol (configs/v5/EXP58_mission_decisions.json) is preserved unchanged.",
+  "status": "synthetic, trace-driven simulation; no physical aircraft, no route-conditioned flight, no safety certification",
+  "why_the_original_schedule_failed": [
+    "requests at 29 s: the 30-s window ending at 29 s includes row 0, where the acceleration channel is undefined in every test recording, so no UAV can be available",
+    "requests at 329 and 359 s (and every request after about 184 s): every M100D recording had ended (M100D development median length about 184 s)",
+    "M100D power gaps (leading missing rows, median 5) made the V4 prefix energy since recording start undefined for most M100D flights",
+    "one fixed request time per mission index for all fleets, independent of the recordings"
+  ],
+  "simulation_clock": "integer seconds from episode start; each virtual UAV replays one recorded test flight of the fleet dataset from its launch time; UAV j launches at a seeded uniform time in [0, S] with S = the development median recording length of the dataset (staggered launches: the fleet covers a longer period than one recording)",
+  "warm_up": "a UAV becomes AVAILABLE at the first second with a complete 30-s window of all five channels (missing acceleration at row 0 is never treated as valid; no imputation); the global request window starts at W = the development 90th percentile of the first complete-window time, rounded up to 10 s. Requests never arrive before W. Seconds a UAV spends in INSUFFICIENT_HISTORY are reported as warm-up, separate from operational rejections",
+  "request_window": "[W, S + L25 - 30] with L25 = development 25th percentile recording length (the last request leaves at least 30 s for the typical recording); constants per dataset in the constants file",
+  "arrivals": "homogeneous Poisson process (seeded) with rate lambda = rho x N_eff / E[T_busy], rho = 0.5 target utilisation, N_eff = N x Lmed / (S + Lmed) the expected number of launched-and-recording UAVs, E[T_busy] = the expected nominal mission time of the frozen mixes below + 1 s dispatch",
+  "nominal_speed": "v_ref = development median over flights of (recorded horizontal path length / recording length), per dataset; used only to place the synthetic geometry (metres = nominal seconds x v_ref) so that route classes mean the same nominal duration for both airframes",
+  "stations": {"S-CENTRAL": [0, 0], "S-EAST": [45, 15], "S-NORTH": [-15, 40], "units": "nominal seconds of flight (x v_ref metres)", "charge_s": {"S-CENTRAL": 120, "S-EAST": 180, "S-NORTH": 150}, "capacity": "ceil(N / 6) per station", "charge_model": "declared: duration = charge_s x (1 - remaining / allowance); the UAV leaves with exactly the declared allowance; FIFO queue; replay suspended on the ground; 30-s fresh history after take-off (simulated model, not a battery or charger model)"},
+  "uav_start": "each UAV launches at its home station (fleet index j modulo 3: S-CENTRAL, S-EAST, S-NORTH)",
+  "mission_types": {
+    "traffic_monitoring": {"share": 0.30, "service_s": 30, "priority": 2, "principal": true},
+    "bridge_inspection": {"share": 0.25, "service_s": 45, "priority": 2, "principal": true},
+    "road_inspection": {"share": 0.15, "service_s": 15, "priority": 1, "segment_nominal_s": 10, "note": "two waypoints, the second 10 nominal seconds from the first"},
+    "environmental_monitoring": {"share": 0.15, "service_s": 20, "priority": 1},
+    "infrastructure_monitoring": {"share": 0.15, "service_s": 30, "priority": 1}
+  },
+  "route_classes": {
+    "short": {"share": 0.35, "nominal_total_s": [30, 60], "note": "plausibly within the validated 60-s forecast horizon"},
+    "medium": {"share": 0.35, "nominal_total_s": [60, 180], "note": "extrapolated beyond 60 s"},
+    "long": {"share": 0.15, "nominal_total_s": [180, 360], "note": "extrapolated; may exceed short recordings (censoring reported)"},
+    "hover": {"share": 0.15, "nominal_travel_round_trip_s": [6, 16], "service_s": [60, 120], "note": "service-intensive hovering mission; service replaces the type service time"}
+  },
+  "geometry": "anchor station uniform; bearing uniform; one-way nominal travel r = max(3, (T - service) / 2) for the travel classes (T drawn uniformly in the class range); the waypoint is placed r x v_ref metres from the anchor station; route class labels come from the drawn T, the realised nominal duration is recorded",
+  "request_rules": {"max_wait_s": 60, "reevaluate_s": 10, "deadline": "none (completion time and response time are reported)", "priority": "pending requests are evaluated in priority order, then arrival"},
+  "fleet_sizes": [5, 10, 20],
+  "allowance": {"definition": "simulated allowance B = beta x E_ref granted at activation and after each charge, E_ref = development median power x development median recording length / 3600 (Wh); not a battery capacity, not a state of charge", "beta": [0.35, 0.6, 1.0], "reserve_fraction": 0.1},
+  "strata": {
+    "AMOVFLY_within": {"fleet_dataset": "AMOVFLY", "direction": "AMOVFLY_to_M100D", "flights": "AMOVFLY test (source test of the direction)"},
+    "M100D_within": {"fleet_dataset": "M100D", "direction": "M100D_to_AMOVFLY", "flights": "M100D test (source test)"},
+    "AMOVFLY_to_M100D_transfer": {"fleet_dataset": "M100D", "direction": "AMOVFLY_to_M100D", "flights": "M100D test (target test)"},
+    "M100D_to_AMOVFLY_transfer": {"fleet_dataset": "AMOVFLY", "direction": "M100D_to_AMOVFLY", "flights": "AMOVFLY test (target test)"}
+  },
+  "seeds": [2101, 2102, 2103, 2104, 2105],
+  "fleet_draw": "seeded permutation of the fleet dataset's test flights; the first N form the fleet; launch times, geometry and requests come from the same seed and are identical for every policy",
+  "ledger": "activation (allowance granted at the first complete window); recorded power only; reserve deducted once in every margin",
+  "gap_mode": {"primary": "strict (a missing power value ends the UAV's ledger; a missing speed value on a travel leg censors the mission)", "sensitivity": "locf5 (last observed value carried forward for gaps of at most 5 s), reported separately"},
+  "route_response": {"primary": "R_continuation (recorded-trajectory continuation)", "sensitivity": "R_declared_nominal (legs flown at v_ref; every planner then plans with v_ref and its own power forecast)"},
+  "counterfactual_status": "recorded telemetry is not a response to the assigned routes; the continuation and declared-speed rules are synthetic assumptions; no result is a physical flight outcome",
+  "cohort_status": "the test flights were scored in earlier stages (exposed cohorts); all mission results are exploratory"
+}

@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-12-05T10:24:31+00:00",
+  "shared_function": "src/energycast_smartcity/local_budget.py::local_budget_distance",
+  "shared_function_sha256": "1754f8ed336e7ff413bb1d0b428a00396727be97dfae02c64ab825203baa2c2a",
+  "exp74_definitions": {
+    "budget_rule": "A = q x median source-train recorded E(60) per direction, q in {0.25, 0.5, 0.75}; primary q = 0.5; historical 5/10/20 Wh secondary",
+    "budgets_wh": {
+      "AMOVFLY_to_M100D": {
+        "median_source_train_E60_wh": 4.016627443101671,
+        "source_relative": {
+          "0.25": 1.0041568607754177,
+          "0.5": 2.0083137215508353,
+          "0.75": 3.012470582326253
+        },
+        "historical": {
+          "5": 5.0,
+          "10": 10.0,
+          "20": 20.0
+        },
+        "primary": "q=0.5 -> 2.0083 Wh"
+      },
+      "M100D_to_AMOVFLY": {
+        "median_source_train_E60_wh": 8.452427783542209,
+        "source_relative": {
+          "0.25": 2.1131069458855523,
+          "0.5": 4.2262138917711045,
+          "0.75": 6.339320837656657
+        },
+        "historical": {
+          "5": 5.0,
+          "10": 10.0,
+          "20": 20.0
+        },
+        "primary": "q=0.5 -> 4.2262 Wh"
+      }
+    },
+    "crossing": "energycast_v5.range_tasks.crossing_within: right rectangles, linear within the crossing second; no crossing within 60 s -> tau = 60 and the 60-s path length (truncated)",
+    "exp74_config_keys": [
+      "bootstrap",
+      "budgets",
+      "decision_analysis",
+      "directive",
+      "eligibility",
+      "estimand",
+      "experiment_id",
+      "frozen_before",
+      "gate_FINAL_C",
+      "methods",
+      "metrics",
+      "primary_comparison",
+      "uncertainty"
+    ]
+  },
+  "reproduced_rows": 902,
+  "worst_metric_difference": 5.684341886080802e-14,
+  "reproduces": true,
+  "origin_sample": 400,
+  "origin_sample_max_abs_difference_m": 1.430511474609375e-06,
+  "users": [
+    "scripts/smart_city/exp79_selection.py (metrics)",
+    "src/energycast_smartcity/risk_policy.py (mission screening)",
+    "web/smart_city/backend (Energy & Range Intelligence API)"
+  ],
+  "separation": {
+    "local_allowance": "allowance above reserve at the origin, declared per call",
+    "reserve": "deducted once, before the call",
+    "battery_capacity": "not modelled",
+    "state_of_charge": "not measured in the datasets"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "evaluated_utc": "2026-12-04T15:22:35+00:00",
+  "gates": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "FAIL",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "PARTIAL",
+    "G": "PARTIAL",
+    "H": "FAIL",
+    "I": "PASS"
+  },
+  "outcomes": [
+    {
+      "outcome": "B",
+      "meaning": "independent power and speed models are used; no multi-task advantage is claimed"
+    },
+    {
+      "outcome": "D",
+      "meaning": "point range estimates are integrated; uncertainty stays experimental and no uncalibrated range interval is displayed"
+    }
+  ],
+  "evidence": {
+    "C1_per_direction": {
+      "AMOVFLY_to_M100D": {
+        "C1": false,
+        "reference": "E_speed_only",
+        "ratio_J_to_reference": 1.0812814242681337
+      },
+      "M100D_to_AMOVFLY": {
+        "C1": false,
+        "reference": "E_speed_only",
+        "ratio_J_to_reference": 1.0007808789598343
+      }
+    },
+    "learned_speed_beats_best_simple_B6": {
+      "AMOVFLY_to_M100D": true,
+      "M100D_to_AMOVFLY": true
+    },
+    "downstream_speed_method": {
+      "AMOVFLY_to_M100D": "LSTM_D_ensemble",
+      "M100D_to_AMOVFLY": "StandardTCN_D_ensemble"
+    }
+  },
+  "v5_method": {
+    "description": "power from the single-task D_power_only encoder; speed from the Gate B downstream speed forecaster; energy and distance integrated over the forecast horizon",
+    "gate_E_arm_per_direction": {
+      "AMOVFLY_to_M100D": {
+        "label": "Gate E V5 method (D_power_only + Downstream)",
+        "power": "D_power_only",
+        "speed": "Downstream"
+      },
+      "M100D_to_AMOVFLY": {
+        "label": "Gate E V5 method (D_power_only + Downstream)",
+        "power": "D_power_only",
+        "speed": "Downstream"
+      }
+    }
+  },
+  "application_default": "V4 constant-speed method; the V5 method is shown as experimental",
+  "range_intervals_displayed": false,
+  "title_case": "mixed",
+  "title": "UAV-EnergyCast: Evaluating Joint Energy and Motion Forecasting for Conditional UAV Range and Fleet Decisions",
+  "title_rule": "Master Prompt 19.1: 'verified' when the joint model's benefit is verified (outcome A); 'joint_fails' when no motion method improves V4 (outcome E), since then only a negative or exploratory extension remains; 'mixed' otherwise"
+}

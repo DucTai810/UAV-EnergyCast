@@ -1,0 +1,53 @@
+{
+  "experiment_id": "EXP57_generalization",
+  "locked_before": "any EXP53, EXP55 or EXP56 test-split score was computed (EXP52 and EXP53 training still running at commit time)",
+  "evaluation_families": {
+    "1_within_domain": "source_test of both main directions (EXP53/EXP55 outputs, no refit)",
+    "2_LOUO": "AMOVFLY leave-one-UAV-out folds UavG, UavR, UavY from data/metadata/EXP08_louo_v1 (actual UAV identities)",
+    "3_LOSO": "AMOVFLY leave-one-scenario-out folds FAFS, FAVS, VAFS, VAVS, Random from results/EXP08_loso_v1; held-scenario test reported separately for UAVs seen and unseen in fold source train (EXP08 confounding policy)",
+    "4_AMOVFLY_to_M100D": "target_test of the main direction (EXP53/EXP55 outputs)",
+    "5_M100D_to_AMOVFLY": "target_test of the main direction (EXP53/EXP55 outputs)",
+    "6_independent": "only for a dataset that passes the eligibility rule below; otherwise reported as a limitation"
+  },
+  "fold_data": "EXP51 joint_task origins (lookback 30 s, horizon 60 s, stride 5 s) built from each fold's own train/validation/calibration/test flight lists; training cap 12,000 windows, cap seed 42 (as EXP52/EXP53)",
+  "fold_models": {
+    "D_power_only": "EXP53 matched single-task power encoder, same options and loss weights as EXP53",
+    "E_speed_only": "EXP53 matched single-task speed encoder",
+    "J": "the EXP53 joint structure selected for AMOVFLY_to_M100D (F or G and its loss-weight alternative), fixed; not reselected per fold",
+    "L": "the EXP52 learned speed family and feature set selected for AMOVFLY_to_M100D, refitted per fold when neural or tabular",
+    "statistical": "speed Persistence, SelectedMA speed (window chosen on fold validation), power MA with window chosen on fold validation from {5, 10, 20, 30}"
+  },
+  "fold_selection": "learning rate {1e-3, 3e-4} chosen per model on fold source validation with seed 42; refit with seeds 43 and 44; 3-seed ensemble reported together with every seed",
+  "fold_selection_limitation": "the J structure and loss weights were selected on the original AMOVFLY validation flights, some of which are test flights in a fold; this is disclosed and no fold test outcome is used for any choice",
+  "metrics": ["60 s energy MAE (Wh), macro-flight", "60 s distance MAE (m), macro-flight", "mean power endpoint MAE over 1/5/10/30/60 s", "all horizons for energy and distance", "signed bias"],
+  "comparisons": [
+    ["J energy", "D_power_only energy"],
+    ["J distance", "E_speed_only distance"],
+    ["J distance", "Persistence distance"],
+    ["L distance", "Persistence distance"],
+    ["D_power_only energy", "MA power energy"]
+  ],
+  "statistics": "paired flight bootstrap (2,000 replicates, seed 5701) per fold; across folds: number of folds with improvement, median relative difference; no pooling of exposed and unexposed cohorts",
+  "gate_G": {
+    "G1_folds": "J distance 60 s MAE lower than E_speed_only in at least 6 of the 8 LOUO+LOSO folds, and J energy 60 s MAE within 1.05 x D_power_only in at least 6 of 8",
+    "G2_cross_dataset": "the EXP53 Gate C/D criteria evaluated descriptively on both target_test cohorts (exposed cohorts: descriptive only, not confirmatory)",
+    "G3_independent": "an eligible, previously unscored dataset evaluated under a protocol frozen and hashed before outcome access",
+    "decision": "PASS only if G1, G2 (both directions) and G3 hold; PARTIAL if G1 holds or G2 holds in at least one direction, but G3 is absent or fails; FAIL if neither G1 nor G2 holds in any direction; independent confirmation is never claimed without G3",
+    "note": "if Gate C failed, G1/G2 are still evaluated and reported; they cannot rescue Gate C"
+  },
+  "domain_shift_analysis": {
+    "unit": "flight",
+    "errors": "per-flight 60 s energy MAE and 60 s distance MAE of J, D_power_only, E_speed_only and Persistence, on every scored test flight",
+    "covariates": ["mean power (W)", "mean horizontal speed (m/s)", "median |horizontal acceleration| (m/s2)", "hover-run fraction", "power temporal variability (sd of 1 s power differences, W)", "flight duration (s)", "UAV identity / dataset", "native sampling rate (Hz)", "horizontal-speed missing fraction", "lookback condition: mean input power in the evaluated windows"],
+    "method": "Spearman correlation per covariate and model with flight-bootstrap 95% CI; Kruskal-Wallis across UAV identities; association only, no causal claim"
+  },
+  "independent_dataset_eligibility": {
+    "required_signals": "electrical power (or voltage and current) and velocity or position from which horizontal ground speed can be derived, both at >= 1 Hz after causal gridding",
+    "rights": "licence or terms that permit research use; redistribution not required (no data redistributed)",
+    "exposure": "no recording previously scored by this project (exposure registry)",
+    "protocol_freeze": "models, preprocessing, targets, metrics, calibration, exclusions and statistics frozen and hashed in results/EXP57_generalization/independent_protocol.json before any outcome value is read"
+  },
+  "exposure_registry": "results/EXP57_generalization/exposure_registry.csv lists every cohort, the first experiment that scored it and its status (exposed / untouched)",
+  "bootstrap": {"replicates": 2000, "seed": 5701},
+  "torch_threads": 3
+}

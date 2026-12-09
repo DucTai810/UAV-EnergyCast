@@ -1,0 +1,95 @@
+{
+  "created_utc": "2026-12-05T08:15:49+00:00",
+  "gate": {
+    "path": "results/EXP71_temporal_context/gate_T.json",
+    "sha256": "1b5b05965d3f73fd9354112d7f54588c928b2eda2c73a4d679c93ad8b6706881",
+    "decision": "PASS"
+  },
+  "rule": "Selection of directive section 8 after a final-phase criterion passed: candidate configurations, the frozen power\ntolerance (final register FG03) and the moving-average check (configs/final/final_gate_rules.json, \"selection\").\n\nOperationalisation, written and committed after gate_T.json (FINAL-T: PASS) and before any number below was computed.\nSource validation only, on the primary comparison set of the history-length study (origins eligible for 90 s of history):\n  1. Candidate configuration, per training direction and target: the longer history (60 or 90 s) whose FINAL-T benefit\n     held; if both held, the one with the lower source-validation 60-s cumulative MAE (the tie rule of FINAL-R R2).\n     A target without a benefiting length has no candidate.\n  2. Power tolerance (FG03, frozen with the residual protocol), power candidates only: the mean over the five horizons\n     (1, 5, 10, 30, 60 s) of the cumulative-energy MAE <= 1.02 x that of the historical Power-TCN (D_power_only), and the\n     mean over the five horizons of the endpoint power MAE <= 1.05 x that of the historical Power-TCN, on the same\n     origins. FG03 is an energy-accuracy gate, so a speed candidate has no power tolerance; its five-horizon ratio to the\n     historical Speed-TCN is reported for information.\n  3. Promotion: a candidate is promoted if it has no power tolerance or holds it. The moving average is retained where it\n     is better: if the source-selected moving average has a 60-s cumulative MAE no larger than the promoted\n     configuration's on the same origins, the moving average stays the recommended forecaster for that target.\n  4. Scope of a promotion: the configuration becomes the recommended research forecaster for that training direction and\n     target at origins with at least its history length; earlier origins keep the 30-s default. The prototype's default\n     is not changed in this phase: it serves the earlier-gate default for both datasets, and integrating a per-direction\n     history-length variant would require changing the application and repeating the paced and browser benchmarks, which\n     the frozen compute register does not include. Model-only latency of every history length is measured in EXP76.\nPooled training (added and committed before gate_M.json existed): applied only if FINAL-M is PASS (a PARTIAL promotes\nnothing, as for every final-phase study).\n  5. Candidate: the pooled configuration that benefited both datasets; if both did, the one with the lower mean of its\n     four 60-s cumulative MAE ratios (two datasets x two targets) to the single-dataset residual TCN.\n  6. Power tolerance on each dataset's validation flights, against the historical Power-TCN trained on that dataset, with\n     the thresholds of item 2; the moving-average check of item 3 against that dataset's source-selected moving average.\n  7. If the history-length and pooled studies both promote a configuration for the same dataset and target, neither\n     replaces the other: they were never compared on common origins and training data, so both are reported as\n     promoted alternatives and no combined model is formed.",
+  "split": "validation",
+  "origin_set": "primary (eligible for 90 s of history)",
+  "configurations": [
+    {
+      "direction": "AMOVFLY_to_M100D",
+      "target": "power_w",
+      "candidate": "history 60 s",
+      "lookback_s": 60,
+      "flights": 41,
+      "origins": 3679,
+      "five_horizon_cum_mae": 0.042228984450288894,
+      "five_horizon_cum_mae_historical": 0.04626437838491402,
+      "five_horizon_ratio": 0.9127753559974126,
+      "cum_mae_60": 0.11705453996658405,
+      "cum_mae_60_historical": 0.1302192859487758,
+      "cum_mae_60_selected_ma": 0.15361966487487272,
+      "endpoint_power_mae_mean": 17.90309406142284,
+      "endpoint_power_mae_mean_historical": 18.620051520252517,
+      "endpoint_ratio": 0.9614954095025,
+      "tolerance_applies": true,
+      "tolerance_holds": true,
+      "promoted": true,
+      "moving_average_retained": false,
+      "study": "history length"
+    },
+    {
+      "direction": "AMOVFLY_to_M100D",
+      "target": "hspeed_mps",
+      "candidate": null,
+      "note": "no longer history met the FINAL-T benefit",
+      "study": "history length"
+    },
+    {
+      "direction": "M100D_to_AMOVFLY",
+      "target": "power_w",
+      "candidate": "history 90 s",
+      "lookback_s": 90,
+      "flights": 20,
+      "origins": 132,
+      "five_horizon_cum_mae": 0.18687366710652173,
+      "five_horizon_cum_mae_historical": 0.2295726997132311,
+      "five_horizon_ratio": 0.8140064883148278,
+      "cum_mae_60": 0.5454044356517798,
+      "cum_mae_60_historical": 0.7407927720894644,
+      "cum_mae_60_selected_ma": 0.9886376298549605,
+      "endpoint_power_mae_mean": 76.16264586837241,
+      "endpoint_power_mae_mean_historical": 82.58613800775177,
+      "endpoint_ratio": 0.9222206983600997,
+      "tolerance_applies": true,
+      "tolerance_holds": true,
+      "promoted": true,
+      "moving_average_retained": false,
+      "study": "history length"
+    },
+    {
+      "direction": "M100D_to_AMOVFLY",
+      "target": "hspeed_mps",
+      "candidate": "history 60 s",
+      "lookback_s": 60,
+      "flights": 20,
+      "origins": 132,
+      "five_horizon_cum_mae": 7.321153454346673,
+      "five_horizon_cum_mae_historical": 22.219836119868894,
+      "five_horizon_ratio": 0.32948728401287014,
+      "cum_mae_60": 15.089074728942927,
+      "cum_mae_60_historical": 61.987173661266084,
+      "cum_mae_60_selected_ma": 191.25499005309842,
+      "tolerance_applies": false,
+      "tolerance_holds": null,
+      "promoted": true,
+      "moving_average_retained": false,
+      "study": "history length"
+    },
+    {
+      "study": "pooled training",
+      "candidate": null,
+      "note": "FINAL-M FAIL: nothing promoted"
+    }
+  ],
+  "fg03_power_tolerance": "PASS",
+  "promoted": [
+    "history length|AMOVFLY_to_M100D|power_w|history 60 s",
+    "history length|M100D_to_AMOVFLY|power_w|history 90 s",
+    "history length|M100D_to_AMOVFLY|hspeed_mps|history 60 s"
+  ],
+  "application_default_changed": false
+}

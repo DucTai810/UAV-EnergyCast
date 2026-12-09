@@ -1,0 +1,383 @@
+{
+  "created_utc": "2026-12-05T06:37:52+00:00",
+  "split": "calibration",
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "power_w|Historical_TCNs": {
+        "improvement": {
+          "n_flights": 28,
+          "difference": 0.011242012137055713,
+          "ci_low": -0.00219817338330811,
+          "ci_high": 0.0225485860722279,
+          "ci_level": 0.95,
+          "relative": 0.062363708178028464,
+          "reference_mean": 0.18026529315677253,
+          "candidate_mean": 0.19150730529382826,
+          "flights_better": 4,
+          "difference_median": 0.012847971973515233
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 0.40152650050790245,
+            "frozen": 0.3938067084607857,
+            "ratio": 1.019602997819133,
+            "holds": true
+          },
+          "post_warm_up": {
+            "adapted": 0.16278926363000237,
+            "frozen": 0.15069412401040613,
+            "ratio": 1.0802628483295142,
+            "holds": false
+          }
+        },
+        "stable": false
+      },
+      "power_w|RES_local": {
+        "improvement": {
+          "n_flights": 28,
+          "difference": 0.008357855851204339,
+          "ci_low": -0.009216605129346115,
+          "ci_high": 0.021240554904774143,
+          "ci_level": 0.95,
+          "relative": 0.04546697852732409,
+          "reference_mean": 0.18382254818585655,
+          "candidate_mean": 0.19218040403706088,
+          "flights_better": 5,
+          "difference_median": 0.012656003927601744
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 0.378526961133015,
+            "frozen": 0.3720529460103728,
+            "ratio": 1.0174007898393624,
+            "holds": true
+          },
+          "post_warm_up": {
+            "adapted": 0.16641982368046498,
+            "frozen": 0.15724238344465227,
+            "ratio": 1.058364927030269,
+            "holds": false
+          }
+        },
+        "stable": false
+      },
+      "power_w|ACEM_G": {
+        "improvement": {
+          "n_flights": 28,
+          "difference": 0.0058100842678748404,
+          "ci_low": -0.015400553946143307,
+          "ci_high": 0.020548220190446227,
+          "ci_level": 0.95,
+          "relative": 0.03191508960340476,
+          "reference_mean": 0.18204818911913725,
+          "candidate_mean": 0.18785827338701214,
+          "flights_better": 6,
+          "difference_median": 0.01003386420278491
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 0.3207335129581919,
+            "frozen": 0.31274518576369775,
+            "ratio": 1.0255426064352913,
+            "holds": false
+          },
+          "post_warm_up": {
+            "adapted": 0.16914143553823235,
+            "frozen": 0.16297078893040115,
+            "ratio": 1.0378635131383358,
+            "holds": false
+          }
+        },
+        "stable": false
+      },
+      "hspeed_mps|Historical_TCNs": {
+        "improvement": {
+          "n_flights": 28,
+          "difference": 0.19517910699897964,
+          "ci_low": -0.8300999997290865,
+          "ci_high": 1.4316096391920787,
+          "ci_level": 0.95,
+          "relative": 0.009507020495422257,
+          "reference_mean": 20.529997499527923,
+          "candidate_mean": 20.7251766065269,
+          "flights_better": 9,
+          "difference_median": 0.17311918028712459
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 33.584513207557514,
+            "frozen": 33.357528363324356,
+            "ratio": 1.006804606197464,
+            "holds": true
+          },
+          "post_warm_up": {
+            "adapted": 18.922138791397465,
+            "frozen": 18.70961715152411,
+            "ratio": 1.011358951824198,
+            "holds": true
+          }
+        },
+        "stable": true
+      },
+      "hspeed_mps|RES_local": {
+        "improvement": {
+          "n_flights": 28,
+          "difference": 0.19517910699897964,
+          "ci_low": -0.8300999997290865,
+          "ci_high": 1.4316096391920787,
+          "ci_level": 0.95,
+          "relative": 0.009507020495422257,
+          "reference_mean": 20.529997499527923,
+          "candidate_mean": 20.7251766065269,
+          "flights_better": 9,
+          "difference_median": 0.17311918028712459
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 33.584513207557514,
+            "frozen": 33.357528363324356,
+            "ratio": 1.006804606197464,
+            "holds": true
+          },
+          "post_warm_up": {
+            "adapted": 18.922138791397465,
+            "frozen": 18.70961715152411,
+            "ratio": 1.011358951824198,
+            "holds": true
+          }
+        },
+        "stable": true
+      },
+      "hspeed_mps|ACEM_G": {
+        "improvement": {
+          "n_flights": 28,
+          "difference": -1.4011028076222585,
+          "ci_low": -2.6151574144391843,
+          "ci_high": -0.18108443630224597,
+          "ci_level": 0.95,
+          "relative": -0.06544675372202569,
+          "reference_mean": 21.40828578867658,
+          "candidate_mean": 20.00718298105432,
+          "flights_better": 20,
+          "difference_median": -1.542469440472554
+        },
+        "improves": true,
+        "stability": {
+          "cold_start": {
+            "adapted": 28.836098889289993,
+            "frozen": 29.70380359569197,
+            "ratio": 0.9707880944066092,
+            "holds": true
+          },
+          "post_warm_up": {
+            "adapted": 18.758827440691253,
+            "frozen": 20.212889278966085,
+            "ratio": 0.9280626426926527,
+            "holds": true
+          }
+        },
+        "stable": true
+      },
+      "_passing": [
+        "hspeed_mps|ACEM_G"
+      ]
+    },
+    "M100D_to_AMOVFLY": {
+      "power_w|Historical_TCNs": {
+        "improvement": {
+          "n_flights": 18,
+          "difference": 0.015799397481026642,
+          "ci_low": 0.007284557457822193,
+          "ci_high": 0.027194633275523118,
+          "ci_level": 0.95,
+          "relative": 0.03630299776411797,
+          "reference_mean": 0.43520916877676785,
+          "candidate_mean": 0.45100856625779456,
+          "flights_better": 1,
+          "difference_median": 0.00923291036274873
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 0.39744116193788087,
+            "frozen": 0.39026832245889614,
+            "ratio": 1.0183792510593535,
+            "holds": true
+          },
+          "post_warm_up": {
+            "adapted": 0.6346544954976099,
+            "frozen": 0.5974214711142517,
+            "ratio": 1.0623228761998038,
+            "holds": false
+          }
+        },
+        "stable": false
+      },
+      "power_w|RES_local": {
+        "improvement": {
+          "n_flights": 18,
+          "difference": 0.015028120281491848,
+          "ci_low": 0.007055274606720534,
+          "ci_high": 0.025449544300395,
+          "ci_level": 0.95,
+          "relative": 0.03503357236034578,
+          "reference_mean": 0.42896339907665415,
+          "candidate_mean": 0.443991519358146,
+          "flights_better": 1,
+          "difference_median": 0.008835763527643148
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 0.3841281013241864,
+            "frozen": 0.3763248074168048,
+            "ratio": 1.0207355288665276,
+            "holds": false
+          },
+          "post_warm_up": {
+            "adapted": 0.6572145423945294,
+            "frozen": 0.6247122388873758,
+            "ratio": 1.052027640061992,
+            "holds": false
+          }
+        },
+        "stable": false
+      },
+      "power_w|ACEM_G": {
+        "improvement": {
+          "n_flights": 18,
+          "difference": 0.012228340249639653,
+          "ci_low": 0.005355041579973014,
+          "ci_high": 0.021350338832246726,
+          "ci_level": 0.95,
+          "relative": 0.03003050554383906,
+          "reference_mean": 0.4071972825029038,
+          "candidate_mean": 0.41942562275254347,
+          "flights_better": 4,
+          "difference_median": 0.0074088231999353965
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 0.34947441430682213,
+            "frozen": 0.34339568706311735,
+            "ratio": 1.017701815930459,
+            "holds": true
+          },
+          "post_warm_up": {
+            "adapted": 0.6709505131631684,
+            "frozen": 0.6438706177114542,
+            "ratio": 1.0420579767220406,
+            "holds": false
+          }
+        },
+        "stable": false
+      },
+      "hspeed_mps|Historical_TCNs": {
+        "improvement": {
+          "n_flights": 18,
+          "difference": 1.2939660620336888,
+          "ci_low": 0.703714671745087,
+          "ci_high": 1.9626342869540152,
+          "ci_level": 0.95,
+          "relative": 0.03357806801447791,
+          "reference_mean": 38.536048633762,
+          "candidate_mean": 39.83001469579568,
+          "flights_better": 3,
+          "difference_median": 0.8869325300416779
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 32.12590649486932,
+            "frozen": 31.34276254659979,
+            "ratio": 1.0249864365690537,
+            "holds": false
+          },
+          "post_warm_up": {
+            "adapted": 74.89836119125994,
+            "frozen": 71.02449064171469,
+            "ratio": 1.0545427431375343,
+            "holds": false
+          }
+        },
+        "stable": false
+      },
+      "hspeed_mps|RES_local": {
+        "improvement": {
+          "n_flights": 18,
+          "difference": 1.3394788077669828,
+          "ci_low": 0.7504186959280278,
+          "ci_high": 2.008490320990292,
+          "ci_level": 0.95,
+          "relative": 0.03442170738543903,
+          "reference_mean": 38.91378172407581,
+          "candidate_mean": 40.2532605318428,
+          "flights_better": 4,
+          "difference_median": 0.9725177947218278
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 33.86074444846824,
+            "frozen": 33.149561486455895,
+            "ratio": 1.0214537668108497,
+            "holds": false
+          },
+          "post_warm_up": {
+            "adapted": 68.5481628429241,
+            "frozen": 63.85958837742947,
+            "ratio": 1.073420054601413,
+            "holds": false
+          }
+        },
+        "stable": false
+      },
+      "hspeed_mps|ACEM_G": {
+        "improvement": {
+          "n_flights": 18,
+          "difference": 0.7399515422684491,
+          "ci_low": 0.38125679943128576,
+          "ci_high": 1.1209383756514746,
+          "ci_level": 0.95,
+          "relative": 0.02305895624045551,
+          "reference_mean": 32.089550565617095,
+          "candidate_mean": 32.829502107885546,
+          "flights_better": 3,
+          "difference_median": 0.8402985234364895
+        },
+        "improves": false,
+        "stability": {
+          "cold_start": {
+            "adapted": 28.092732910586754,
+            "frozen": 27.44473526314371,
+            "ratio": 1.0236110001145924,
+            "holds": false
+          },
+          "post_warm_up": {
+            "adapted": 56.32596136004092,
+            "frozen": 54.14910552820747,
+            "ratio": 1.0402011411010192,
+            "holds": false
+          }
+        },
+        "stable": false
+      },
+      "_passing": []
+    }
+  },
+  "latency": {
+    "per_update_ms_reference_python": 0.7739866666573411,
+    "per_update_ms_vectorised_amortised": 0.030573166668546037,
+    "note": "one update = one UAV forecast origin (mature up to 60 steps, update, correct the 60-step trajectory) for one target"
+  },
+  "latency_ok": true,
+  "causality_tests": "tests/final/test_online.py (run before this script; see EXP73 record)",
+  "decision": "PARTIAL",
+  "scope": "prequential regime with matured within-flight feedback only"
+}

@@ -1,0 +1,141 @@
+{
+  "created_utc": "2026-12-04T16:18:42+00:00",
+  "config": {
+    "experiment_id": "EXP61_adaptive_energy_motion",
+    "frozen_before": "any ACEM-Net or control candidate is trained; committed together with configs/v6/V6_protocol.json and V6_gates.json",
+    "hypothesis": "The V5 fully shared encoder under-fits speed on AMOVFLY (higher speed training loss than the matched single-task encoder; a wider shared encoder recovers about half of the gap) while the power-task gradient is about twice the speed-task gradient on the shared parameters. Task-specific encoders remove the shared bottleneck; a gated cross-task exchange keeps access to the other task's representation (on AMOVFLY source validation, removing the power input raised the speed model's 60 s distance MAE by 3.9% and removing the motion inputs raised the power model's 60 s energy MAE by 4.3%, both CI > 0; on M100D removing the power input lowered distance MAE by 5.7% with a CI including 0), and regime-conditioned gates may switch the exchange off where it hurts (the V5 deficit is concentrated in vertical and steady proxy regimes). See docs/EXP61_FAILURE_MECHANISM_ANALYSIS.md.",
+    "inputs": [
+      "power_w",
+      "hspeed_mps",
+      "haccel_mps2",
+      "vspeed_up_mps",
+      "accel_norm_mps2"
+    ],
+    "inputs_note": "the five V5 matched channels for both encoders and for every control; r_t (energycast_v6.regimes.FEATURES, 10 values) is derived from the same 30 s window and is the isolated factor between ACEM_G and ACEM_noR",
+    "regime_features": "source-train z-scoring (mean, std of the capped training windows), clipped to +-5; speed features in m/s, power features relative to the window mean",
+    "candidates": {
+      "ACEM_G": {
+        "kind": "DualEncoder",
+        "fusion": "gated",
+        "regime_dim": 10,
+        "shared_blocks": 0,
+        "width": "w_A"
+      },
+      "ACEM_noR": {
+        "kind": "DualEncoder",
+        "fusion": "gated",
+        "regime_dim": 0,
+        "shared_blocks": 0,
+        "width": "w_A"
+      },
+      "Fixed_fusion": {
+        "kind": "DualEncoder",
+        "fusion": "fixed",
+        "regime_dim": 0,
+        "shared_blocks": 0,
+        "width": "w_A"
+      },
+      "Partial_sharing": {
+        "kind": "DualEncoder",
+        "fusion": "none",
+        "regime_dim": 0,
+        "shared_blocks": 2,
+        "width": "w_S"
+      }
+    },
+    "width_rule": {
+      "w_A": "the width in 8..64 whose ACEM_G parameter count is closest to D_power_only + E_speed_only at width 24 (31,704); ACEM_noR and Fixed_fusion use the same width so that each differs from ACEM_G by one component",
+      "w_S": "the width in 8..64 whose Partial_sharing parameter count is closest to 31,704",
+      "expected": "w_A = 23 (33,010 parameters, +4.1%); every count is recorded in capacity.json"
+    },
+    "loss": "lambda_P = lambda_v = lambda_E = lambda_D = 1 with source-train scales (V5 objective); no loss-weight search (V5 searched v in {0.5, 1, 2} for its shared model; the matched independent controls had no search)",
+    "selection": "learning rate in {1e-3, 3e-4} with seed 42 by the V5 joint score (0.5 x standardised energy MAE + 0.5 x standardised distance MAE, 5 horizons, macro-flight, source validation); refit seeds 43 and 44; the 3-seed ensemble is the evaluated model; a source-selection lock is written per direction before any calibration or test prediction is scored",
+    "controls_reused_without_refit": {
+      "A_V5_independent": "EXP53 D_power_only + E_speed_only (width 24 each; identical features, objective and recipe) = matched independent control C",
+      "B_V5_shared": "EXP53 G_joint_integrated (selected V5 CEM-Net)",
+      "C_matched_independent": "same as A (the V5 independent pair is already feature- and recipe-matched)",
+      "D_parameter_matched_independent": "EXP53 H_power_member + H_speed_member (width 17; summed parameters closest to the V5 shared model)",
+      "shared_at_matched_capacity": "EXP53 G_capacity_matched (width 33, 30,942 parameters)",
+      "J_statistical": "EXP52 SelectedMA speed and Persistence; V4 A3-lock MA power"
+    },
+    "not_run": {
+      "I_without_integrated_losses": "not necessary: V5 EXP54 removed the distance loss from the shared model and distance error rose by 2.6% (AMOVFLY) and 13.4% (M100D) on source validation with CI > 0; ACEM keeps the same objective, so the integrated loss is not the factor under test",
+      "task_balancing_GradNorm_PCGrad_uncertainty_weighting": "not justified: the measured gradient imbalance and weak alignment concern parameters shared by both tasks; ACEM removes that sharing, and adding a balancing method would confound the architectural comparison",
+      "new_input_channels": "voltage and current are not added: the matched V5 channels are kept so that feature inclusion is not a confounded factor"
+    },
+    "primary_validation_endpoint": "60 s cumulative-distance MAE of the 3-seed ensemble, macro over source-validation flights",
+    "advancement_gate_V6_B": "see configs/v6/V6_gates.json (V6-B, V6-C)",
+    "diagnostics": [
+      "gate activations (mean g_P, g_v) on validation at every check and per proxy regime after training (descriptive only)",
+      "task-gradient cosine and norm ratio below the heads at every check (fixed 512-window probe)",
+      "batch-1 CPU latency (100 calls after 10 warm-up) for every member, measured in one session after training on an otherwise idle machine"
+    ],
+    "evaluation_after_lock": "calibration, source_test and target_test predictions of every candidate and of the matched controls; all-horizon metrics (endpoint and cumulative MAE, per-flight RMSE, bias, overestimation rate) per split; test cohorts are exposed and exploratory",
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 6111
+    },
+    "torch_threads": 3
+  },
+  "config_sha256": "1a1c6a4be2f20a23cd6f2479b550a3de5f24e42a8d1571ddfa8009d2eafaf630",
+  "protocol_sha256": "bcd1da8687c81fea0ffcf8d748e7efb21bd2b2117b9177217078f37878fea837",
+  "gates_sha256": "04fe1f749ac4d7a8aee36421cd1177d99e41826ccbf81f7003813d51aa028ce2",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "capacity": {
+    "D_plus_E_width24": 31704,
+    "w_A": 23,
+    "ACEM_G_parameters": 33010,
+    "w_S": 28,
+    "Partial_sharing_parameters": 32544
+  },
+  "regime_feature_stats": {
+    "features": [
+      "v_now",
+      "v_mean30",
+      "v_std30",
+      "v_mean5",
+      "dv5",
+      "low_speed_frac30",
+      "vz_abs5",
+      "p_cv30",
+      "dp5_rel",
+      "dp30_rel"
+    ],
+    "mean": [
+      5.120745637242016,
+      4.1869179821575795,
+      2.142124820567413,
+      5.0563769408094394,
+      0.19841225117361977,
+      0.2616759544202129,
+      1.0538696302580945,
+      0.13275980525247982,
+      -0.008350638075270249,
+      0.016196730587395593
+    ],
+    "std": [
+      3.097255860252492,
+      2.0993172395350292,
+      1.3740293757032964,
+      2.8476593484325927,
+      3.6247877683443703,
+      0.31806344123369495,
+      0.870795833663625,
+      0.08876714370148896,
+      0.18148571211531586,
+      0.33023605983274795
+    ]
+  }
+}

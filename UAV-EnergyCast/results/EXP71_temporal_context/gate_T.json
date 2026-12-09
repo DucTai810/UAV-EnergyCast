@@ -1,0 +1,222 @@
+{
+  "created_utc": "2026-12-05T08:04:37+00:00",
+  "config_sha256": "8382b78cbf01eee2fdfe66b67414e269841b4f6f9cd2ebede01a11ca5a48f1b8",
+  "rule": {
+    "evaluated_on": "source validation, primary comparison set, per direction and target",
+    "benefit": "L = 60 or L = 90 has 60-s cumulative MAE <= 0.95 x the L = 30 model of this study and the paired 97.5% CI upper bound < 0 (two longer lengths compared)",
+    "decision": "PASS if a longer history benefits at least one target in both directions; PARTIAL if in one; FAIL otherwise",
+    "multiscale_follow_up": "a multiscale (short/long branch) representation is evaluated only if a shorter history is best at h <= 10 s and a longer one at h = 60 s, each by >= 5% on source validation; otherwise NOT RUN. No attention or Transformer branches."
+  },
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "power_w": {
+        "origins": 3679,
+        "flights": 41,
+        "cum_mae_60": {
+          "10": 0.14369646410346587,
+          "30": 0.1288120074692263,
+          "60": 0.11705453996658405,
+          "90": 0.1140893292855959
+        },
+        "cum_mae_10": {
+          "10": 0.025553413182472597,
+          "30": 0.023839904404112433,
+          "60": 0.02234575870061715,
+          "90": 0.022306530832411794
+        },
+        "comparisons": {
+          "L60_vs_L30": {
+            "n_flights": 41,
+            "difference": -0.011757467502642237,
+            "ci_low": -0.021966908551710643,
+            "ci_high": -0.002023209190345242,
+            "ci_level": 0.975,
+            "relative": -0.09127617629475375,
+            "reference_mean": 0.1288120074692263,
+            "candidate_mean": 0.11705453996658405,
+            "flights_better": 25,
+            "difference_median": -0.003813743646354638,
+            "benefit": true
+          },
+          "L90_vs_L30": {
+            "n_flights": 41,
+            "difference": -0.014722678183630426,
+            "ci_low": -0.029545519617961164,
+            "ci_high": 0.00027258447421864615,
+            "ci_level": 0.975,
+            "relative": -0.11429585232687048,
+            "reference_mean": 0.1288120074692263,
+            "candidate_mean": 0.1140893292855959,
+            "flights_better": 26,
+            "difference_median": -0.00301705449707948,
+            "benefit": false
+          }
+        },
+        "longer_history_benefit": true
+      },
+      "hspeed_mps": {
+        "origins": 3679,
+        "flights": 41,
+        "cum_mae_60": {
+          "10": 20.079702430247142,
+          "30": 18.898772970215656,
+          "60": 18.302057086711336,
+          "90": 18.207078358582244
+        },
+        "cum_mae_10": {
+          "10": 3.5152655381768367,
+          "30": 2.8399261171465002,
+          "60": 2.611664693070621,
+          "90": 2.567124260848714
+        },
+        "comparisons": {
+          "L60_vs_L30": {
+            "n_flights": 41,
+            "difference": -0.5967158835043169,
+            "ci_low": -1.4002168418339682,
+            "ci_high": 0.06124448440677477,
+            "ci_level": 0.975,
+            "relative": -0.031574318843066544,
+            "reference_mean": 18.898772970215656,
+            "candidate_mean": 18.302057086711336,
+            "flights_better": 24,
+            "difference_median": -0.3786017803415156,
+            "benefit": false
+          },
+          "L90_vs_L30": {
+            "n_flights": 41,
+            "difference": -0.6916946116334106,
+            "ci_low": -1.6470406004485523,
+            "ci_high": 0.12471417703709496,
+            "ci_level": 0.975,
+            "relative": -0.03659997465039221,
+            "reference_mean": 18.898772970215656,
+            "candidate_mean": 18.207078358582244,
+            "flights_better": 25,
+            "difference_median": -0.1635275659737765,
+            "benefit": false
+          }
+        },
+        "longer_history_benefit": false
+      },
+      "benefit": true
+    },
+    "M100D_to_AMOVFLY": {
+      "power_w": {
+        "origins": 132,
+        "flights": 20,
+        "cum_mae_60": {
+          "10": 0.7644871178527459,
+          "30": 0.7779057749359533,
+          "60": 0.7565636394066874,
+          "90": 0.5454044356517798
+        },
+        "cum_mae_10": {
+          "10": 0.0970291245941043,
+          "30": 0.09239876768714568,
+          "60": 0.09448735650854401,
+          "90": 0.09468906368984722
+        },
+        "comparisons": {
+          "L60_vs_L30": {
+            "n_flights": 20,
+            "difference": -0.02134213552926604,
+            "ci_low": -0.14390823017841478,
+            "ci_high": 0.09904584233570103,
+            "ci_level": 0.975,
+            "relative": -0.02743537355925039,
+            "reference_mean": 0.7779057749359533,
+            "candidate_mean": 0.7565636394066874,
+            "flights_better": 10,
+            "difference_median": -0.022714023883375428,
+            "benefit": false
+          },
+          "L90_vs_L30": {
+            "n_flights": 20,
+            "difference": -0.23250133928417355,
+            "ci_low": -0.4072328287504741,
+            "ci_high": -0.07391480380488258,
+            "ci_level": 0.975,
+            "relative": -0.2988811071666307,
+            "reference_mean": 0.7779057749359533,
+            "candidate_mean": 0.5454044356517798,
+            "flights_better": 17,
+            "difference_median": -0.2120023441314698,
+            "benefit": true
+          }
+        },
+        "longer_history_benefit": true
+      },
+      "hspeed_mps": {
+        "origins": 132,
+        "flights": 20,
+        "cum_mae_60": {
+          "10": 103.59605003851168,
+          "30": 58.409331139510165,
+          "60": 15.089074728942927,
+          "90": 17.508871955952053
+        },
+        "cum_mae_10": {
+          "10": 13.283267936596365,
+          "30": 9.6521906287816,
+          "60": 6.131013994616635,
+          "90": 5.0652549906196365
+        },
+        "comparisons": {
+          "L60_vs_L30": {
+            "n_flights": 20,
+            "difference": -43.32025641056723,
+            "ci_low": -58.97240676660777,
+            "ci_high": -28.143471616755086,
+            "ci_level": 0.975,
+            "relative": -0.7416667091615411,
+            "reference_mean": 58.409331139510165,
+            "candidate_mean": 15.089074728942927,
+            "flights_better": 20,
+            "difference_median": -37.62475625931179,
+            "benefit": true
+          },
+          "L90_vs_L30": {
+            "n_flights": 20,
+            "difference": -40.90045918355811,
+            "ci_low": -59.09984358018869,
+            "ci_high": -22.475415741214714,
+            "ci_level": 0.975,
+            "relative": -0.7002384445366739,
+            "reference_mean": 58.409331139510165,
+            "candidate_mean": 17.508871955952053,
+            "flights_better": 17,
+            "difference_median": -30.581504014351424,
+            "benefit": true
+          }
+        },
+        "longer_history_benefit": true
+      },
+      "benefit": true
+    }
+  },
+  "multiscale": {
+    "AMOVFLY_to_M100D|power_w": {
+      "best_at_10s": 90,
+      "best_at_60s": 90,
+      "fires": false
+    },
+    "AMOVFLY_to_M100D|hspeed_mps": {
+      "best_at_10s": 90,
+      "best_at_60s": 90,
+      "fires": false
+    },
+    "M100D_to_AMOVFLY|power_w": {
+      "best_at_10s": 30,
+      "best_at_60s": 90,
+      "fires": false
+    },
+    "M100D_to_AMOVFLY|hspeed_mps": {
+      "best_at_10s": 90,
+      "best_at_60s": 60,
+      "fires": false
+    }
+  },
+  "decision": "PASS",
+  "multiscale_follow_up": "NOT RUN: no direction and target had a shorter history best at 10 s and a longer one best at 60 s by >= 5% each"
+}

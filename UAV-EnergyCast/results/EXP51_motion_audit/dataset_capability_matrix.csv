@@ -1,0 +1,31 @@
+dataset,variable,unit,status,v5_use
+AMOVFLY,timestamp,s,measured,grid construction
+AMOVFLY,electrical power,W,measured (V x I),input and target
+AMOVFLY,horizontal velocity components,m/s,measured,horizontal ground speed target
+AMOVFLY,vertical velocity,m/s,measured,input (sign-harmonised)
+AMOVFLY,3-D speed norm,m/s,derived,input of frozen V4 power models only
+AMOVFLY,IMU linear acceleration,m/s^2,measured (norm includes gravity),input (norm)
+AMOVFLY,horizontal acceleration,m/s^2,derived (backward difference of horizontal speed),input
+AMOVFLY,GPS latitude/longitude,deg,measured,frame verification only
+AMOVFLY,local X/Y position,m,measured,frame verification only
+AMOVFLY,altitude / local Z,m,measured,vertical-sign test only
+AMOVFLY,airspeed,m/s,not available,none
+AMOVFLY,heading,-,quaternion present; convention not verified,none
+AMOVFLY,flight mode,-,not recorded,none
+AMOVFLY,battery usable energy,Wh,not available (simulated budgets only),simulated scenarios
+AMOVFLY,"velocity available (fraction of grid seconds, mean over flights)",-,0.9972,Gate A criterion 1
+M100D,timestamp,s,measured,grid construction
+M100D,electrical power,W,measured (author-supplied power column),input and target
+M100D,horizontal velocity components,m/s,measured,horizontal ground speed target
+M100D,vertical velocity,m/s,measured,input (sign-harmonised)
+M100D,3-D speed norm,m/s,derived,input of frozen V4 power models only
+M100D,IMU linear acceleration,m/s^2,measured (norm includes gravity),input (norm)
+M100D,horizontal acceleration,m/s^2,derived (backward difference of horizontal speed),input
+M100D,GPS latitude/longitude,deg,measured; stored by EXP33 as local_y_m/local_x_m,frame verification only
+M100D,local X/Y position,m,not available (columns hold degrees),none
+M100D,altitude / local Z,m,measured,vertical-sign test only
+M100D,airspeed,m/s,not available,none
+M100D,heading,-,quaternion present; convention not verified,none
+M100D,flight mode,-,not recorded,none
+M100D,battery usable energy,Wh,not available (simulated budgets only),simulated scenarios
+M100D,"velocity available (fraction of grid seconds, mean over flights)",-,0.9998,Gate A criterion 1

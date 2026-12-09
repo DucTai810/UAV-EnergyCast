@@ -1,0 +1,53 @@
+{
+  "evaluated_utc": "2026-12-04T17:49:47+00:00",
+  "rule": {
+    "scenario": "H_EXP58 (R_continuation, primary mission types traffic and bridge, primary model mapping, all budgets and multipliers)",
+    "candidate": "V6_adaptive (the V6 range method; identical to V6_forecasting when the adaptive policy did not advance); V6_uncertainty replaces it as candidate only if simulated",
+    "references": [
+      "V4_frozen",
+      "MovingAverage"
+    ],
+    "criterion": "reserve-violation rate over evaluable assignments lower with paired-episode bootstrap 95% CI upper bound < 0, AND completion rate over all requests not lower by more than 0.02 (mean difference >= -0.02); the EXP58 criterion with MovingAverage as the second reference (Master Prompt V6 15.10)",
+    "decision": "PASS if both references are beaten; PARTIAL if one; FAIL if none",
+    "secondary": "the same comparison on S_local and versus V5_method and CurrentPower_ConstantSpeed, reported, not part of the gate"
+  },
+  "candidate": "V6_adaptive",
+  "references": {
+    "V4_frozen": {
+      "violation_difference": 0.013157894736842105,
+      "violation_ci95": [
+        -0.09243421052631577,
+        0.13157894736842105
+      ],
+      "violation_cluster_ci95": [
+        -0.08333333333333333,
+        0.13333333333333333
+      ],
+      "completion_difference": -0.004629629629629629,
+      "completion_ci95": [
+        -0.012345679012345678,
+        0.0030864197530864196
+      ],
+      "passes": false
+    },
+    "MovingAverage": {
+      "violation_difference": 0.12121212121212122,
+      "violation_ci95": [
+        0.030303030303030304,
+        0.24242424242424243
+      ],
+      "violation_cluster_ci95": [
+        0.09090909090909091,
+        0.14285714285714285
+      ],
+      "completion_difference": -0.006172839506172839,
+      "completion_ci95": [
+        -0.015432098765432098,
+        0.0015432098765432098
+      ],
+      "passes": false
+    }
+  },
+  "exp58_reproduced": false,
+  "decision": "FAIL"
+}

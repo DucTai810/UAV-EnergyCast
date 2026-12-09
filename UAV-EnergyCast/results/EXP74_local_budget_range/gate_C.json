@@ -1,0 +1,111 @@
+{
+  "created_utc": "2026-12-05T06:39:00+00:00",
+  "evaluated_on": "source validation, primary budget q=0.5, all origins",
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "candidates": {
+        "D_plus_L": {
+          "vs_MA": {
+            "direction": "AMOVFLY_to_M100D",
+            "split": "validation",
+            "budget": "q0.5",
+            "candidate": "D_plus_L",
+            "reference": "MA",
+            "n_flights": 41,
+            "difference": -4.054891101575189,
+            "ci_low": -5.018006227073101,
+            "ci_high": -3.215526271468208,
+            "ci_level": 0.95,
+            "relative": -0.29827323859527805,
+            "reference_mean": 13.594552165228615,
+            "candidate_mean": 9.539661063653426,
+            "flights_better": 40,
+            "difference_median": -3.55864301240139
+          },
+          "optimistic_candidate": 5.234697832064621,
+          "optimistic_MA": 5.840596193008861,
+          "passes": true
+        },
+        "RES_local": {
+          "vs_MA": {
+            "direction": "AMOVFLY_to_M100D",
+            "split": "validation",
+            "budget": "q0.5",
+            "candidate": "RES_local",
+            "reference": "MA",
+            "n_flights": 41,
+            "difference": -3.9178292373654404,
+            "ci_low": -4.864623104679769,
+            "ci_high": -3.061534854498543,
+            "ci_level": 0.95,
+            "relative": -0.2881911216896313,
+            "reference_mean": 13.594552165228615,
+            "candidate_mean": 9.676722927863176,
+            "flights_better": 39,
+            "difference_median": -3.479850276309797
+          },
+          "optimistic_candidate": 5.297968712899758,
+          "optimistic_MA": 5.840596193008861,
+          "passes": true
+        }
+      },
+      "passing": [
+        "D_plus_L",
+        "RES_local"
+      ]
+    },
+    "M100D_to_AMOVFLY": {
+      "candidates": {
+        "D_plus_L": {
+          "vs_MA": {
+            "direction": "M100D_to_AMOVFLY",
+            "split": "validation",
+            "budget": "q0.5",
+            "candidate": "D_plus_L",
+            "reference": "MA",
+            "n_flights": 27,
+            "difference": -41.466329422572336,
+            "ci_low": -54.1900408360199,
+            "ci_high": -28.535252270302472,
+            "ci_level": 0.95,
+            "relative": -0.6295622881655197,
+            "reference_mean": 65.86533247313938,
+            "candidate_mean": 24.39900305056704,
+            "flights_better": 26,
+            "difference_median": -33.68755762019658
+          },
+          "optimistic_candidate": 13.566291489675232,
+          "optimistic_MA": 28.06639853014624,
+          "passes": true
+        },
+        "RES_local": {
+          "vs_MA": {
+            "direction": "M100D_to_AMOVFLY",
+            "split": "validation",
+            "budget": "q0.5",
+            "candidate": "RES_local",
+            "reference": "MA",
+            "n_flights": 27,
+            "difference": -38.00705229677028,
+            "ci_low": -50.88577720850219,
+            "ci_high": -24.45550055911529,
+            "ci_level": 0.95,
+            "relative": -0.5770418347507771,
+            "reference_mean": 65.86533247313938,
+            "candidate_mean": 27.85828017636909,
+            "flights_better": 26,
+            "difference_median": -30.97757232655148
+          },
+          "optimistic_candidate": 15.272695313346347,
+          "optimistic_MA": 28.06639853014624,
+          "passes": true
+        }
+      },
+      "passing": [
+        "D_plus_L",
+        "RES_local"
+      ]
+    }
+  },
+  "decision": "PASS"
+}

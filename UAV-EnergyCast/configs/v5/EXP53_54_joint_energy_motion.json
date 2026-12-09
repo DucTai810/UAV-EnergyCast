@@ -1,0 +1,55 @@
+{
+  "experiment_ids": ["EXP53_joint_energy_motion", "EXP54_multi_task_ablation"],
+  "locked_before": "any EXP52 result was read (EXP52 training was still running when this file was committed)",
+  "method_name": "CEM-Net (Causal Energy-Motion Network), a provisional project name, not a novelty claim",
+  "data": "same directions, splits, joint_task origins, 12,000-window training cap and seed as EXP52",
+  "matched_inputs": ["power_w", "hspeed_mps", "haccel_mps2", "vspeed_up_mps", "accel_norm_mps2"],
+  "architecture": "StandardTCN encoder from the verified EXP24 implementation: 1x1 input conv, 4 residual blocks of two weight-normalised causal dilated convs (kernel 3, dilations 1,2,4,8), ReLU, dropout 0.1, width 24; last time step feeds one linear 60-step head per target; temperature-softplus nonnegative outputs around the window mean of the target channel",
+  "energy_and_distance": "E(h) and D(h) are cumulative sums of the predicted per-second trajectories (consistent by construction); no extra consistency penalty (it would have zero gradient)",
+  "loss": "lambda_P * MSE(P)/sd_P + lambda_v * MSE(v)/sd_v + lambda_E * mean_h MSE(E_h)/sd_E,h + lambda_D * mean_h MSE(D_h)/sd_D,h; scales from source train",
+  "training_budget": "identical to EXP52 (learning rates {1e-3, 3e-4} tried with seed 42; chosen configuration refitted with seeds 43, 44)",
+  "selection_score": {
+    "power-only": "standardised energy MAE averaged over 5 horizons (macro-flight, source validation)",
+    "speed-only": "standardised distance MAE averaged over 5 horizons",
+    "joint": "0.5 x energy score + 0.5 x distance score"
+  },
+  "controls": {
+    "A_V4": "EXP19 frozen power + constant observed speed (existing predictions; range experiments only)",
+    "B_statistical": "source-selected MA power (EXP24 lock) + EXP52 SelectedMA speed",
+    "C_independent_neural": "EXP24 StandardTCN power ensemble (frozen, V4 inputs; inference only) + EXP52 learned speed candidate L",
+    "D_power_only": {"targets": ["power_w"], "lambda": {"P": 1, "E": 1}},
+    "E_speed_only": {"targets": ["hspeed_mps"], "lambda": {"v": 1, "D": 1}, "note": "same options as EXP52 StandardTCN set D; seed-42 fits must reproduce EXP52 exactly"},
+    "F_joint_pointwise": {"targets": ["power_w", "hspeed_mps"], "lambda": {"P": 1, "v": 1, "E": 0, "D": 0}},
+    "G_joint_integrated": {"targets": ["power_w", "hspeed_mps"], "lambda": {"P": 1, "v": 1, "E": 1, "D": 1},
+                            "bounded_weight_alternatives": [{"P": 1, "v": 0.5, "E": 1, "D": 1}, {"P": 1, "v": 2, "E": 1, "D": 1}],
+                            "weight_selection": "joint selection score on source validation, seed 42, together with the learning rate"},
+    "H_param_matched_independent": "power-only and speed-only encoders with a common width w_H chosen so that their summed parameters are closest to the selected joint model at width 24",
+    "I_oracle": "recorded future power and/or speed; diagnostic only, never presented as deployable (EXP55)"
+  },
+  "ablations_EXP54": {
+    "G_no_energy_loss": {"lambda": {"P": 1, "v": 1, "E": 0, "D": 1}},
+    "G_no_distance_loss": {"lambda": {"P": 1, "v": 1, "E": 1, "D": 0}},
+    "G_capacity_matched": "joint model at width w_G chosen so its parameters are closest to D_power_only + E_speed_only at width 24",
+    "E_without_power_input": {"inputs": ["hspeed_mps", "haccel_mps2", "vspeed_up_mps", "accel_norm_mps2"]},
+    "D_without_motion_input": {"inputs": ["power_w", "accel_norm_mps2"]},
+    "task_gradient_interaction": "cosine similarity and norm ratio of the power-task and speed-task gradients on the shared encoder, fixed 512-window source-train probe, at every validation check"
+  },
+  "seeds": [42, 43, 44],
+  "reporting": "every seed and the 3-seed ensemble; no best-seed reporting",
+  "joint_selection": "J = the better of F and G by source-validation joint score (3-seed ensemble)",
+  "gate_C_joint_learning_benefit": {
+    "evaluated_on": "source validation, per direction, before target-test scores are opened",
+    "C1": "60 s distance MAE of J <= 0.95 x min(E_speed_only, H speed member), and paired flight-bootstrap 95% CI of (J - better reference) has upper bound < 0",
+    "C2": "Gate D holds",
+    "decision": "PASS if C1 and C2 hold in both directions; PARTIAL if in one; FAIL otherwise"
+  },
+  "gate_D_energy_preservation": {
+    "D1": "60 s energy MAE of J <= 1.05 x D_power_only (matched single-task encoder)",
+    "D2": "mean over the 5 horizons of power endpoint MAE of J <= 1.05 x D_power_only",
+    "decision": "PASS if D1 and D2 hold in both directions; PARTIAL if in one; FAIL otherwise",
+    "rationale": "5% is the largest degradation accepted for adding a second task; larger losses would undo the V4 energy results the range estimator depends on"
+  },
+  "integrated_loss_claim": "claimed only if G beats F on source validation by >= 5% in 60 s distance MAE with CI upper bound < 0 and energy 60 s MAE not worse by more than 5%",
+  "bootstrap": {"replicates": 2000, "seed": 5301},
+  "torch_threads": 3
+}

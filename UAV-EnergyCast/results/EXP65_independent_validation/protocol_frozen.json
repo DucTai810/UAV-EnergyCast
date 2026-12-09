@@ -1,0 +1,344 @@
+{
+  "created_utc": "2026-12-04T17:31:16+00:00",
+  "rules": {
+    "dataset": "KIOS 'Drone onboard multi-modal sensor dataset for complex outdoor scenarios' (Zenodo 13682870, CC-BY-4.0), DJI Matrice 300 RTK, Cyprus, July-August 2024; only the flights listed as eligible by the schema audit (clean 10 Hz sampling, no overlap with the KIOS 2023 flights scored by V5, no geographic overlap with AMOVFLY or M100D)",
+    "exposure": "before this freeze: identifier/timestamp/position/wind/payload/label fields (schema stage), and, as a registered exposure, the pooled raw voltage/current percentiles, pooled median power under the mV/mA rule and pooled motion-consistency statistics of the eligible flights (unit stage). No per-flight power, energy or distance, and no model prediction or error, was computed on KIOS 2024.",
+    "units": "battery_voltage / 1000 = V, battery_current / 1000 = A (registered unit audit), velocity in m/s, timestamps integer Unix seconds",
+    "grid": "EXP33 causal 1 Hz rule (latest raw sample at or before each grid second, staleness 0.6 s), rows ordered by seq; the first raw row of each second is that second's sample; power_w = V x A of the same raw sample",
+    "motion_channels": "V5 series rule (exp57_independent.series_of): hspeed = hypot(vx, vy), haccel = backward difference, vspeed_up from the EXP51 vertical-sign rule, accel_norm, speed3d; negative power set missing",
+    "unit_check": "if the median gridded power lies outside [50, 5000] W the run is NOT_EVALUABLE",
+    "motion_audit": "EXP51 Gate A thresholds; if it fails, distance and range endpoints are NOT_EVALUABLE and only energy is reported",
+    "windows": "EXP51 joint_task origins: lookback 30 s, horizon 60 s, stride 5 s, complete inputs and outcomes",
+    "models": "per source direction: the selected V6 forecaster of the EXP61/62 source-validation lock (3 members; power from the same model if it is multi-task, else V5 D_power_only), the frozen EXP63 policy (V6 range method), and the frozen V5 models J (G_joint_integrated), D_power_only, E_speed_only, Downstream, EXP24 StandardTCN, SelectedMA power and speed, Persistence. No refit, no recalibration, no threshold change on KIOS.",
+    "primary_endpoint": "V6-H holds only if, for BOTH source directions: (i) V6 selected 60-s cumulative distance MAE <= 0.95 x E_speed_only with the chain-cluster paired bootstrap 95% CI upper bound of (V6 - E) < 0; and (ii) V6 60-s cumulative energy MAE <= 1.05 x D_power_only. Macro over flights (each flight weighted equally).",
+    "secondary": [
+      "60-s distance: V6 versus J, Downstream, SelectedMA speed, Persistence; 60-s energy: V6 versus D, J, EXP24, SelectedMA power",
+      "horizon tables at 1, 5, 10, 30, 60 s for every model; endpoint power and speed MAE",
+      "declared-energy range (EXP63 supplementary protocol, A in {1, 2, 4} Wh at every origin, no prefix, no reserve): Task C distance MAE, bias, overestimation rate, optimistic error for V6_range_method, V6_selected, V5_method, V5_independent, V5_CEM_Net, SelectedMA_energy_motion, V4_statistical; V6_range_method versus V5_method by chain bootstrap",
+      "flight-level paired bootstrap as a sensitivity analysis"
+    ],
+    "statistics": "paired bootstrap that resamples contiguous recording chains (schema follow-up: flights whose start is within 2 s of the previous eligible flight's end), 2,000 replicates, seed 6511; Holm adjustment over the two primary distance tests; flight-level bootstrap reported as sensitivity",
+    "exclusions": [
+      "flights with no eligible origin are excluded and counted",
+      "no outlier removal",
+      "no other exclusion"
+    ],
+    "interpretation": "V6-H PASS if the primary endpoint holds in both directions; PARTIAL if in one; FAIL otherwise. With 11 flights in 6 chains the evidence is limited and is reported as such; KIOS 2024 is never pooled with exposed cohorts; a FAIL is reported."
+  },
+  "eligible_flights": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    10,
+    14,
+    15,
+    17,
+    18,
+    19
+  ],
+  "chains": [
+    [
+      2,
+      3
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      10
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      17,
+      18,
+      19
+    ],
+    [
+      8
+    ]
+  ],
+  "declared_energy_wh": [
+    1.0,
+    2.0,
+    4.0
+  ],
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 6511
+  },
+  "models": {
+    "AMOVFLY_to_M100D": {
+      "selected_V6_forecaster": "ACEM_G",
+      "multi_task": true,
+      "v6_members": [
+        {
+          "tag": "ACEM_G_lr0.001_seed42",
+          "checkpoint": "checkpoints/v6/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/ACEM_G_lr0.001_seed42.pt",
+          "checkpoint_sha256": "a43c48cd247803dc6d245ee3f884a430c65553cb19b10a3c0d4d0b16ebf811ed"
+        },
+        {
+          "tag": "ACEM_G_lr0.001_seed43",
+          "checkpoint": "checkpoints/v6/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/ACEM_G_lr0.001_seed43.pt",
+          "checkpoint_sha256": "ce89dff5d70db8ad7509ab55b7148c45b110ba706278dc9b181cf76fce0e220f"
+        },
+        {
+          "tag": "ACEM_G_lr0.001_seed44",
+          "checkpoint": "checkpoints/v6/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/ACEM_G_lr0.001_seed44.pt",
+          "checkpoint_sha256": "0e98980b5627af0ddd66a10a2c8c0ef5a3ea207fa53b9d2c194a8ecf5d49a29d"
+        }
+      ],
+      "inference_check_max_abs_diff": {
+        "power_w": 0.0,
+        "hspeed_mps": 0.0
+      },
+      "v6_range_method": "A1_global",
+      "adaptive_advanced": false,
+      "v5_checkpoints": [
+        {
+          "model": "D_power_only",
+          "tag": "D_power_only_w0_lr0.001_seed42",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/D_power_only_w0_lr0.001_seed42.pt",
+          "checkpoint_sha256": "95f39f82970f3ca60589daae951073d6af6c16e51530eaca48c9cf4462f4b0ab"
+        },
+        {
+          "model": "D_power_only",
+          "tag": "D_power_only_w0_lr0.001_seed43",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/D_power_only_w0_lr0.001_seed43.pt",
+          "checkpoint_sha256": "7a8c3977a7d6ad6f5cb3160187e8568990dd8ce2199d3c03c828d5bbacdb4609"
+        },
+        {
+          "model": "D_power_only",
+          "tag": "D_power_only_w0_lr0.001_seed44",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/D_power_only_w0_lr0.001_seed44.pt",
+          "checkpoint_sha256": "b24d956f3fde33528e034fd808e14ba68eb0f4526e0d95d58821660cc3ced9f2"
+        },
+        {
+          "model": "E_speed_only",
+          "tag": "E_speed_only_w0_lr0.001_seed42",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/E_speed_only_w0_lr0.001_seed42.pt",
+          "checkpoint_sha256": "9a589eaca6500b710f8222230d8b7caf90934f135c3cdbfe4b672937cd4c035f"
+        },
+        {
+          "model": "E_speed_only",
+          "tag": "E_speed_only_w0_lr0.001_seed43",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/E_speed_only_w0_lr0.001_seed43.pt",
+          "checkpoint_sha256": "5b711acfd0327a87753ed4fa9cb2c856dfa46cb321958e10b35e77b0ba3753ea"
+        },
+        {
+          "model": "E_speed_only",
+          "tag": "E_speed_only_w0_lr0.001_seed44",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/E_speed_only_w0_lr0.001_seed44.pt",
+          "checkpoint_sha256": "f52f05ec6b88b132711dcba529e3807be8396ddfe8b918a00afba91814a7663d"
+        },
+        {
+          "model": "J",
+          "tag": "G_joint_integrated_w1_lr0.001_seed42",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/G_joint_integrated_w1_lr0.001_seed42.pt",
+          "checkpoint_sha256": "f60acc495e53bb0d8dbd2cccf2c2a31f547face73358c0a9d4509a5ccb3d1b8b"
+        },
+        {
+          "model": "J",
+          "tag": "G_joint_integrated_w1_lr0.001_seed43",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/G_joint_integrated_w1_lr0.001_seed43.pt",
+          "checkpoint_sha256": "83e1dd6bff5bf4705fd529d6f76e12a125893bb4abba99060b41e49898431f32"
+        },
+        {
+          "model": "J",
+          "tag": "G_joint_integrated_w1_lr0.001_seed44",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/G_joint_integrated_w1_lr0.001_seed44.pt",
+          "checkpoint_sha256": "9cacb57bd8a68f303df2da8fbd159404fca9aff52ac130df45b87967f8829353"
+        },
+        {
+          "model": "EXP52:LSTM_D_ensemble",
+          "tag": "LSTM_D_lr0.001_seed42",
+          "checkpoint": "checkpoints/v5/EXP52_speed_forecasting/AMOVFLY_to_M100D/LSTM_D_lr0.001_seed42.pt",
+          "checkpoint_sha256": "2624c22b933f1f897e27adaaf54e94e27bb86aa0e5e5820ffbdea0c298a1bfa8"
+        },
+        {
+          "model": "EXP52:LSTM_D_ensemble",
+          "tag": "LSTM_D_lr0.001_seed43",
+          "checkpoint": "checkpoints/v5/EXP52_speed_forecasting/AMOVFLY_to_M100D/LSTM_D_lr0.001_seed43.pt",
+          "checkpoint_sha256": "a4ccd9e0ac65b333dcd49b380c554b57acfb2073cec48786f56ecac739dad826"
+        },
+        {
+          "model": "EXP52:LSTM_D_ensemble",
+          "tag": "LSTM_D_lr0.001_seed44",
+          "checkpoint": "checkpoints/v5/EXP52_speed_forecasting/AMOVFLY_to_M100D/LSTM_D_lr0.001_seed44.pt",
+          "checkpoint_sha256": "b406234acd7952c6f88009ded13044bbab9d249b8425023ed05e665f157ea8f4"
+        }
+      ],
+      "V5_J": "G_joint_integrated",
+      "downstream_speed_method": "LSTM_D_ensemble",
+      "selected_ma_speed_window_s": 30,
+      "selected_ma_power_window_s": 20
+    },
+    "M100D_to_AMOVFLY": {
+      "selected_V6_forecaster": "ACEM_G",
+      "multi_task": true,
+      "v6_members": [
+        {
+          "tag": "ACEM_G_lr0.001_seed42",
+          "checkpoint": "checkpoints/v6/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/ACEM_G_lr0.001_seed42.pt",
+          "checkpoint_sha256": "6184aed417c431910d259db63302ccf546e7009ba8394271b8e42d3b0fb3386f"
+        },
+        {
+          "tag": "ACEM_G_lr0.001_seed43",
+          "checkpoint": "checkpoints/v6/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/ACEM_G_lr0.001_seed43.pt",
+          "checkpoint_sha256": "e0d7fe6ffddb717d6aa3945b8477eb9c7506cd71a8d2860dff0e4a8929af4170"
+        },
+        {
+          "tag": "ACEM_G_lr0.001_seed44",
+          "checkpoint": "checkpoints/v6/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/ACEM_G_lr0.001_seed44.pt",
+          "checkpoint_sha256": "d7037013d1bee03ba58f5c93c360f1f75268b0336d3550ae7057ee29e0d6601f"
+        }
+      ],
+      "inference_check_max_abs_diff": {
+        "power_w": 0.0,
+        "hspeed_mps": 0.0
+      },
+      "v6_range_method": "A1_global",
+      "adaptive_advanced": false,
+      "v5_checkpoints": [
+        {
+          "model": "D_power_only",
+          "tag": "D_power_only_w0_lr0.001_seed42",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/M100D_to_AMOVFLY/D_power_only_w0_lr0.001_seed42.pt",
+          "checkpoint_sha256": "d8ef35bb161addf2327a2fdb4bbd55c23dddd28808c9a16b7ae953e909954b5e"
+        },
+        {
+          "model": "D_power_only",
+          "tag": "D_power_only_w0_lr0.001_seed43",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/M100D_to_AMOVFLY/D_power_only_w0_lr0.001_seed43.pt",
+          "checkpoint_sha256": "560c1499cd2252b10cb0714fdb43e8ded7cdd9263dad65f8cae1a1a34b2fdb2f"
+        },
+        {
+          "model": "D_power_only",
+          "tag": "D_power_only_w0_lr0.001_seed44",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/M100D_to_AMOVFLY/D_power_only_w0_lr0.001_seed44.pt",
+          "checkpoint_sha256": "2f9a5f679d4e4f25363f90241f2f9ce9aebbd91b8b9c5a1c575f49d154927d2a"
+        },
+        {
+          "model": "E_speed_only",
+          "tag": "E_speed_only_w0_lr0.001_seed42",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/M100D_to_AMOVFLY/E_speed_only_w0_lr0.001_seed42.pt",
+          "checkpoint_sha256": "6a33398145183b8f922711d31886643018e8e5588d904239f76ffb9f9fde35c3"
+        },
+        {
+          "model": "E_speed_only",
+          "tag": "E_speed_only_w0_lr0.001_seed43",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/M100D_to_AMOVFLY/E_speed_only_w0_lr0.001_seed43.pt",
+          "checkpoint_sha256": "bbc38e159ed9d9c7658251bb32b56dc2abeda977a5208e5eb5108e36060c2c11"
+        },
+        {
+          "model": "E_speed_only",
+          "tag": "E_speed_only_w0_lr0.001_seed44",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/M100D_to_AMOVFLY/E_speed_only_w0_lr0.001_seed44.pt",
+          "checkpoint_sha256": "3f2b7ded1efe84a436839b525e73278b7ad893ff06608ec4be27fb3146351b04"
+        },
+        {
+          "model": "J",
+          "tag": "G_joint_integrated_w2_lr0.001_seed42",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/M100D_to_AMOVFLY/G_joint_integrated_w2_lr0.001_seed42.pt",
+          "checkpoint_sha256": "6d3641d0a7b43a4729cc119a3430fbf6b117822850bcd67edbff1639cff543b0"
+        },
+        {
+          "model": "J",
+          "tag": "G_joint_integrated_w2_lr0.001_seed43",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/M100D_to_AMOVFLY/G_joint_integrated_w2_lr0.001_seed43.pt",
+          "checkpoint_sha256": "f1b459f10596dc60e4d35da2bb4a9e20ff6df10889f4498acdea21724e207b80"
+        },
+        {
+          "model": "J",
+          "tag": "G_joint_integrated_w2_lr0.001_seed44",
+          "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/M100D_to_AMOVFLY/G_joint_integrated_w2_lr0.001_seed44.pt",
+          "checkpoint_sha256": "5902b3b7bd47addb73b0be976a608b735364bc1ecd1a2b9718e60838f5ccf56f"
+        },
+        {
+          "model": "EXP52:StandardTCN_D_ensemble",
+          "tag": "StandardTCN_D_lr0.001_seed42",
+          "checkpoint": "checkpoints/v5/EXP52_speed_forecasting/M100D_to_AMOVFLY/StandardTCN_D_lr0.001_seed42.pt",
+          "checkpoint_sha256": "b207b11f17cea8b4fb4667633b0ee4d2a9170d005a9f9ad4d00b6df8d639e956"
+        },
+        {
+          "model": "EXP52:StandardTCN_D_ensemble",
+          "tag": "StandardTCN_D_lr0.001_seed43",
+          "checkpoint": "checkpoints/v5/EXP52_speed_forecasting/M100D_to_AMOVFLY/StandardTCN_D_lr0.001_seed43.pt",
+          "checkpoint_sha256": "4218f22aafc181d93e90abb9c71087a506a5796a2a3e5c090d10442768b0e4b2"
+        },
+        {
+          "model": "EXP52:StandardTCN_D_ensemble",
+          "tag": "StandardTCN_D_lr0.001_seed44",
+          "checkpoint": "checkpoints/v5/EXP52_speed_forecasting/M100D_to_AMOVFLY/StandardTCN_D_lr0.001_seed44.pt",
+          "checkpoint_sha256": "c59076843d9467b5f6ecd37593b5c87ecf17a1bfbd723710337c2395f1181b83"
+        }
+      ],
+      "V5_J": "G_joint_integrated",
+      "downstream_speed_method": "StandardTCN_D_ensemble",
+      "selected_ma_speed_window_s": 20,
+      "selected_ma_power_window_s": 10
+    }
+  },
+  "hashes": {
+    "data_sha256": "eb62a7ba8db2fe3f79a3a6968d1ee6b1e2240870aa759c6be4a177835b1de7e6",
+    "code": {
+      "scripts/v6/exp65_independent.py": "3d0f81232c56de47110783237bd86150aae0738e045508a3b6a8a964d69632a2",
+      "scripts/v6/exp65_schema_audit.py": "cce6aafd6e782422b1623d37066b38fcc44fa44747da09008cf5064dfb8d4281",
+      "src/energycast_v6/independent.py": "ed370817ec6bcce74783c64626a60fa819fe7a3045ec1d11341b950d0948eadc",
+      "src/energycast_v6/training.py": "70d393c97ec6653caf81b6e9dd34b645025e13a04209003b5def4f059aae3da9",
+      "src/energycast_v6/models.py": "b68382c3a7afb7cc35f37fa5fc9f3f92ea4f2c6b32206c37bd696bdee51486ed",
+      "src/energycast_v6/regimes.py": "aaa55719495970b1be79adbd9b1c20802f4d8aeddbd901cb2347d9a35c94f633",
+      "scripts/v6/exp63_adaptive_range.py": "3f9940f1c024a5bb4b131a9f4816642509efdba5f454a1a7f56410210a23e153",
+      "scripts/v5/exp57_independent.py": "012f48fb41d88aa289901b073e196e628a64c1f30c1abc9c911fbd8f361d5a98",
+      "scripts/audit_range_feasibility.py": "b66d35c11541c3c981c62f3f134b32d99e397197223b247c013c542e69a1d2ef",
+      "scripts/v5/exp51_motion_audit.py": "ea1dd137a253a7d0c3e5de69ab358ca22b51717684b6795ed3f5d54c04020a50",
+      "src/energycast_v5/inference.py": "c0835430ee5757a22607f085bcefa7b9d83a96556521be0d5835b411ea4d2c67",
+      "src/energycast_v5/motion_data.py": "c70630eb07f06394bd5a5791f8b919a853e456d55de7f52aa349914060d8947c",
+      "src/energycast_v5/range_tasks.py": "dfc87c4fafeacf85ea32c3e449792d9d1099bea460d7395fdbaa1708323ccd91",
+      "src/energycast_v5/baselines.py": "844cf9266b9e4a2d40afe182efea33bcae628180455852fffa6de9c6e946bd3d",
+      "src/energycast_v5/frozen_v4.py": "4ed8a43586dcb59f5c9df73ffe628bbd1a7c58123763ffaa6941f0ad33c2c86a"
+    },
+    "schema": {
+      "kios2024_schema_audit.json": "ba6f9fa6b0823c72894a486a4fa8955aafc4f741531553ee45394d3f8c7d8d3b",
+      "kios2024_schema_followup.json": "6ba68a0ceff96427e11f82050d78796684d779da38a431fe74cf79fdf637928a",
+      "kios2024_unit_audit.json": "2339c0095c87932fd6aa39e76296d75a9bb145e9c4e55ca235c7e888985f487a",
+      "kios2024_unit_audit_correction.json": "ed1b10c850c6fa27b2cf7f882d10fc6c1e6c31726aacf22b27ae53f171e37300"
+    },
+    "locks": {
+      "EXP61_adaptive_energy_motion/selection_lock_validation.json": "2c9b792e14163beee6aa45d833c92a43b0a0a1d632ccf36bba56463572790050",
+      "EXP62_regime_aware_forecasting/selection_lock_validation.json": "b01e28ac8d822eb19028067c908cd83a1aea32f05a783cd67654462c950a5c19"
+    },
+    "policies": {
+      "AMOVFLY_to_M100D": "bbee63f6967481ee21efacbe53e7e1258af14c3bb182f1cf5aefa33284c23e79",
+      "M100D_to_AMOVFLY": "4ae0838c175cc6dccfcaede3ad277142753bd25996cad5cc30772695ecc3897f"
+    }
+  },
+  "git": {
+    "branch": "v6",
+    "commit": "57c920e429bcfa0ea34983b1d928e9bc430afc83",
+    "dirty_files": [
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/folds/",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/logs/"
+    ]
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "outcome_values_read_before_freeze": "registered pooled unit statistics only (schema/kios2024_unit_audit.json)",
+  "protocol_sha256": "afa2c9c947be253dc172f620cf5524097d8b44be9f1e2f981cbda649ca334d57"
+}

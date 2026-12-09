@@ -1,0 +1,54 @@
+{
+  "id": "R1_exp77_rerun",
+  "version": 2,
+  "written": "2026-12-09",
+  "amends": "UAV-EnergyCast/configs/r1/R1_exp77_rerun.json (version 1, commit 3e78ba0), which stays unchanged",
+  "status": "Procedure amended after attempt 1 failed; the question, the commits, the files compared, the comparison and the decision rule are those of version 1, copied verbatim (UAV-EnergyCast/scripts/r1/r1_31_exp77_rerun.py checks that they are identical before it runs anything). No output of the EXP77 script had been produced when this file was committed.",
+  "attempt_1": {
+    "rule": "version 1",
+    "outcome": "failed_run at both commits: the script stopped after about 10 s with FileNotFoundError for results/EXP24_strong_baselines_v1/MDFA_flight_splits.csv, a git-ignored input under results/ that version 1 did not copy into the worktrees; no output file was written and nothing was compared.",
+    "kept_in": "UAV-EnergyCast/results/R1_exp77_rerun_failed_attempt1/ (rerun_record.json, comparison.csv with a header only, decision.json)"
+  },
+  "changes": [
+    "The git-ignored inputs copied into each worktree are now every git-ignored file under UAV-EnergyCast/data/, UAV-EnergyCast/checkpoints/ and UAV-EnergyCast/results/ whose last modification precedes the start of the stored run (2026-12-05T10:17:06.76Z: the created_utc of the stored record, 10:18:56, minus its seconds, 109.24), instead of data/ and the forecast store only. A file modified later cannot be the file the stored run read; such files are not copied and are counted in the run record by folder (on 9 Dec 2026: the EXP79 selection arrays under checkpoints/smart_city/selection/, written from 10:23:35 on 5 Dec, the R1 checkpoints under checkpoints/r1/, the R1 dataset papers under data/external/r1_dataset_papers/ and the attempt-1 records). A file that the worktree already has is not overwritten.",
+    "New input check: the modules that the script imports are loaded from the worktree. The environment has an editable install of UAV-EnergyCast/src of the working copy; the script puts the worktree's src first on sys.path (scripts/smart_city/_scpath.py, identical at both commits), and a probe run before each run imports the same modules and records where each comes from. If any module comes from the working copy, that commit is not run (failed_run).",
+    "The records of this version go to UAV-EnergyCast/results/R1_exp77_rerun/ (as in version 1); the attempt-1 records were moved to UAV-EnergyCast/results/R1_exp77_rerun_failed_attempt1/ unchanged."
+  ],
+  "question": "Which code produced the stored EXP77 controlled comparison? Its run record (results/EXP77_mission_simulator_correction/controlled_comparison_record.json) names commit 1739406, and its git.dirty_files list, taken at the end of the run, shows src/energycast_smartcity/episodes.py and src/energycast_smartcity/simulator.py modified; both were committed 46 s after the record was written, in 603228d.",
+  "script": "UAV-EnergyCast/scripts/smart_city/exp77_controlled_comparison.py (identical at both commits)",
+  "commits": {
+    "1739406": "the commit the record names (modules before the edits committed in 603228d)",
+    "603228d": "the commit that added the edited modules"
+  },
+  "procedure": [
+    "Each commit is checked out as a detached git worktree in a temporary folder outside the repository; nothing is written to results/ of the repository except the new records folder, and no frozen file changes.",
+    "The git-ignored inputs are copied into each worktree from the working copy as stated under changes.",
+    "Environment: UAV-EnergyCast/.venv-final-clean (the versions the stored record lists: Python 3.14.4, numpy 2.4.4, pandas 3.0.3, scipy 1.17.1, torch 2.14.0+cpu); command: <venv python> -E -s -X utf8 UAV-EnergyCast/scripts/smart_city/exp77_controlled_comparison.py, run from the worktree's UAV-EnergyCast folder.",
+    "The worktrees are removed after the comparison; their outputs are not kept, only their SHA-256 values."
+  ],
+  "input_checks": [
+    "every file of the forecast store has the SHA-256 listed in results/EXP77_mission_simulator_correction/forecast_store_manifest.csv",
+    "results/EXP66_robust_mission_decisions/mission_decisions.csv.gz in each worktree has the original_sha256 of the stored record",
+    "the flight files are verified by the script itself (energycast_v5.motion_data.raw_grid, verify=True)",
+    "no output file of the comparison exists in the worktree before the run",
+    "the imported modules are loaded from the worktree (probe before each run)"
+  ],
+  "outputs_compared": [
+    "controlled_requests.csv.gz",
+    "controlled_missions.csv.gz",
+    "controlled_audit.csv.gz",
+    "controlled_comparison_summary.csv",
+    "controlled_comparison_record.json"
+  ],
+  "comparison": {
+    "csv": "byte for byte (for .csv.gz the decompressed bytes, because a gzip header holds the time it was written); if the bytes differ, cell by cell: the same columns and rows in the same order, each cell equal as text or, for a number, equal at the precision of the stored cell (the same value when both are written with the number of significant digits of the stored cell)",
+    "record": "every field except created_utc, environment, git and seconds (provenance and timing) equal; numbers at the precision of the stored value"
+  },
+  "decision": {
+    "reproduced": "A commit reproduces the stored results when all five files match at it. If at least one commit does, the README of Online Resource 3 and Online Resource 4 state that the EXP77 results were reproduced from that commit (from each commit that does).",
+    "not_reproduced": "If no commit reproduces them, stop (rule R10) and report where the files differ; no number is changed.",
+    "failed_run": "If a run fails or an input check fails, stop and report; nothing is concluded."
+  },
+  "records": "UAV-EnergyCast/results/R1_exp77_rerun/ (new folder): the commands, the environment (Python and library versions), the input checks, the comparison and the decision; written by UAV-EnergyCast/scripts/r1/r1_31_exp77_rerun.py.",
+  "time_estimate": "About 4.3 GB of git-ignored inputs are copied into each of the two worktrees (a few minutes each); the stored run took 109 s with 10 worker processes. In all about 15 to 30 min. A run that has not finished after 2 hours is stopped and reported."
+}

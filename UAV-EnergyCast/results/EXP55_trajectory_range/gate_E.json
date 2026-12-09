@@ -1,0 +1,80 @@
+{
+  "evaluated_utc": "2026-12-04T11:27:09+00:00",
+  "rule": {
+    "comparison": "power-matched: for the V5 method's power model (J_power if Gates C and D pass, else D_power_only), Downstream or J speed versus Observed speed",
+    "primary_endpoint": "Task C at 10 Wh / 10% reserve, macro-flight MAE (m)",
+    "secondary_endpoint": "Task D at 10 Wh / 10% reserve, macro-flight MAE (m)",
+    "criterion": "PASS for a direction if Task C or Task D MAE improves by >= 10% with paired flight-bootstrap 95% CI upper bound < 0, and the other endpoint does not worsen by more than 5%",
+    "evaluated_on": "source validation (threshold-task flights). If fewer than 5 source-validation flights are eligible, the direction is NOT_EVALUABLE on source data and its test results are exploratory only",
+    "overall": "PASS if every evaluable direction passes; PARTIAL if some do; FAIL if none; NOT_EVALUABLE directions are listed"
+  },
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "arms": {
+        "GE_v5": {
+          "label": "Gate E V5 method (D_power_only + Downstream)",
+          "power": "D_power_only",
+          "speed": "Downstream"
+        },
+        "GE_ref": {
+          "label": "Gate E reference (D_power_only + Observed)",
+          "power": "D_power_only",
+          "speed": "Observed"
+        }
+      },
+      "eligible_validation_flights": 38,
+      "endpoints": {
+        "C_distance_m": {
+          "v5_mae": 21.996825105062527,
+          "reference_mae": 57.22923803917549,
+          "n_flights": 38,
+          "difference": -35.232412934112986,
+          "ci95_low": -45.2746696048266,
+          "ci95_high": -25.38611062156209,
+          "relative": -0.615636589639637,
+          "reference_mean": 57.22923803917549
+        },
+        "D_range_m": {
+          "v5_mae": 47.33767319839216,
+          "reference_mae": 97.49251173352877,
+          "n_flights": 37,
+          "difference": -50.154838535136626,
+          "ci95_low": -63.531318383890536,
+          "ci95_high": -37.41537978742153,
+          "relative": -0.5144481113813361,
+          "reference_mean": 97.49251173352877
+        }
+      },
+      "improved": {
+        "C_distance_m": true,
+        "D_range_m": true
+      },
+      "other_not_worse_than_5pct": {
+        "C_distance_m": true,
+        "D_range_m": true
+      },
+      "decision": "PASS"
+    },
+    "M100D_to_AMOVFLY": {
+      "arms": {
+        "GE_v5": {
+          "label": "Gate E V5 method (D_power_only + Downstream)",
+          "power": "D_power_only",
+          "speed": "Downstream"
+        },
+        "GE_ref": {
+          "label": "Gate E reference (D_power_only + Observed)",
+          "power": "D_power_only",
+          "speed": "Observed"
+        }
+      },
+      "eligible_validation_flights": 1,
+      "decision": "NOT_EVALUABLE",
+      "reason": "1 source-validation flights eligible at 10 Wh (< 5); test results for this direction are exploratory only"
+    }
+  },
+  "not_evaluable": [
+    "M100D_to_AMOVFLY"
+  ],
+  "overall": "PASS"
+}

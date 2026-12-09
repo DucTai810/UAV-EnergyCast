@@ -1,0 +1,23 @@
+{
+ "created_utc": "2026-12-08T16:51:12+00:00",
+ "script": "scripts/r1/r1_29_reference_records.py",
+ "client": "reference-check/1.0 (academic manuscript bibliography verification)",
+ "works": 63,
+ "by_status": {
+  "VERIFIED": 62,
+  "URL_RESOLVES": 1
+ },
+ "by_registry": {
+  "Crossref": 44,
+  "OpenAlex": 10,
+  "DataCite": 6,
+  "arXiv": 1,
+  "publisher page": 1,
+  "repository page": 1
+ },
+ "rule": "VERIFIED: normalised title similarity >= 0.9 and a record year within one year of the bibliography year",
+ "inputs": {
+  "Paper_JINT_refocused/uav_energycast_jint_refocused.bbl": "633942c9bdb286a0f2ce1daa098c24e978270a001e7dbc0f0270a5a2cab4885b",
+  "Paper_JINT_refocused/references.bib": "b79c7d30d1dc72fc30c68aa5ceb41958975d64aa9063d42e2b03bc30f94af1db"
+ }
+}

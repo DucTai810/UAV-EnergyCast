@@ -1,0 +1,30 @@
+{
+  "cohort": "source_test (both directions): flights held out from the source dataset's training, validation and calibration splits",
+  "why": "fixed in advance; the target-test cohorts were scored in earlier stages and are reported in the supplement",
+  "power_models": [
+    "Persistence",
+    "Source-selected MA",
+    "Power-CS ensemble",
+    "Power-TCN",
+    "CEM-Net (CEM-Integrated)",
+    "ACEM-Net",
+    "Residual TCN (selected MA anchor, local scale)"
+  ],
+  "speed_models": [
+    "Persistence",
+    "Source-selected MA",
+    "Source-Selected Speed Model",
+    "Speed-TCN",
+    "CEM-Net (CEM-Integrated)",
+    "ACEM-Net",
+    "Residual TCN (selected MA anchor, local scale)"
+  ],
+  "metric": "macro-flight MAE of endpoint power (W) and cumulative energy (Wh); endpoint speed (m/s) and cumulative path length (m); RMSE in the supplement",
+  "horizons_s": [
+    1,
+    5,
+    10,
+    30,
+    60
+  ]
+}

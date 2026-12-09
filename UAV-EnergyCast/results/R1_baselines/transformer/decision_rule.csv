@@ -1,0 +1,9 @@
+direction,split,target,candidate,cum_mae_60s,lowest_main_table_model,lowest_main_table_mae,lower_than_every_main_table_model,lowest_any_stored_model,lowest_any_stored_mae,lower_than_every_stored_model
+AMOVFLY_to_M100D,source_test,power_w,PatchTST (power),0.19196774657928245,Direct TCN (global standardisation),0.1601370723648134,False,Direct TCN (global standardisation),0.1601370723648134,False
+AMOVFLY_to_M100D,source_test,hspeed_mps,PatchTST (speed),26.518139488080738,Direct TCN (global standardisation),21.528639628903992,False,Direct TCN (global standardisation),21.528639628903992,False
+AMOVFLY_to_M100D,target_test,power_w,PatchTST (power),0.5934484122352175,"Residual TCN (selected MA anchor, local scale)",0.596270796837335,True,"Residual TCN (selected MA anchor, local scale)",0.596270796837335,True
+AMOVFLY_to_M100D,target_test,hspeed_mps,PatchTST (speed),141.30658547060574,Direct TCN (global standardisation),118.75829498754652,False,Direct TCN (global standardisation),118.75829498754652,False
+M100D_to_AMOVFLY,source_test,power_w,PatchTST (power),0.5802006816125932,Direct TCN (global standardisation),0.4206950453756249,False,Direct TCN (global standardisation),0.4206950453756249,False
+M100D_to_AMOVFLY,source_test,hspeed_mps,PatchTST (speed),55.095438215466885,Direct TCN (global standardisation),25.037397811002577,False,Direct TCN (global standardisation),25.037397811002577,False
+M100D_to_AMOVFLY,target_test,power_w,PatchTST (power),0.3192830663124251,Source-selected MA,0.2492408388932333,False,Source-selected MA,0.2492408388932333,False
+M100D_to_AMOVFLY,target_test,hspeed_mps,PatchTST (speed),87.8347693190527,Source-selected MA,29.229907292793097,False,MA30,28.82541626446654,False

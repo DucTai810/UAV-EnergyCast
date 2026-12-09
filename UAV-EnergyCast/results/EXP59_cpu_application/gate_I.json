@@ -1,0 +1,57 @@
+{
+  "evaluated_utc": "2026-12-04T15:13:19+00:00",
+  "rule": {
+    "criterion": "Complete_V5_mission at 20 agents: zero deadline misses in each paced run, p99 tick processing < 1000 ms, and RSS growth < 100 MB over the 30 min run",
+    "decision": "PASS if all three hold in every paced run; PARTIAL if misses <= 1% of ticks and p99 < 1000 ms; FAIL otherwise",
+    "fallback": "if the V5 pipeline fails, the V4 pipeline stays the application default (no silent model change)"
+  },
+  "runs": [
+    {
+      "duration_min": 5,
+      "ticks": 300,
+      "p50_ms": 37.12749999249354,
+      "p95_ms": 54.12948505836539,
+      "p99_ms": 68.73787304735738,
+      "max_ms": 99.9009000370279,
+      "deadline_misses": 0,
+      "max_queue_delay_ms": 1.6584000550210476,
+      "availability": 0.9966666666666667,
+      "peak_RSS_bytes": 267325440,
+      "RSS_growth_bytes": -540672,
+      "mean_process_cpu_percent_one_core": 3.979166666666667,
+      "mean_system_cpu_percent": 19.334
+    },
+    {
+      "duration_min": 15,
+      "ticks": 900,
+      "p50_ms": 78.54349992703646,
+      "p95_ms": 119.52636502101083,
+      "p99_ms": 150.12179202167314,
+      "max_ms": 259.34590003453195,
+      "deadline_misses": 0,
+      "max_queue_delay_ms": 5.318399984389544,
+      "availability": 0.9966666666666667,
+      "peak_RSS_bytes": 269123584,
+      "RSS_growth_bytes": 1937408,
+      "mean_process_cpu_percent_one_core": 7.199652777777778,
+      "mean_system_cpu_percent": 23.86988888888889
+    },
+    {
+      "duration_min": 30,
+      "ticks": 1800,
+      "p50_ms": 37.67389999984516,
+      "p95_ms": 45.78673500009245,
+      "p99_ms": 56.41660700032843,
+      "max_ms": 78.04269999996905,
+      "deadline_misses": 0,
+      "max_queue_delay_ms": 2.434399999856396,
+      "availability": 0.9966666666666667,
+      "peak_RSS_bytes": 268374016,
+      "RSS_growth_bytes": 32768,
+      "mean_process_cpu_percent_one_core": 3.247395833333333,
+      "mean_system_cpu_percent": 14.554444444444444
+    }
+  ],
+  "all_runs_present": true,
+  "decision": "PASS"
+}

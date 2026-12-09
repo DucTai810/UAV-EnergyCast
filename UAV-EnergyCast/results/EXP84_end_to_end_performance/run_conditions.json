@@ -1,0 +1,13 @@
+{
+ "written_utc": "2026-12-05T12:30:00+00:00",
+ "application_state": {
+  "protocol_commit": "3a914bf (EXP84 protocol and script)",
+  "unchanged_during_runs": "git diff 3a914bf..f577348 is empty for UAV-EnergyCast/src, UAV-EnergyCast/web/smart_city/backend and UAV-EnergyCast/configs",
+  "frontend_build": "web/smart_city/frontend/dist built 2026-12-05T11:09:54Z, before the first EXP84 run; not rebuilt during the runs (frontend source edits of fda31a4 and f577348 were not built until after EXP84)",
+  "dist_index_sha256": "b9d5a2ae959984d4d74ff6c23dc4c01a8746f0a53542989e620381736d66a5e6",
+  "summary_git_note": "summary.json records the repository state when it was written (HEAD f577348, with uncommitted manuscript files); the commits made during the runs changed manuscript, documentation and scripts only"
+ },
+ "machine_activity_during_runs": "The runs were not on an idle machine. During the short runs and the paced runs, light work ran in parallel on the same laptop: text editing, Python builds of the manuscript draft (build_paper.py --draft), LaTeX compilation of a supplementary draft, and network-bound reference look-ups. No screenshot capture, application QA, model training or second application server ran during the measurements. The timings are therefore those of a lightly loaded laptop, not of an idle one.",
+ "paced_30min_episode_switch": "the 30-min paced run reached the end of its protocol episode once and loaded the next protocol seed at the start time, as frozen in the protocol (episode_switches = 1); the switch gap is excluded from freshness and the new session's memory is included in the resident-memory growth of that run",
+ "online_inference_note": "online_inference.csv re-runs every frozen model in batches of all forecastable UAVs; its largest absolute difference from the stored forecasts (0.0029, in the units of each output: W, m/s or Wh) is larger than the 1e-3 tolerance of the single-UAV live check, which batches one window at a time; both are reported as measured"
+}

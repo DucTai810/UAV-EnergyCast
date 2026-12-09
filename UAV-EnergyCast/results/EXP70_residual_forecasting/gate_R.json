@@ -1,0 +1,506 @@
+{
+  "created_utc": "2026-12-05T06:33:30+00:00",
+  "config_sha256": "6e828368c318d38fe953d1a2fa102b634cd90e904aa8a3c1d2e67eee3a6ea9e5",
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "direction": "AMOVFLY_to_M100D",
+      "targets": {
+        "power_w": {
+          "R1_window_anchoring": {
+            "historical": "D_power_only",
+            "comparison": {
+              "n_flights": 41,
+              "difference": 0.020244936125874358,
+              "ci_low": 0.0029689119907720164,
+              "ci_high": 0.03741208840291888,
+              "ci_level": 0.95,
+              "relative": 0.16095033330124778,
+              "reference_mean": 0.12578374776013843,
+              "candidate_mean": 0.1460286838860128,
+              "flights_better": 10,
+              "difference_median": 0.009332184297067114
+            },
+            "supported": false
+          },
+          "R2_candidates": {
+            "RES_local": {
+              "applicable": true,
+              "vs_historical": {
+                "n_flights": 41,
+                "difference": -0.0025348167978432026,
+                "ci_low": -0.006298690750817711,
+                "ci_high": 0.0011359918029356284,
+                "ci_level": 0.975,
+                "relative": -0.017358348581856916,
+                "reference_mean": 0.1460286838860128,
+                "candidate_mean": 0.1434938670881696,
+                "flights_better": 25,
+                "difference_median": -0.002019488535770754
+              },
+              "vs_selected_ma": {
+                "n_flights": 41,
+                "difference": -0.0431840146822567,
+                "ci_low": -0.059040346475032444,
+                "ci_high": -0.027251799220009483,
+                "ci_level": 0.975,
+                "relative": -0.23132903733803753,
+                "reference_mean": 0.1866778817704263,
+                "candidate_mean": 0.1434938670881696,
+                "flights_better": 37,
+                "difference_median": -0.03412041220028003
+              },
+              "five_horizon_cum_mae": 0.05074113512933478,
+              "five_horizon_cum_mae_historical": 0.05129471348353458,
+              "R3": {
+                "endpoint_power_mae_mean_candidate": 19.08797999858994,
+                "endpoint_power_mae_mean_D": 19.20652626630266,
+                "ratio": 0.9938278132094763,
+                "holds": true
+              },
+              "advances": false
+            },
+            "RES_fixed": {
+              "applicable": true,
+              "vs_historical": {
+                "n_flights": 41,
+                "difference": -0.0013412603571110416,
+                "ci_low": -0.011755654951679469,
+                "ci_high": 0.010359458161272376,
+                "ci_level": 0.975,
+                "relative": -0.009184910261589454,
+                "reference_mean": 0.1460286838860128,
+                "candidate_mean": 0.14468742352890177,
+                "flights_better": 14,
+                "difference_median": 0.0024807134529676034
+              },
+              "vs_selected_ma": {
+                "n_flights": 41,
+                "difference": -0.04199045824152454,
+                "ci_low": -0.06298851501211092,
+                "ci_high": -0.022101745620178997,
+                "ci_level": 0.975,
+                "relative": -0.22493536911439665,
+                "reference_mean": 0.1866778817704263,
+                "candidate_mean": 0.14468742352890177,
+                "flights_better": 35,
+                "difference_median": -0.024447968174712835
+              },
+              "five_horizon_cum_mae": 0.05188206109356226,
+              "five_horizon_cum_mae_historical": 0.05129471348353458,
+              "R3": {
+                "endpoint_power_mae_mean_candidate": 19.53420683331499,
+                "endpoint_power_mae_mean_D": 19.20652626630266,
+                "ratio": 1.0170608970341106,
+                "holds": true
+              },
+              "advances": false
+            }
+          },
+          "selected_candidate": null,
+          "integrated_loss": {
+            "comparison": {
+              "n_flights": 41,
+              "difference": -0.003534992562505501,
+              "ci_low": -0.004921595287152447,
+              "ci_high": -0.0020911292479185483,
+              "ci_level": 0.95,
+              "relative": -0.024042848260567806,
+              "reference_mean": 0.14702885965067508,
+              "candidate_mean": 0.1434938670881696,
+              "flights_better": 33,
+              "difference_median": -0.0036217907732113974
+            },
+            "credited": false
+          },
+          "ridge_vs_res_local": {
+            "n_flights": 41,
+            "difference": 0.08850178965722742,
+            "ci_low": 0.0712999001298441,
+            "ci_high": 0.1050739026976761,
+            "ci_level": 0.95,
+            "relative": 0.6167635694342785,
+            "reference_mean": 0.1434938670881696,
+            "candidate_mean": 0.23199565674539704,
+            "flights_better": 0,
+            "difference_median": 0.08800767980440696
+          },
+          "validation_60s_cum_mae": {
+            "Persistence": 0.3542673237409174,
+            "MA30": 0.19500150960905577,
+            "SelectedMA": 0.1866778817704263,
+            "D_power_only": 0.1460286838860128,
+            "ACEM_G": 0.13817905961702723,
+            "RES_local": 0.1434938670881696,
+            "RES_fixed": 0.14468742352890177,
+            "DIRECT_global": 0.12578374776013843,
+            "RES_local_pointwise": 0.14702885965067508,
+            "RIDGE_residual": 0.23199565674539704
+          }
+        },
+        "hspeed_mps": {
+          "R1_window_anchoring": {
+            "historical": "E_speed_only",
+            "comparison": {
+              "n_flights": 41,
+              "difference": 0.6461849133411619,
+              "ci_low": -0.6970548513585931,
+              "ci_high": 1.9082433930597096,
+              "ci_level": 0.95,
+              "relative": 0.03300346111791769,
+              "reference_mean": 19.579307486339545,
+              "candidate_mean": 20.225492399680704,
+              "flights_better": 15,
+              "difference_median": 1.006533767571316
+            },
+            "supported": false
+          },
+          "R2_candidates": {
+            "RES_local": {
+              "applicable": false,
+              "reason": "identical to the historical E_speed_only (anchor MA30)"
+            },
+            "RES_fixed": {
+              "applicable": true,
+              "vs_historical": {
+                "n_flights": 41,
+                "difference": 0.726000058386616,
+                "ci_low": -0.09255595570831666,
+                "ci_high": 1.6561990134927942,
+                "ci_level": 0.975,
+                "relative": 0.035895297085477985,
+                "reference_mean": 20.225492399680704,
+                "candidate_mean": 20.951492458067317,
+                "flights_better": 16,
+                "difference_median": 0.31481809790584236
+              },
+              "vs_selected_ma": {
+                "n_flights": 41,
+                "difference": -5.117219467423273,
+                "ci_low": -7.2671738226179885,
+                "ci_high": -3.0504610216120875,
+                "ci_level": 0.975,
+                "relative": -0.19629736528790812,
+                "reference_mean": 26.06871192549059,
+                "candidate_mean": 20.951492458067317,
+                "flights_better": 30,
+                "difference_median": -4.936087280987426
+              },
+              "five_horizon_cum_mae": 7.0362818317599904,
+              "five_horizon_cum_mae_historical": 6.7633027260123155,
+              "R3": null,
+              "advances": false
+            }
+          },
+          "selected_candidate": null,
+          "integrated_loss": {
+            "comparison": {
+              "n_flights": 41,
+              "difference": -1.1600088845753591,
+              "ci_low": -1.5261721929071583,
+              "ci_high": -0.8205439625276435,
+              "ci_level": 0.95,
+              "relative": -0.05424277266903975,
+              "reference_mean": 21.385501284256062,
+              "candidate_mean": 20.225492399680704,
+              "flights_better": 39,
+              "difference_median": -0.8339635678700041
+            },
+            "credited": true
+          },
+          "ridge_vs_res_local": {
+            "n_flights": 41,
+            "difference": 20.68604971768244,
+            "ci_low": 16.068201960895856,
+            "ci_high": 26.127426525311815,
+            "ci_level": 0.95,
+            "relative": 1.0227711300620304,
+            "reference_mean": 20.225492399680704,
+            "candidate_mean": 40.91154211736315,
+            "flights_better": 1,
+            "difference_median": 15.829544735225763
+          },
+          "validation_60s_cum_mae": {
+            "Persistence": 69.44695228816968,
+            "MA30": 26.06871192549059,
+            "SelectedMA": 26.06871192549059,
+            "L": 20.110229179795063,
+            "E_speed_only": 20.225492399680704,
+            "ACEM_G": 19.794219641853115,
+            "RES_local": 20.225492399680704,
+            "RES_fixed": 20.951492458067317,
+            "DIRECT_global": 19.579307486339545,
+            "RES_local_pointwise": 21.385501284256062,
+            "RIDGE_residual": 40.91154211736315
+          }
+        }
+      },
+      "advanced_targets": []
+    },
+    "M100D_to_AMOVFLY": {
+      "direction": "M100D_to_AMOVFLY",
+      "targets": {
+        "power_w": {
+          "R1_window_anchoring": {
+            "historical": "D_power_only",
+            "comparison": {
+              "n_flights": 27,
+              "difference": 0.16436508708347666,
+              "ci_low": 0.0740131804040036,
+              "ci_high": 0.2869973844910978,
+              "ci_level": 0.95,
+              "relative": 0.3905107022871725,
+              "reference_mean": 0.4208977785264548,
+              "candidate_mean": 0.5852628656099316,
+              "flights_better": 6,
+              "difference_median": 0.09474997130506024
+            },
+            "supported": false
+          },
+          "R2_candidates": {
+            "RES_local": {
+              "applicable": true,
+              "vs_historical": {
+                "n_flights": 27,
+                "difference": 0.0026206669946565145,
+                "ci_low": -0.020482976412940272,
+                "ci_high": 0.03187743865818658,
+                "ci_level": 0.975,
+                "relative": 0.004477760590406478,
+                "reference_mean": 0.5852628656099316,
+                "candidate_mean": 0.5878835326045881,
+                "flights_better": 15,
+                "difference_median": -0.007292596322518108
+              },
+              "vs_selected_ma": {
+                "n_flights": 27,
+                "difference": -0.19666399594120454,
+                "ci_low": -0.3077755138309943,
+                "ci_high": -0.09416178436637479,
+                "ci_level": 0.975,
+                "relative": -0.25067186981741363,
+                "reference_mean": 0.7845475285457927,
+                "candidate_mean": 0.5878835326045881,
+                "flights_better": 20,
+                "difference_median": -0.168427659493906
+              },
+              "five_horizon_cum_mae": 0.19545917262998502,
+              "five_horizon_cum_mae_historical": 0.19463376932734605,
+              "R3": {
+                "endpoint_power_mae_mean_candidate": 71.21976614704997,
+                "endpoint_power_mae_mean_D": 71.16914914289977,
+                "ratio": 1.0007112211507343,
+                "holds": true
+              },
+              "advances": false
+            },
+            "RES_fixed": {
+              "applicable": true,
+              "vs_historical": {
+                "n_flights": 27,
+                "difference": -0.01388771681140998,
+                "ci_low": -0.05819295121702379,
+                "ci_high": 0.03088489266828891,
+                "ci_level": 0.975,
+                "relative": -0.023729024387933617,
+                "reference_mean": 0.5852628656099316,
+                "candidate_mean": 0.5713751487985216,
+                "flights_better": 15,
+                "difference_median": -0.00786714765760646
+              },
+              "vs_selected_ma": {
+                "n_flights": 27,
+                "difference": -0.21317237974727105,
+                "ci_low": -0.32291919898866006,
+                "ci_high": -0.10781462465363215,
+                "ci_level": 0.975,
+                "relative": -0.2717137865979888,
+                "reference_mean": 0.7845475285457927,
+                "candidate_mean": 0.5713751487985216,
+                "flights_better": 21,
+                "difference_median": -0.21908012896296902
+              },
+              "five_horizon_cum_mae": 0.19012651606518335,
+              "five_horizon_cum_mae_historical": 0.19463376932734605,
+              "R3": {
+                "endpoint_power_mae_mean_candidate": 71.04793499526274,
+                "endpoint_power_mae_mean_D": 71.16914914289977,
+                "ratio": 0.9982968161191074,
+                "holds": true
+              },
+              "advances": false
+            }
+          },
+          "selected_candidate": null,
+          "integrated_loss": {
+            "comparison": {
+              "n_flights": 27,
+              "difference": -0.033319709623823864,
+              "ci_low": -0.06428054405486303,
+              "ci_high": -0.004210752335917716,
+              "ci_level": 0.95,
+              "relative": -0.053637372374776573,
+              "reference_mean": 0.621203242228412,
+              "candidate_mean": 0.5878835326045881,
+              "flights_better": 18,
+              "difference_median": -0.0185116601003793
+            },
+            "credited": true
+          },
+          "ridge_vs_res_local": {
+            "n_flights": 27,
+            "difference": 0.032707613107662716,
+            "ci_low": -0.012088180713095097,
+            "ci_high": 0.07736443816622293,
+            "ci_level": 0.95,
+            "relative": 0.05563621243608117,
+            "reference_mean": 0.5878835326045881,
+            "candidate_mean": 0.6205911457122508,
+            "flights_better": 7,
+            "difference_median": 0.04471726356990746
+          },
+          "validation_60s_cum_mae": {
+            "Persistence": 1.115865852793423,
+            "MA30": 0.8393586450131136,
+            "SelectedMA": 0.7845475285457927,
+            "D_power_only": 0.5852628656099316,
+            "ACEM_G": 0.5376395462282052,
+            "RES_local": 0.5878835326045881,
+            "RES_fixed": 0.5713751487985216,
+            "DIRECT_global": 0.4208977785264548,
+            "RES_local_pointwise": 0.621203242228412,
+            "RIDGE_residual": 0.6205911457122508
+          }
+        },
+        "hspeed_mps": {
+          "R1_window_anchoring": {
+            "historical": "E_speed_only",
+            "comparison": {
+              "n_flights": 27,
+              "difference": 16.79343431867503,
+              "ci_low": 10.597574652169845,
+              "ci_high": 23.273532064595127,
+              "ci_level": 0.95,
+              "relative": 0.6048430235218091,
+              "reference_mean": 27.764946714425484,
+              "candidate_mean": 44.55838103310051,
+              "flights_better": 4,
+              "difference_median": 13.113262167316192
+            },
+            "supported": false
+          },
+          "R2_candidates": {
+            "RES_local": {
+              "applicable": true,
+              "vs_historical": {
+                "n_flights": 27,
+                "difference": 2.5362209734499763,
+                "ci_low": -0.011361469870210443,
+                "ci_high": 5.605489632153954,
+                "ci_level": 0.975,
+                "relative": 0.05691905573422711,
+                "reference_mean": 44.55838103310051,
+                "candidate_mean": 47.09460200655049,
+                "flights_better": 12,
+                "difference_median": 0.16485161014799843
+              },
+              "vs_selected_ma": {
+                "n_flights": 27,
+                "difference": -118.52629127280164,
+                "ci_low": -154.4357231505089,
+                "ci_high": -85.13033877220641,
+                "ci_level": 0.975,
+                "relative": -0.7156481825809489,
+                "reference_mean": 165.62089327935215,
+                "candidate_mean": 47.09460200655049,
+                "flights_better": 25,
+                "difference_median": -96.62959369873076
+              },
+              "five_horizon_cum_mae": 16.91403297214151,
+              "five_horizon_cum_mae_historical": 16.19090424912907,
+              "R3": null,
+              "advances": false
+            },
+            "RES_fixed": {
+              "applicable": true,
+              "vs_historical": {
+                "n_flights": 27,
+                "difference": -1.0884612363355062,
+                "ci_low": -5.99222078903994,
+                "ci_high": 3.0831754651472845,
+                "ci_level": 0.975,
+                "relative": -0.02442775547717802,
+                "reference_mean": 44.55838103310051,
+                "candidate_mean": 43.469919796765,
+                "flights_better": 12,
+                "difference_median": 2.058502916562304
+              },
+              "vs_selected_ma": {
+                "n_flights": 27,
+                "difference": -122.15097348258712,
+                "ci_low": -157.73201938690573,
+                "ci_high": -87.9927693951109,
+                "ci_level": 0.975,
+                "relative": -0.7375335989557521,
+                "reference_mean": 165.62089327935215,
+                "candidate_mean": 43.469919796765,
+                "flights_better": 26,
+                "difference_median": -94.62330505950632
+              },
+              "five_horizon_cum_mae": 15.8789713751529,
+              "five_horizon_cum_mae_historical": 16.19090424912907,
+              "R3": null,
+              "advances": false
+            }
+          },
+          "selected_candidate": null,
+          "integrated_loss": {
+            "comparison": {
+              "n_flights": 27,
+              "difference": 3.4550425988441873,
+              "ci_low": 0.299538621900818,
+              "ci_high": 6.393491936918457,
+              "ci_level": 0.95,
+              "relative": 0.07917226126334498,
+              "reference_mean": 43.6395594077063,
+              "candidate_mean": 47.09460200655049,
+              "flights_better": 9,
+              "difference_median": 5.2539040865532485
+            },
+            "credited": false
+          },
+          "ridge_vs_res_local": {
+            "n_flights": 27,
+            "difference": 180.81586495199156,
+            "ci_low": 139.56889721035495,
+            "ci_high": 226.29352668449067,
+            "ci_level": 0.95,
+            "relative": 3.8394180489484016,
+            "reference_mean": 47.09460200655049,
+            "candidate_mean": 227.91046695854206,
+            "flights_better": 0,
+            "difference_median": 136.81109180250584
+          },
+          "validation_60s_cum_mae": {
+            "Persistence": 191.71150335418648,
+            "MA30": 169.82148335529814,
+            "SelectedMA": 165.62089327935215,
+            "L": 42.34146399156385,
+            "E_speed_only": 44.55838103310051,
+            "ACEM_G": 37.89073764493231,
+            "RES_local": 47.09460200655049,
+            "RES_fixed": 43.469919796765,
+            "DIRECT_global": 27.764946714425484,
+            "RES_local_pointwise": 43.6395594077063,
+            "RIDGE_residual": 227.91046695854206
+          }
+        }
+      },
+      "advanced_targets": []
+    }
+  },
+  "decision": "FAIL",
+  "conditional_follow_ups": {
+    "shared_or_adaptive_residual": "NOT RUN: no direction advanced both targets",
+    "shrinkage": "NOT RUN: no residual candidate advanced"
+  }
+}

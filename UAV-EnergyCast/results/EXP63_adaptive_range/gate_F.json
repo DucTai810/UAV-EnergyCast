@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-12-04T17:27:25+00:00",
+  "rule": {
+    "comparison": "the selected V6 range method (the EXP63 adaptive policy if it advances, otherwise the selected V6 forecaster) versus the V5 method; also reported against V4 (EXP19 power + observed speed) and SelectedMA energy-motion",
+    "per_direction": "Task C MAE at 10 Wh / 10% (source validation, eligible flights) <= 0.95 x V5 method with paired CI upper bound < 0, AND overestimation rate not higher than the V5 method's by more than 0.05, AND mean optimistic (positive-part) error not higher than the V5 method's",
+    "decision": "PASS if both directions are evaluable and pass; PARTIAL if every evaluable direction passes but one direction is NOT_EVALUABLE, or if one of two evaluable directions passes; FAIL if no evaluable direction passes; NOT_APPLICABLE if no direction is evaluable",
+    "secondary": "other budgets (5, 20 Wh), Task B, Task D and the exposed test cohorts are reported separately and never rescue the gate"
+  },
+  "split": "source validation threshold-task flights",
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "v6_range_method": "A1_global",
+      "eligible_validation_flights": 38,
+      "task_C_v6_mae": 19.925609933686676,
+      "task_C_v5_mae": 21.996825105062527,
+      "bootstrap": {
+        "n_flights": 38,
+        "difference": -2.0712151713758544,
+        "ci95_low": -4.18149194004124,
+        "ci95_high": 0.09393805156190717,
+        "relative": -0.09415973266520032,
+        "reference_mean": 21.996825105062527,
+        "ratio": 0.9058402673347998
+      },
+      "overestimation_rate_difference": 0.02328110144337875,
+      "optimistic_mean_difference_m": 2.9657158837944193,
+      "criteria": {
+        "mae": false,
+        "over": true,
+        "optimistic": false
+      },
+      "decision": "FAIL"
+    },
+    "M100D_to_AMOVFLY": {
+      "v6_range_method": "A1_global",
+      "eligible_validation_flights": 1,
+      "decision": "NOT_EVALUABLE",
+      "reason": "1 eligible source-validation flights at 10 Wh (< 5)"
+    }
+  },
+  "V6_F": "FAIL"
+}

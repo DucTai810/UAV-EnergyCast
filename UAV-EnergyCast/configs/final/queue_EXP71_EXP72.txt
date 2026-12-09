@@ -1,0 +1,12 @@
+# Slots held until each EXP70 fit process is logged as completed (3 training processes at a time)
+wait EXP70-fit-AMOVFLY_to_M100D-RES_local_P
+wait EXP70-fit-M100D_to_AMOVFLY-RES_local_P
+wait EXP70-fit-M100D_to_AMOVFLY-DIRECT_global_V
+# EXP71 temporal context (protocol 606387a; fit script committed before fitting); cost-balanced chains
+P=./.venv-final-clean/Scripts/python.exe; $P scripts/final/exp71_fit.py AMOVFLY_to_M100D 90 P V; $P scripts/final/exp71_fit.py AMOVFLY_to_M100D 10 P V; $P scripts/final/exp71_fit.py M100D_to_AMOVFLY 10 P V
+P=./.venv-final-clean/Scripts/python.exe; $P scripts/final/exp71_fit.py M100D_to_AMOVFLY 90 P V; $P scripts/final/exp71_fit.py AMOVFLY_to_M100D 30 P V
+P=./.venv-final-clean/Scripts/python.exe; $P scripts/final/exp71_fit.py AMOVFLY_to_M100D 60 P V; $P scripts/final/exp71_fit.py M100D_to_AMOVFLY 60 P V; $P scripts/final/exp71_fit.py M100D_to_AMOVFLY 30 P V
+# EXP72 multi-domain (protocol 606387a; anchor lock written before fitting)
+./.venv-final-clean/Scripts/python.exe scripts/final/exp72_fit.py POOL_RES_local P V
+./.venv-final-clean/Scripts/python.exe scripts/final/exp72_fit.py POOL_DIRECT_global P V
+./.venv-final-clean/Scripts/python.exe scripts/final/exp72_fit.py POOL_RES_local_balanced P V

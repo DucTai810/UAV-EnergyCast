@@ -1,0 +1,192 @@
+check,criterion,page,viewport,passed,detail
+backend unit tests pass,T09,,,True,"{'ran': 28, 'skipped': 0, 'failed': 0}; OK"
+no console or page errors,T08,fleet,desktop,True,[]
+no failed API call,T08,fleet,desktop,True,[]
+no horizontally clipped text,T08,fleet,desktop,True,[]
+no page-level horizontal overflow,T08,fleet,desktop,True,overflow 0 px
+charts drawn,T08,fleet,desktop,True,"{'svgs': 1, 'drawn': 1}"
+fleet counters equal the session frame,T05,fleet,desktop,True,{}
+default policy shown is the frozen application default,T06,fleet,desktop,True,"Moving Average / {'name': 'MovingAverage', 'label': 'Moving Average', 'method': 'MovingAverage', 'status': 'APPLICATION_DEFAULT'}"
+no console or page errors,T08,forecast,desktop,True,[]
+no failed API call,T08,forecast,desktop,True,[]
+no horizontally clipped text,T08,forecast,desktop,True,[]
+no page-level horizontal overflow,T08,forecast,desktop,True,overflow 0 px
+charts drawn,T08,forecast,desktop,True,"{'svgs': 4, 'drawn': 4}"
+"forecast table equals the service forecast (power, 1-60 s)",T05,forecast,desktop,True,20 cells
+forecast origin is not after the latest observation (causal),T05,forecast,desktop,True,origin 165 latest 165
+matured truth only up to the replay pointer,T05,forecast,desktop,True,"matured 0, age 0"
+no console or page errors,T08,energy,desktop,True,[]
+no failed API call,T08,energy,desktop,True,[]
+no horizontally clipped text,T08,energy,desktop,True,[]
+no page-level horizontal overflow,T08,energy,desktop,True,overflow 0 px
+charts drawn,T08,energy,desktop,True,"{'svgs': 4, 'drawn': 4}"
+local energy-budget table equals the service output,T05,energy,desktop,True,6 methods
+no console or page errors,T08,mission,desktop,True,[]
+no failed API call,T08,mission,desktop,True,[]
+no horizontally clipped text,T08,mission,desktop,True,[]
+no page-level horizontal overflow,T08,mission,desktop,True,overflow 0 px
+charts drawn,T08,mission,desktop,True,"{'svgs': 1, 'drawn': 1}"
+candidate table equals the service decision (AMOVFLY_within nearby bridge),T06,mission,desktop,True,20 candidates
+every candidate has a reason (AMOVFLY_within nearby bridge),T06,mission,desktop,True,
+no console or page errors,T08,charging,desktop,True,[]
+no failed API call,T08,charging,desktop,True,[]
+no horizontally clipped text,T08,charging,desktop,True,[]
+no page-level horizontal overflow,T08,charging,desktop,True,overflow 0 px
+charts drawn,T08,charging,desktop,True,"{'svgs': 1, 'drawn': 1}"
+charging page shows every simulator station,T07,charging,desktop,True,"['S-CENTRAL', 'S-EAST', 'S-NORTH']"
+charging page shows advisories from the simulator,T07,charging,desktop,True,"20 rows; keys ['t', 'stations', 'uavs', 'advisories', 'interrupted_or_reassigned', 'charging', 'counts', 'assumptions']"
+no console or page errors,T08,analytics,desktop,True,[]
+no failed API call,T08,analytics,desktop,True,[]
+no horizontally clipped text,T08,analytics,desktop,True,[]
+no page-level horizontal overflow,T08,analytics,desktop,True,overflow 0 px
+charts drawn,T08,analytics,desktop,True,"{'svgs': 5, 'drawn': 5}"
+no console or page errors,T08,performance,desktop,True,[]
+no failed API call,T08,performance,desktop,True,[]
+no horizontally clipped text,T08,performance,desktop,True,[]
+no page-level horizontal overflow,T08,performance,desktop,True,overflow 0 px
+charts drawn,T08,performance,desktop,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,methodology,desktop,True,[]
+no failed API call,T08,methodology,desktop,True,[]
+no horizontally clipped text,T08,methodology,desktop,True,[]
+no page-level horizontal overflow,T08,methodology,desktop,True,overflow 0 px
+no console or page errors,T08,fleet,mobile,True,[]
+no failed API call,T08,fleet,mobile,True,[]
+no horizontally clipped text,T08,fleet,mobile,True,[]
+no page-level horizontal overflow,T08,fleet,mobile,True,overflow 0 px
+charts drawn,T08,fleet,mobile,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,forecast,mobile,True,[]
+no failed API call,T08,forecast,mobile,True,[]
+no horizontally clipped text,T08,forecast,mobile,True,[]
+no page-level horizontal overflow,T08,forecast,mobile,True,overflow 0 px
+charts drawn,T08,forecast,mobile,True,"{'svgs': 4, 'drawn': 4}"
+no console or page errors,T08,energy,mobile,True,[]
+no failed API call,T08,energy,mobile,True,[]
+no horizontally clipped text,T08,energy,mobile,True,[]
+no page-level horizontal overflow,T08,energy,mobile,True,overflow 0 px
+charts drawn,T08,energy,mobile,True,"{'svgs': 4, 'drawn': 4}"
+no console or page errors,T08,mission,mobile,True,[]
+no failed API call,T08,mission,mobile,True,[]
+no horizontally clipped text,T08,mission,mobile,True,[]
+no page-level horizontal overflow,T08,mission,mobile,True,overflow 0 px
+charts drawn,T08,mission,mobile,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,charging,mobile,True,[]
+no failed API call,T08,charging,mobile,True,[]
+no horizontally clipped text,T08,charging,mobile,True,[]
+no page-level horizontal overflow,T08,charging,mobile,True,overflow 0 px
+charts drawn,T08,charging,mobile,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,analytics,mobile,True,[]
+no failed API call,T08,analytics,mobile,True,[]
+no horizontally clipped text,T08,analytics,mobile,True,[]
+no page-level horizontal overflow,T08,analytics,mobile,True,overflow 0 px
+charts drawn,T08,analytics,mobile,True,"{'svgs': 5, 'drawn': 5}"
+no console or page errors,T08,performance,mobile,True,[]
+no failed API call,T08,performance,mobile,True,[]
+no horizontally clipped text,T08,performance,mobile,True,[]
+no page-level horizontal overflow,T08,performance,mobile,True,overflow 0 px
+charts drawn,T08,performance,mobile,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,methodology,mobile,True,[]
+no failed API call,T08,methodology,mobile,True,[]
+no horizontally clipped text,T08,methodology,mobile,True,[]
+no page-level horizontal overflow,T08,methodology,mobile,True,overflow 0 px
+"candidate table equals the service decision (AMOVFLY_within distant corridor, default policy)",T06,mission,desktop,True,20 candidates
+"every candidate has a reason (AMOVFLY_within distant corridor, default policy)",T06,mission,desktop,True,
+"candidate table equals the service decision (AMOVFLY_within distant corridor, RiskAware_Selected_validated_only)",T06,mission,desktop,True,20 candidates
+"every candidate has a reason (AMOVFLY_within distant corridor, RiskAware_Selected_validated_only)",T06,mission,desktop,True,
+keyboard focus reaches every navigation item,T08,all,desktop,True,reached 8 of 8
+number key switches page,T08,all,desktop,True,AI Forecasting Lab
+reduced motion removes transitions and animations,T08,all,desktop,True,"{'elements': 3, 'max_transition_ms': 0, 'max_animation_ms': 0}"
+transitions exist without the reduced-motion preference,T08,all,desktop,True,"{'elements': 67, 'max_transition_ms': 1000, 'max_animation_ms': 350}"
+no console or page errors,T08,fleet,desktop,True,[]
+no failed API call,T08,fleet,desktop,True,[]
+no horizontally clipped text,T08,fleet,desktop,True,[]
+no page-level horizontal overflow,T08,fleet,desktop,True,overflow 0 px
+charts drawn,T08,fleet,desktop,True,"{'svgs': 1, 'drawn': 1}"
+fleet counters equal the session frame,T05,fleet,desktop,True,{}
+default policy shown is the frozen application default,T06,fleet,desktop,True,"Moving Average / {'name': 'MovingAverage', 'label': 'Moving Average', 'method': 'MovingAverage', 'status': 'APPLICATION_DEFAULT'}"
+no console or page errors,T08,forecast,desktop,True,[]
+no failed API call,T08,forecast,desktop,True,[]
+no horizontally clipped text,T08,forecast,desktop,True,[]
+no page-level horizontal overflow,T08,forecast,desktop,True,overflow 0 px
+charts drawn,T08,forecast,desktop,True,"{'svgs': 4, 'drawn': 4}"
+"forecast table equals the service forecast (power, 1-60 s)",T05,forecast,desktop,True,20 cells
+forecast origin is not after the latest observation (causal),T05,forecast,desktop,True,origin 83 latest 83
+matured truth only up to the replay pointer,T05,forecast,desktop,True,"matured 0, age 0"
+no console or page errors,T08,energy,desktop,True,[]
+no failed API call,T08,energy,desktop,True,[]
+no horizontally clipped text,T08,energy,desktop,True,[]
+no page-level horizontal overflow,T08,energy,desktop,True,overflow 0 px
+charts drawn,T08,energy,desktop,True,"{'svgs': 4, 'drawn': 4}"
+local energy-budget table equals the service output,T05,energy,desktop,True,6 methods
+no console or page errors,T08,mission,desktop,True,[]
+no failed API call,T08,mission,desktop,True,[]
+no horizontally clipped text,T08,mission,desktop,True,[]
+no page-level horizontal overflow,T08,mission,desktop,True,overflow 0 px
+charts drawn,T08,mission,desktop,True,"{'svgs': 1, 'drawn': 1}"
+candidate table equals the service decision (M100D_within nearby bridge),T06,mission,desktop,True,10 candidates
+every candidate has a reason (M100D_within nearby bridge),T06,mission,desktop,True,
+no console or page errors,T08,charging,desktop,True,[]
+no failed API call,T08,charging,desktop,True,[]
+no horizontally clipped text,T08,charging,desktop,True,[]
+no page-level horizontal overflow,T08,charging,desktop,True,overflow 0 px
+charts drawn,T08,charging,desktop,True,"{'svgs': 1, 'drawn': 1}"
+charging page shows every simulator station,T07,charging,desktop,True,"['S-CENTRAL', 'S-EAST', 'S-NORTH']"
+charging page shows advisories from the simulator,T07,charging,desktop,True,"10 rows; keys ['t', 'stations', 'uavs', 'advisories', 'interrupted_or_reassigned', 'charging', 'counts', 'assumptions']"
+no console or page errors,T08,analytics,desktop,True,[]
+no failed API call,T08,analytics,desktop,True,[]
+no horizontally clipped text,T08,analytics,desktop,True,[]
+no page-level horizontal overflow,T08,analytics,desktop,True,overflow 0 px
+charts drawn,T08,analytics,desktop,True,"{'svgs': 5, 'drawn': 5}"
+no console or page errors,T08,performance,desktop,True,[]
+no failed API call,T08,performance,desktop,True,[]
+no horizontally clipped text,T08,performance,desktop,True,[]
+no page-level horizontal overflow,T08,performance,desktop,True,overflow 0 px
+charts drawn,T08,performance,desktop,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,methodology,desktop,True,[]
+no failed API call,T08,methodology,desktop,True,[]
+no horizontally clipped text,T08,methodology,desktop,True,[]
+no page-level horizontal overflow,T08,methodology,desktop,True,overflow 0 px
+no console or page errors,T08,fleet,mobile,True,[]
+no failed API call,T08,fleet,mobile,True,[]
+no horizontally clipped text,T08,fleet,mobile,True,[]
+no page-level horizontal overflow,T08,fleet,mobile,True,overflow 0 px
+charts drawn,T08,fleet,mobile,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,forecast,mobile,True,[]
+no failed API call,T08,forecast,mobile,True,[]
+no horizontally clipped text,T08,forecast,mobile,True,[]
+no page-level horizontal overflow,T08,forecast,mobile,True,overflow 0 px
+charts drawn,T08,forecast,mobile,True,"{'svgs': 4, 'drawn': 4}"
+no console or page errors,T08,energy,mobile,True,[]
+no failed API call,T08,energy,mobile,True,[]
+no horizontally clipped text,T08,energy,mobile,True,[]
+no page-level horizontal overflow,T08,energy,mobile,True,overflow 0 px
+charts drawn,T08,energy,mobile,True,"{'svgs': 4, 'drawn': 4}"
+no console or page errors,T08,mission,mobile,True,[]
+no failed API call,T08,mission,mobile,True,[]
+no horizontally clipped text,T08,mission,mobile,True,[]
+no page-level horizontal overflow,T08,mission,mobile,True,overflow 0 px
+charts drawn,T08,mission,mobile,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,charging,mobile,True,[]
+no failed API call,T08,charging,mobile,True,[]
+no horizontally clipped text,T08,charging,mobile,True,[]
+no page-level horizontal overflow,T08,charging,mobile,True,overflow 0 px
+charts drawn,T08,charging,mobile,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,analytics,mobile,True,[]
+no failed API call,T08,analytics,mobile,True,[]
+no horizontally clipped text,T08,analytics,mobile,True,[]
+no page-level horizontal overflow,T08,analytics,mobile,True,overflow 0 px
+charts drawn,T08,analytics,mobile,True,"{'svgs': 5, 'drawn': 5}"
+no console or page errors,T08,performance,mobile,True,[]
+no failed API call,T08,performance,mobile,True,[]
+no horizontally clipped text,T08,performance,mobile,True,[]
+no page-level horizontal overflow,T08,performance,mobile,True,overflow 0 px
+charts drawn,T08,performance,mobile,True,"{'svgs': 1, 'drawn': 1}"
+no console or page errors,T08,methodology,mobile,True,[]
+no failed API call,T08,methodology,mobile,True,[]
+no horizontally clipped text,T08,methodology,mobile,True,[]
+no page-level horizontal overflow,T08,methodology,mobile,True,overflow 0 px
+"candidate table equals the service decision (M100D_within distant corridor, default policy)",T06,mission,desktop,True,10 candidates
+"every candidate has a reason (M100D_within distant corridor, default policy)",T06,mission,desktop,True,
+"candidate table equals the service decision (M100D_within distant corridor, RiskAware_Selected_validated_only)",T06,mission,desktop,True,10 candidates
+"every candidate has a reason (M100D_within distant corridor, RiskAware_Selected_validated_only)",T06,mission,desktop,True,
+mission scenarios include a rejection or abstention,T06,mission,desktop,True,"[('AMOVFLY_within nearby bridge', 'ASSIGN'), ('AMOVFLY_within distant corridor, default policy', 'NO_FEASIBLE_CANDIDATE'), ('AMOVFLY_within distant corridor, RiskAware_Selected_validated_only', 'EXTRAPOLATION_REQUIRED'), ('M100D_within nearby bridge', 'NO_FEASIBLE_CANDIDATE'), ('M100D_within distant corridor, default policy', 'NO_FEASIBLE_CANDIDATE'), ('M100D_within distant corridor, RiskAware_Selected_validated_only', 'INSUFFICIENT_TELEMETRY')]"
+"displayed forecasts equal a direct re-run of the frozen models (power, 1-60 s)",T05,forecast,desktop,True,30 of 30 cells agree over 2 UAVs/origins; 1 methods not directly re-runnable

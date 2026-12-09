@@ -1,0 +1,113 @@
+{
+  "created_utc": "2026-12-04T16:18:43+00:00",
+  "config": {
+    "experiment_id": "EXP62_regime_aware_forecasting",
+    "frozen_before": "any EXP62 candidate is trained (committed with V6_protocol.json, EXP61_acem_net.json and V6_gates.json)",
+    "diagnostic_basis": "docs/EXP62_DOMAIN_SHIFT_DIAGNOSTICS.md (results/EXP62_regime_aware_forecasting/diagnostics/). M100D flights are short (median 184 s versus 599 s), mostly vertical or low-speed (proxy vertical regime 41% of M100D training origins versus 2.5% for AMOVFLY) and switch between hover and motion about 1.26 times per minute (AMOVFLY 0.36). Trained on M100D, the speed model under-predicts AMOVFLY future speed (60 s signed bias -27 m on the exposed target test, -85 m in the decelerating proxy regime) and is worse than constant speed; SelectedMA is much better there. These target-test readings are exposed; they motivate the hypotheses below and make every later V6 target-test comparison exploratory.",
+    "hypotheses": {
+      "H62_1_regime_conditioning": "Giving the speed head the causal regime vector r_t (absolute speed level, variability, trend, low-speed fraction, vertical activity, relative power variation) lowers 60 s distance error, because the V5 encoder sees only per-window normalised inputs and recovers the level only through the output transform.",
+      "H62_2_regime_balanced_training": "Square-root regime-balanced sampling of source-train windows lowers error in rare proxy regimes (worst-group) without raising the macro-flight error, and reduces the dependence of the learned dynamics on the source regime mix.",
+      "H62_3_few_shot_adaptation": "Exploratory, separately labelled: the reverse-transfer failure is a dynamics prior that source-only data cannot correct; fine-tuning the source model on a few target-domain calibration flights repairs it more than training on those flights alone."
+    },
+    "base_model": "EXP53 E_speed_only (V5 StandardTCN speed encoder, width 24, five matched channels, objective v + D); reused without refit",
+    "candidates": {
+      "R1_regime_conditioned": {
+        "kind": "RegimeConditioned",
+        "width": 24,
+        "regime_dim": 10,
+        "sampling": "V5 shuffled epochs"
+      },
+      "R2_regime_balanced": {
+        "kind": "V5Forecaster",
+        "width": 24,
+        "sampling": "draw batches with probability proportional to share(regime)^-0.5 of the source-train proxy regime (energycast_v6.training.regime_balanced_weights)"
+      }
+    },
+    "candidates_not_run": {
+      "R1_plus_R2": "not run unless both R1 and R2 individually improve source-validation distance (bounded candidate set)",
+      "causal_scale_normalisation": "not run: the source speed floor sets the window scale for 14-29% of windows in every cohort (diagnostics/speed_floor_audit.csv; 29% in the reverse-transfer target test versus 21% in its source validation), whereas the diagnostics point more directly to the regime mix and a deceleration bias; historical normalisation, mask/age and hybrid variants failed before (Master Prompt V6 section 10.3) and are not repeated without a new hypothesis",
+      "robust_loss_augmentation_reweighting_other": "not run: no diagnostic points to them",
+      "unsupervised_target_adaptation": "not run: no target-specific hypothesis that unlabeled target windows alone could test"
+    },
+    "regime_definition": "energycast_v6.regimes: priority vertical (mean |vertical speed| over the last 5 s >= 1.0 m/s), low_speed (current horizontal speed < 0.5 m/s, the V5 hover definition), accelerating (v(t) - v(t-5) >= +1.0 m/s), decelerating (<= -1.0 m/s), steady otherwise. Thresholds fixed from physical meaning before any V6 result; proxy categories, not autopilot modes.",
+    "selection": "same recipe as EXP61 (learning rate by seed 42, seeds 43 and 44, 3-seed ensemble); speed-only selection score (standardised distance MAE over 5 horizons, source validation)",
+    "protocols": {
+      "A_within_domain": "source validation (decision) and source calibration (second development cohort); source test reported as exposed",
+      "B_LOUO": "AMOVFLY leave-one-UAV-out folds UavG, UavR, UavY (V5 EXP57 fold files and fold windows); the V6 candidate is refitted per fold with the fold's own train and validation; fold-test flights were scored in V5 (exposed); compared with the V5 fold E_speed_only predictions",
+      "C_LOSO": "AMOVFLY leave-one-scenario-out folds FAFS, FAVS, VAFS, VAVS, Random, as B",
+      "D_cross_dataset": "target test of both main directions (exposed, exploratory)",
+      "E_unsupervised_adaptation": "not run (see candidates_not_run)",
+      "F_few_shot_adaptation": "exploratory, never described as zero-shot: for each direction, each of the 3 V5 E_speed_only members is fine-tuned on the target-domain calibration flights (AMOVFLY 28 or M100D 18 flights), learning rate 3e-4, at most 400 updates, validation every 40 updates on the target-domain validation flights, early stopping after 4 stale checks; the reference is the same architecture trained from scratch on the same target calibration flights with the full V5 recipe (selection on the same target validation flights). Scored on the target test (exposed). Source-domain statistics (floor, loss scales) are kept for the fine-tuned model.",
+      "G_independent": "EXP65"
+    },
+    "fold_candidate": "the folds evaluate one V6 forecasting structure: the candidate with the lowest AMOVFLY_to_M100D source-validation 60 s distance MAE among ACEM_G, ACEM_noR, Fixed_fusion, Partial_sharing (EXP61), R1 and R2, provided that its energy (if multi-task) passes the V6-C tolerance; it is fixed and not reselected per fold (V5 EXP57 rule)",
+    "metrics": "speed, power, energy and distance MAE and per-flight RMSE at 1/5/10/30/60 s, signed bias, overestimation rate, regime-wise macro-flight errors (groups with < 5 flights reported as insufficient), worst-group (largest regime MAE with >= 5 flights), macro-regime mean, hover (low_speed) and transition (accelerating, decelerating) errors, relative transfer degradation (target test / source test of the same model), batch-1 CPU latency",
+    "gates": "V6-D (regime usefulness) and V6-E (generalisation) in configs/v6/V6_gates.json",
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 6211
+    },
+    "torch_threads": 3
+  },
+  "config_sha256": "40cd7a76ff68119017f84a13d38bf523debc699bd4e91ec577324262b546afc1",
+  "protocol_sha256": "bcd1da8687c81fea0ffcf8d748e7efb21bd2b2117b9177217078f37878fea837",
+  "gates_sha256": "04fe1f749ac4d7a8aee36421cd1177d99e41826ccbf81f7003813d51aa028ce2",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "capacity": {
+    "D_plus_E_width24": 31704,
+    "w_A": 23,
+    "ACEM_G_parameters": 33010,
+    "w_S": 28,
+    "Partial_sharing_parameters": 32544
+  },
+  "regime_feature_stats": {
+    "features": [
+      "v_now",
+      "v_mean30",
+      "v_std30",
+      "v_mean5",
+      "dv5",
+      "low_speed_frac30",
+      "vz_abs5",
+      "p_cv30",
+      "dp5_rel",
+      "dp30_rel"
+    ],
+    "mean": [
+      3.7251583037409217,
+      3.6399346496909857,
+      1.2143552227001637,
+      3.7081159888027857,
+      0.03563664798318253,
+      0.07880277811021855,
+      0.1969461532853408,
+      0.13536017671464165,
+      0.0696924459323014,
+      0.10776643652174508
+    ],
+    "std": [
+      2.242400982209687,
+      1.7232310541801144,
+      0.8529673541902608,
+      1.959840368309701,
+      2.398290215317645,
+      0.2359441865524854,
+      0.3240195067534362,
+      0.31256450104039574,
+      1.2292755194772238,
+      1.3615005165405103
+    ]
+  }
+}

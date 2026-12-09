@@ -1,0 +1,24 @@
+{
+  "experiment_id": "EXP71_temporal_context",
+  "directive": "docs/final_phase/FINAL_MASTER_PROMPT.md section 5 (bounded, secondary priority)",
+  "frozen_before": "any EXP71 model is fitted or scored; committed with its fit and evaluation scripts",
+  "question": "Does a longer (or shorter) observed history improve the causal 1-60 s power and ground-speed forecasts when the model family, anchor, scale, objective and forecast origins are held fixed?",
+  "family": "AnchoredForecaster scale_mode='local' (the EXP70 RES_local formulation) with a 5-level dilated encoder (dilations 1, 2, 4, 8, 16; kernel 3; receptive field 125 s) for every history length, so that the 90-s window is fully visible to the encoder and the parameter count is identical across lengths",
+  "history_lengths_s": [10, 30, 60, 90],
+  "anchor_and_scale": "identical for every history length at a given origin: anchor = source-selected moving average (EXP70 anchors), scale = floored std of the target over the last 30 s. The encoder input is the last L seconds, normalised by its own mean and std.",
+  "origins": {
+    "natural": "L = 10 and L = 30 use the EXP70 joint_task origins (the anchor and scale need 30 s of prefix, so L = 10 cannot add earlier origins); L = 60 and L = 90 use joint_task eligibility recomputed with that lookback (complete inputs over L seconds). Training windows: 12,000-window cap, seed 42, from each length's own eligible source-train set.",
+    "primary_comparison_set": "per split, the origins eligible for L = 90 (a subset of every shorter length's origins; the 1-Hz grids share the residue 4 mod 5); every length is scored on exactly these origins",
+    "full_availability": "each length on its own natural origins, reported with the numbers of origins and flights each longer history excludes"
+  },
+  "training": "learning rate fixed at the RES_local rate selected on source validation in EXP70 for the same direction and target (D_power_only/E_speed_only rate where RES_local was not refitted); seeds 42, 43, 44; 3-seed ensemble evaluated; EXP52 budget keys; loss pointwise 1 + integrated 1",
+  "gate_FINAL_T": {
+    "evaluated_on": "source validation, primary comparison set, per direction and target",
+    "benefit": "L = 60 or L = 90 has 60-s cumulative MAE <= 0.95 x the L = 30 model of this study and the paired 97.5% CI upper bound < 0 (two longer lengths compared)",
+    "decision": "PASS if a longer history benefits at least one target in both directions; PARTIAL if in one; FAIL otherwise",
+    "multiscale_follow_up": "a multiscale (short/long branch) representation is evaluated only if a shorter history is best at h <= 10 s and a longer one at h = 60 s, each by >= 5% on source validation; otherwise NOT RUN. No attention or Transformer branches."
+  },
+  "depth_check": "the EXP71 L = 30 model (5 levels) vs EXP70 RES_local (4 levels) on the same origins, descriptive only",
+  "compute_budget": "3 new lengths + the 5-level L = 30 model, x 2 targets x 2 directions x 3 seeds = 48 fits",
+  "bootstrap": {"replicates": 2000, "seed": 7101}
+}

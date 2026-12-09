@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-12-04T21:15:37+00:00",
+  "rule": "PASS if, at the end of V6, every file of reproducibility/v6_initial_manifest.json has its recorded SHA-256, every V5 checkpoint matches reproducibility/v5_checkpoint_manifest.csv, the V5 release archive hash matches, EXP01 has not been rerun, and the V5 negative-results file is unchanged; FAIL otherwise (each discrepancy listed).",
+  "git": {
+    "branch": "v6",
+    "commit": "c3129b9eb383d99132fb508bf7b8a85306ea7a5d",
+    "dirty_files": [
+      "?? Paper_JIRS_v6/Fig1.pdf",
+      "?? Paper_JIRS_v6/Fig10.pdf",
+      "?? Paper_JIRS_v6/Fig11.pdf",
+      "?? Paper_JIRS_v6/Fig2.pdf",
+      "?? Paper_JIRS_v6/Fig3.pdf",
+      "?? Paper_JIRS_v6/Fig4.pdf",
+      "?? Paper_JIRS_v6/Fig5.pdf",
+      "?? Paper_JIRS_v6/Fig6.pdf",
+      "?? Paper_JIRS_v6/Fig7.pdf",
+      "?? Paper_JIRS_v6/Fig8.pdf",
+      "?? Paper_JIRS_v6/Fig9.pdf",
+      "?? Paper_JIRS_v6/claim_checks.csv",
+      "?? Paper_JIRS_v6/number_sources.csv"
+    ]
+  },
+  "manifest": "reproducibility/v6_initial_manifest.json",
+  "manifest_files": 5650,
+  "changed": [],
+  "missing": [],
+  "v5_checkpoints_listed": 304,
+  "v5_checkpoints_mismatched": [],
+  "v5_release_archive": "UAV-EnergyCast_V5_local_review_2026-12-04_fcfbd2db81.zip",
+  "checks": {
+    "manifest_files_unchanged": true,
+    "v5_checkpoints_unchanged": true,
+    "v5_release_archive_unchanged": true,
+    "exp01_not_rerun": true,
+    "v5_negative_results_unchanged": true
+  },
+  "V6_A": "PASS"
+}

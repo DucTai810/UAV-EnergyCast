@@ -1,0 +1,495 @@
+{
+  "created_utc": "2026-12-05T06:38:45+00:00",
+  "models": {
+    "AMOVFLY_to_M100D": [
+      {
+        "display": "Power-TCN",
+        "internal": "D_power_only",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_D_power_only_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Speed-TCN",
+        "internal": "E_speed_only",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_E_speed_only_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-Pointwise",
+        "internal": "F_joint_pointwise",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_F_joint_pointwise_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-Pointwise",
+        "internal": "F_joint_pointwise",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_F_joint_pointwise_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-Net (CEM-Integrated)",
+        "internal": "G_joint_integrated",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_G_joint_integrated_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-Net (CEM-Integrated)",
+        "internal": "G_joint_integrated",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_G_joint_integrated_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Parameter-Matched Independent Models",
+        "internal": "H_power_member/H_speed_member",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_H_power_member_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Parameter-Matched Independent Models",
+        "internal": "H_power_member/H_speed_member",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_H_speed_member_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-NoEnergyLoss",
+        "internal": "G_no_energy_loss",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_G_no_energy_loss_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-NoEnergyLoss",
+        "internal": "G_no_energy_loss",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_G_no_energy_loss_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-NoDistanceLoss",
+        "internal": "G_no_distance_loss",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_G_no_distance_loss_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-NoDistanceLoss",
+        "internal": "G_no_distance_loss",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_G_no_distance_loss_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Capacity-Matched CEM",
+        "internal": "G_capacity_matched",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_G_capacity_matched_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Capacity-Matched CEM",
+        "internal": "G_capacity_matched",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_G_capacity_matched_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Power-TCN-NoMotion",
+        "internal": "D_without_motion_input",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_D_without_motion_input_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Speed-TCN-NoPower",
+        "internal": "E_without_power_input",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_E_without_power_input_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "ACEM-Net",
+        "internal": "ACEM_G",
+        "target": "power_w",
+        "file": "results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/pred_ACEM_G_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "ACEM-Net",
+        "internal": "ACEM_G",
+        "target": "hspeed_mps",
+        "file": "results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/pred_ACEM_G_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "ACEM-NoRegime",
+        "internal": "ACEM_noR",
+        "target": "power_w",
+        "file": "results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/pred_ACEM_noR_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "ACEM-NoRegime",
+        "internal": "ACEM_noR",
+        "target": "hspeed_mps",
+        "file": "results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/pred_ACEM_noR_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Fixed-Fusion",
+        "internal": "Fixed_fusion",
+        "target": "power_w",
+        "file": "results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/pred_Fixed_fusion_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Fixed-Fusion",
+        "internal": "Fixed_fusion",
+        "target": "hspeed_mps",
+        "file": "results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/pred_Fixed_fusion_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Partial-Sharing",
+        "internal": "Partial_sharing",
+        "target": "power_w",
+        "file": "results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/pred_Partial_sharing_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Partial-Sharing",
+        "internal": "Partial_sharing",
+        "target": "hspeed_mps",
+        "file": "results/EXP61_adaptive_energy_motion/AMOVFLY_to_M100D/pred_Partial_sharing_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN (selected MA anchor, local scale)",
+        "internal": "RES_local",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/AMOVFLY_to_M100D/pred_RES_local_P_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN (selected MA anchor, local scale)",
+        "internal": "RES_local",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/AMOVFLY_to_M100D/pred_E_speed_only_target_test.npz",
+        "note": "identical to Speed-TCN (anchor MA30; not refitted)"
+      },
+      {
+        "display": "Residual TCN (selected MA anchor, fixed scale)",
+        "internal": "RES_fixed",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/AMOVFLY_to_M100D/pred_RES_fixed_P_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN (selected MA anchor, fixed scale)",
+        "internal": "RES_fixed",
+        "target": "hspeed_mps",
+        "file": "results/EXP70_residual_forecasting/AMOVFLY_to_M100D/pred_RES_fixed_V_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Direct TCN (global standardisation)",
+        "internal": "DIRECT_global",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/AMOVFLY_to_M100D/pred_DIRECT_global_P_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Direct TCN (global standardisation)",
+        "internal": "DIRECT_global",
+        "target": "hspeed_mps",
+        "file": "results/EXP70_residual_forecasting/AMOVFLY_to_M100D/pred_DIRECT_global_V_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN, pointwise loss",
+        "internal": "RES_local_pointwise",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/AMOVFLY_to_M100D/pred_RES_local_pw_P_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN, pointwise loss",
+        "internal": "RES_local_pointwise",
+        "target": "hspeed_mps",
+        "file": "results/EXP70_residual_forecasting/AMOVFLY_to_M100D/pred_RES_local_pw_V_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Ridge residual",
+        "internal": "RIDGE_residual",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/AMOVFLY_to_M100D/pred_RIDGE_residual_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Ridge residual",
+        "internal": "RIDGE_residual",
+        "target": "hspeed_mps",
+        "file": "results/EXP70_residual_forecasting/AMOVFLY_to_M100D/pred_RIDGE_residual_target_test.npz",
+        "note": ""
+      }
+    ],
+    "M100D_to_AMOVFLY": [
+      {
+        "display": "Power-TCN",
+        "internal": "D_power_only",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_D_power_only_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Speed-TCN",
+        "internal": "E_speed_only",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_E_speed_only_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-Pointwise",
+        "internal": "F_joint_pointwise",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_F_joint_pointwise_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-Pointwise",
+        "internal": "F_joint_pointwise",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_F_joint_pointwise_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-Net (CEM-Integrated)",
+        "internal": "G_joint_integrated",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_G_joint_integrated_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-Net (CEM-Integrated)",
+        "internal": "G_joint_integrated",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_G_joint_integrated_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Parameter-Matched Independent Models",
+        "internal": "H_power_member/H_speed_member",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_H_power_member_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Parameter-Matched Independent Models",
+        "internal": "H_power_member/H_speed_member",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_H_speed_member_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-NoEnergyLoss",
+        "internal": "G_no_energy_loss",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_G_no_energy_loss_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-NoEnergyLoss",
+        "internal": "G_no_energy_loss",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_G_no_energy_loss_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-NoDistanceLoss",
+        "internal": "G_no_distance_loss",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_G_no_distance_loss_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "CEM-NoDistanceLoss",
+        "internal": "G_no_distance_loss",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_G_no_distance_loss_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Capacity-Matched CEM",
+        "internal": "G_capacity_matched",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_G_capacity_matched_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Capacity-Matched CEM",
+        "internal": "G_capacity_matched",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_G_capacity_matched_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Power-TCN-NoMotion",
+        "internal": "D_without_motion_input",
+        "target": "power_w",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_D_without_motion_input_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Speed-TCN-NoPower",
+        "internal": "E_without_power_input",
+        "target": "hspeed_mps",
+        "file": "results/EXP53_joint_energy_motion/M100D_to_AMOVFLY/pred_E_without_power_input_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "ACEM-Net",
+        "internal": "ACEM_G",
+        "target": "power_w",
+        "file": "results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/pred_ACEM_G_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "ACEM-Net",
+        "internal": "ACEM_G",
+        "target": "hspeed_mps",
+        "file": "results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/pred_ACEM_G_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "ACEM-NoRegime",
+        "internal": "ACEM_noR",
+        "target": "power_w",
+        "file": "results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/pred_ACEM_noR_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "ACEM-NoRegime",
+        "internal": "ACEM_noR",
+        "target": "hspeed_mps",
+        "file": "results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/pred_ACEM_noR_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Fixed-Fusion",
+        "internal": "Fixed_fusion",
+        "target": "power_w",
+        "file": "results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/pred_Fixed_fusion_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Fixed-Fusion",
+        "internal": "Fixed_fusion",
+        "target": "hspeed_mps",
+        "file": "results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/pred_Fixed_fusion_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Partial-Sharing",
+        "internal": "Partial_sharing",
+        "target": "power_w",
+        "file": "results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/pred_Partial_sharing_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Partial-Sharing",
+        "internal": "Partial_sharing",
+        "target": "hspeed_mps",
+        "file": "results/EXP61_adaptive_energy_motion/M100D_to_AMOVFLY/pred_Partial_sharing_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN (selected MA anchor, local scale)",
+        "internal": "RES_local",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_RES_local_P_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN (selected MA anchor, local scale)",
+        "internal": "RES_local",
+        "target": "hspeed_mps",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_RES_local_V_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN (selected MA anchor, fixed scale)",
+        "internal": "RES_fixed",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_RES_fixed_P_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN (selected MA anchor, fixed scale)",
+        "internal": "RES_fixed",
+        "target": "hspeed_mps",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_RES_fixed_V_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Direct TCN (global standardisation)",
+        "internal": "DIRECT_global",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_DIRECT_global_P_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Direct TCN (global standardisation)",
+        "internal": "DIRECT_global",
+        "target": "hspeed_mps",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_DIRECT_global_V_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN, pointwise loss",
+        "internal": "RES_local_pointwise",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_RES_local_pw_P_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Residual TCN, pointwise loss",
+        "internal": "RES_local_pointwise",
+        "target": "hspeed_mps",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_RES_local_pw_V_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Ridge residual",
+        "internal": "RIDGE_residual",
+        "target": "power_w",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_RIDGE_residual_target_test.npz",
+        "note": ""
+      },
+      {
+        "display": "Ridge residual",
+        "internal": "RIDGE_residual",
+        "target": "hspeed_mps",
+        "file": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/pred_RIDGE_residual_target_test.npz",
+        "note": ""
+      }
+    ]
+  },
+  "statistical": [
+    "Persistence",
+    "Source-selected MA",
+    "MA30"
+  ],
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 7601,
+    "unit": "flight"
+  }
+}

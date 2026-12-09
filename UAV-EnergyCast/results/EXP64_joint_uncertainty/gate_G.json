@@ -1,0 +1,202 @@
+{
+  "created_utc": "2026-12-04T17:29:31+00:00",
+  "git": {
+    "branch": "v6",
+    "commit": "a7c6c6a35edf2fe0216a8348e4156a2d1f677d56",
+    "dirty_files": [
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/folds/",
+      "?? UAV-EnergyCast/results/EXP62_regime_aware_forecasting/logs/",
+      "?? UAV-EnergyCast/results/EXP64_joint_uncertainty/"
+    ]
+  },
+  "config_sha256": "8f7489613098ef78cf8fd517c2a083f76e03f4eb207c4ed5880ecc79f12d2b2c",
+  "calibrators_sha256": "5cc31745d36842c9e7a1c4cd4a02e69a5e76320acb154f502638143fbbd40595",
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "evaluable": true,
+      "validation_anchors": 38,
+      "calibration_anchors": 27,
+      "conformal_half_anchors": 14,
+      "two_sided": [
+        {
+          "method": "M3_direct_one_anchor_absolute",
+          "criteria": {
+            "coverage": false,
+            "width": false,
+            "availability": true
+          },
+          "passes": false,
+          "coverage": 0.9736842105263158,
+          "normalised_width_median": 1.5616239685327125,
+          "availability": 1.0,
+          "interval_score": 338.69786031598755
+        },
+        {
+          "method": "M4_direct_one_anchor_scaled",
+          "criteria": {
+            "coverage": false,
+            "width": false,
+            "availability": true
+          },
+          "passes": false,
+          "coverage": 0.9736842105263158,
+          "normalised_width_median": 2.4150577336437173,
+          "availability": 1.0,
+          "interval_score": 490.7586852542711
+        },
+        {
+          "method": "M6_conformalized_joint_scenarios",
+          "criteria": {
+            "coverage": false,
+            "width": false,
+            "availability": true
+          },
+          "passes": false,
+          "coverage": 0.9736842105263158,
+          "normalised_width_median": 1.63150523946209,
+          "availability": 1.0,
+          "interval_score": 350.02366525554953
+        }
+      ],
+      "one_sided": [
+        {
+          "method": "L1_direct_one_sided",
+          "criteria": {
+            "violation": true,
+            "positive_availability": false,
+            "informative": false,
+            "abstention": true
+          },
+          "passes": false,
+          "violation_rate": 0.05263157894736842,
+          "positive_lower_availability": 0.7894736842105263,
+          "lower_median": 88.69909381866455,
+          "observed_median": 211.68813207745552,
+          "abstention": 0.0
+        },
+        {
+          "method": "L2_conformalized_scenario_lower",
+          "criteria": {
+            "violation": false,
+            "positive_availability": true,
+            "informative": true,
+            "abstention": true
+          },
+          "passes": false,
+          "violation_rate": 0.21052631578947367,
+          "positive_lower_availability": 1.0,
+          "lower_median": 132.2811469421722,
+          "observed_median": 211.68813207745552,
+          "abstention": 0.0
+        }
+      ],
+      "two_sided_pass": false,
+      "one_sided_pass": false,
+      "selected_two_sided": null,
+      "selected_one_sided": null,
+      "rule": {
+        "target": "Task C (truncated threshold distance) at 10 Wh / 10% reserve; calibration on source calibration flights only, one anchor per flight (V4/V5 primary unit); all-origin results are a secondary sensitivity analysis",
+        "availability_rule": "a nominal level a is feasible with n calibration flights only if ceil((n + 1) a) <= n; infeasible levels are NOT_EVALUABLE, never imputed",
+        "two_sided_criteria": "empirical coverage of the nominal 90% interval in [0.85, 0.95] on source-validation anchors, AND median normalised width (width / observed Task C distance) <= 1.0, AND finite-interval availability >= 0.8",
+        "one_sided_criteria": "nominal 90% lower bound: violation rate <= 0.15, positive lower-bound availability >= 0.8, median lower bound >= 0.5 x median observed Task C distance, abstention <= 0.2",
+        "decision": "PASS if the two-sided criteria hold in both directions; PARTIAL if the one-sided criteria hold in at least one direction or the two-sided criteria hold in one direction; FAIL if neither holds in any evaluable direction; NOT_APPLICABLE if no direction is evaluable. Coverage of fixed-horizon distance or energy is never used as evidence for Task C."
+      },
+      "regime_calibration": "pooled: fewer than 9 calibration anchor flights in at least one regime ({'steady': 8, 'low_speed': 7, 'vertical': 6, 'accelerating': 5, 'decelerating': 1})"
+    },
+    "M100D_to_AMOVFLY": {
+      "evaluable": false,
+      "validation_anchors": 1,
+      "calibration_anchors": 1,
+      "conformal_half_anchors": 1,
+      "two_sided": [
+        {
+          "method": "M3_direct_one_anchor_absolute",
+          "criteria": {
+            "coverage": false,
+            "width": false,
+            "availability": false
+          },
+          "passes": false,
+          "coverage": NaN,
+          "normalised_width_median": NaN,
+          "availability": 0.0,
+          "interval_score": NaN
+        },
+        {
+          "method": "M4_direct_one_anchor_scaled",
+          "criteria": {
+            "coverage": false,
+            "width": false,
+            "availability": false
+          },
+          "passes": false,
+          "coverage": NaN,
+          "normalised_width_median": NaN,
+          "availability": 0.0,
+          "interval_score": NaN
+        },
+        {
+          "method": "M6_conformalized_joint_scenarios",
+          "criteria": {
+            "coverage": false,
+            "width": false,
+            "availability": false
+          },
+          "passes": false,
+          "coverage": NaN,
+          "normalised_width_median": NaN,
+          "availability": 0.0,
+          "interval_score": NaN
+        }
+      ],
+      "one_sided": [
+        {
+          "method": "L1_direct_one_sided",
+          "criteria": {
+            "violation": false,
+            "positive_availability": false,
+            "informative": false,
+            "abstention": false
+          },
+          "passes": false,
+          "violation_rate": NaN,
+          "positive_lower_availability": NaN,
+          "lower_median": NaN,
+          "observed_median": 82.41613931208849,
+          "abstention": NaN
+        },
+        {
+          "method": "L2_conformalized_scenario_lower",
+          "criteria": {
+            "violation": false,
+            "positive_availability": false,
+            "informative": false,
+            "abstention": false
+          },
+          "passes": false,
+          "violation_rate": NaN,
+          "positive_lower_availability": NaN,
+          "lower_median": NaN,
+          "observed_median": 82.41613931208849,
+          "abstention": NaN
+        }
+      ],
+      "two_sided_pass": false,
+      "one_sided_pass": false,
+      "selected_two_sided": null,
+      "selected_one_sided": null,
+      "rule": {
+        "target": "Task C (truncated threshold distance) at 10 Wh / 10% reserve; calibration on source calibration flights only, one anchor per flight (V4/V5 primary unit); all-origin results are a secondary sensitivity analysis",
+        "availability_rule": "a nominal level a is feasible with n calibration flights only if ceil((n + 1) a) <= n; infeasible levels are NOT_EVALUABLE, never imputed",
+        "two_sided_criteria": "empirical coverage of the nominal 90% interval in [0.85, 0.95] on source-validation anchors, AND median normalised width (width / observed Task C distance) <= 1.0, AND finite-interval availability >= 0.8",
+        "one_sided_criteria": "nominal 90% lower bound: violation rate <= 0.15, positive lower-bound availability >= 0.8, median lower bound >= 0.5 x median observed Task C distance, abstention <= 0.2",
+        "decision": "PASS if the two-sided criteria hold in both directions; PARTIAL if the one-sided criteria hold in at least one direction or the two-sided criteria hold in one direction; FAIL if neither holds in any evaluable direction; NOT_APPLICABLE if no direction is evaluable. Coverage of fixed-horizon distance or energy is never used as evidence for Task C."
+      },
+      "regime_calibration": "pooled: fewer than 9 calibration anchor flights in at least one regime ({'steady': 1})"
+    }
+  },
+  "V6_G": "FAIL",
+  "not_evaluable": [
+    "M100D_to_AMOVFLY"
+  ]
+}

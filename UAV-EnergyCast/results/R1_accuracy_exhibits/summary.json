@@ -1,0 +1,75 @@
+{
+ "created_utc": "2026-12-08T06:04:30+00:00",
+ "figure_size_mm": {
+  "A": {
+   "width_mm": 123.7,
+   "height_mm": 109.7
+  },
+  "C": {
+   "width_mm": 127.6,
+   "height_mm": 71.3
+  }
+ },
+ "direct_tcn_60s_source_test": {
+  "power_w|AMOVFLY_to_M100D": {
+   "direct": 0.1601370723648134,
+   "acem": 0.1613904464181107,
+   "lowest_of_all_models": true
+  },
+  "power_w|M100D_to_AMOVFLY": {
+   "direct": 0.4206950453756249,
+   "acem": 0.4980792671325029,
+   "lowest_of_all_models": true
+  },
+  "hspeed_mps|AMOVFLY_to_M100D": {
+   "direct": 21.528639628903992,
+   "acem": 21.93516558749708,
+   "lowest_of_all_models": true
+  },
+  "hspeed_mps|M100D_to_AMOVFLY": {
+   "direct": 25.037397811002577,
+   "acem": 32.15726164753811,
+   "lowest_of_all_models": true
+  }
+ },
+ "trained_on_m100d_energy_60s_on_amovfly_test_wh": {
+  "Direct TCN (global standardisation)": 1.1572746038608628,
+  "Power-TCN": 0.2794274230820117,
+  "ACEM-Net": 0.2505011986484089,
+  "Source-selected MA": 0.2492408388932333
+ },
+ "tradeoff_extremes": {
+  "hspeed_mps|AMOVFLY_to_M100D": {
+   "lowest_source_test_ratio": "Direct TCN",
+   "highest_other_dataset_ratio": "Power-TCN / Speed-TCN",
+   "same_model": false
+  },
+  "hspeed_mps|M100D_to_AMOVFLY": {
+   "lowest_source_test_ratio": "Direct TCN",
+   "highest_other_dataset_ratio": "Direct TCN",
+   "same_model": true
+  },
+  "power_w|AMOVFLY_to_M100D": {
+   "lowest_source_test_ratio": "Direct TCN",
+   "highest_other_dataset_ratio": "CEM-Net",
+   "same_model": false
+  },
+  "power_w|M100D_to_AMOVFLY": {
+   "lowest_source_test_ratio": "Direct TCN",
+   "highest_other_dataset_ratio": "Direct TCN",
+   "same_model": true
+  }
+ },
+ "duplicate_flight": "UavR_P0A30VarS8_1",
+ "without_duplicate_max_abs_relative_change": 0.014238295141331792,
+ "without_duplicate_ranking_unchanged": {
+  "hspeed_mps": true,
+  "power_w": true
+ },
+ "inputs": {
+  "UAV-EnergyCast/results/final_phase/all_horizon_results.csv": "a3d26a8001c8e902d2e12b1503449a9461576649f41acd3915f3a5f2d1ff338d",
+  "UAV-EnergyCast/results/final_phase/all_horizon_paired_vs_ma.csv": "d803568473fb502734b4c5bf83592fe66b8bdb8362e9c32ba7b3d2afea483740",
+  "UAV-EnergyCast/results/final_phase/main_table_spec.json": "0975d333a905ad681731853b45af3d1940dac2e6d4b4718f25365d750080280d",
+  "UAV-EnergyCast/results/R1_flight_duplicates/summary.json": "7ba8586ff4e4b0fa60095247ee38da0eef79b5548706cfeaaefdf4c1f99e8f68"
+ }
+}

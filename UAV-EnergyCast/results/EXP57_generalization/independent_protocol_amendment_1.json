@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-12-04T11:26:46+00:00",
+  "base_protocol_sha256": "889feb27255cc9c533a78a6499e755e797ae0cba486dcdbf7052da24cbabbb8c",
+  "status_label": "EXPLORATORY_POST_FREEZE_AMENDMENT",
+  "confirmatory_result": {
+    "status": "NOT_EVALUABLE",
+    "reason": "unit check failed (median power outside [50, 5000] W)",
+    "median_power_w_as_computed": 847656758.0,
+    "file": "results/EXP57_generalization/independent/independent_results.json"
+  },
+  "change": "voltage_v = battery_voltage / 1000 and current_a = battery_current / 1000 before power_w = voltage_v x current_a (raw columns are millivolts and milliamperes); no other rule changes",
+  "unit_evidence": {
+    "battery_voltage": {
+      "min": 43239.0,
+      "median": 46055.5,
+      "max": 52285.0
+    },
+    "battery_current": {
+      "min": 284.0,
+      "median": 18804.0,
+      "max": 27428.0
+    }
+  },
+  "seen_before_amendment": [
+    "motion audit (passed)",
+    "median gridded power under the frozen rule",
+    "per-flight mean power and mean horizontal speed (kios_flight_quality.csv)"
+  ],
+  "not_seen_before_amendment": [
+    "any model prediction, error, ratio or bootstrap on KIOS"
+  ],
+  "reporting_rule": "Amended results are reported only as exploratory and next to the confirmatory NOT_EVALUABLE status; they do not count as the pre-registered independent test of Gate G",
+  "amendment_code_sha256": "f087aabb3470028d51b0b1b7e8827be88132fed0f34560c07de9e94dfa0b4160",
+  "amendment_sha256": "2b131c32dfcff182b0af56783de28700f7d93dfa93c1d08546763c5b242e0197"
+}

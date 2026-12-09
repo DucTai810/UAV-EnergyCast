@@ -1,0 +1,4 @@
+duration_min,ticks,complete,total_ms_p50,total_ms_p95,total_ms_p99,total_ms_max,mean_ms,deadline_misses,miss_pct,max_queue_delay_ms,max_completion_from_schedule_ms,achieved_rate_hz,peak_rss_mb,rss_growth_mb,process_cpu_pct_of_one_core,system_cpu_pct_mean,bytes_mean,frame_misses_mean,cache_entries_max
+5,300,True,91.8628,105.5396,111.5827,120.7284,91.7362,0,0.0000,5.2551,120.9442,0.9997,379.5195,34.8086,36.0110,7.7468,46529.7033,20.0333,2400
+15,900,True,91.5955,104.6096,111.7957,167.9055,91.9338,0,0.0000,6.8770,168.4272,0.9999,386.7227,42.2109,35.2125,7.0628,46495.7478,20.0800,2400
+30,1800,True,92.0794,102.6007,118.0580,279.7430,92.5363,0,0.0000,6.7846,280.4997,1.0000,388.1758,39.5430,36.3897,7.3572,46379.2217,20.0744,2400

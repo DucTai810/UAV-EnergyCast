@@ -1,0 +1,20 @@
+{
+  "locked_before_confirmatory_member_access":true,
+  "subset_lock":"results/EXP41_independent_validation_v1/subset_protocol_lock_v1.json",
+  "required_subsystems":["CURR","GPS","IMU"],
+  "required_timestamp":"TimeUS in all three subsystems; microseconds since boot. Legacy GPS TimeMS/T ambiguity is excluded rather than guessed.",
+  "voltage":"CURR.Volt /100 volts, per original ArduPilot CURRENT documentation",
+  "current":"CURR.Curr /100 amps, per original ArduPilot CURRENT documentation",
+  "power":"Converted volts * converted amps",
+  "speed3d":"sqrt(GPS.Spd^2+GPS.VZ^2), metres per second",
+  "horizontal_speed":"GPS.Spd, documented ground speed, require GPS.Status>=3",
+  "acceleration":"sqrt(IMU.AccX^2+AccY^2+AccZ^2), m/s^2; no future attitude or gravity correction",
+  "grid":"1Hz, recording-start origin is first CURR sample; source timestamps retained separately for each sensor; each must be causal and at most0.6s old",
+  "forecast_eligibility":"30complete observed seconds and60future power seconds,stride5; future motion not an eligibility criterion",
+  "battery":"Same simulated initialWh/reserves,not calibrated capacity or physical depletion",
+  "selection":"First3lexical entries used only for schema feasibility;next10already reserved before raw access; no replacement for failures or ineligibility",
+  "memory_limits":"32MiBcompressed/64MiBuncompressed per member; RAM only; restricted primitive NumPy/Pandas pickle constructors",
+  "primary_unit_sources":["https://docs.ardupilot.org/dev/docs/common-downloading-and-analyzing-data-logs-in-mission-planner.html","https://ardupilot.org/copter/docs/logmessages.html"],
+  "model_selection_changed":false,
+  "limitations":"Bounded convenience sample,variable legacy formats,unknown independent airframe IDs,packaging-derived data; not population-wide external validation"
+}

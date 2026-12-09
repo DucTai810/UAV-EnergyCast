@@ -1,0 +1,42 @@
+{
+  "id": "R1_exp77_rerun",
+  "version": 1,
+  "written": "2026-12-09",
+  "status": "Decision rule fixed before any rerun (answers of 9 Dec 2026 to PHASE_5_ANSWERS_2, item 2, option b). Nothing of this protocol had been run when it was committed.",
+  "question": "Which code produced the stored EXP77 controlled comparison? Its run record (results/EXP77_mission_simulator_correction/controlled_comparison_record.json) names commit 1739406, and its git.dirty_files list, taken at the end of the run, shows src/energycast_smartcity/episodes.py and src/energycast_smartcity/simulator.py modified; both were committed 46 s after the record was written, in 603228d.",
+  "script": "UAV-EnergyCast/scripts/smart_city/exp77_controlled_comparison.py (identical at both commits)",
+  "commits": {
+    "1739406": "the commit the record names (modules before the edits committed in 603228d)",
+    "603228d": "the commit that added the edited modules"
+  },
+  "procedure": [
+    "Each commit is checked out as a detached git worktree in a temporary folder outside the repository; nothing is written to results/ of the repository, and no frozen file changes.",
+    "The git-ignored inputs are copied into each worktree from the working copy: UAV-EnergyCast/data/ and UAV-EnergyCast/checkpoints/smart_city/forecast_store/. A file that the worktree already has is not overwritten.",
+    "Environment: UAV-EnergyCast/.venv-final-clean (the versions the stored record lists: Python 3.14.4, numpy 2.4.4, pandas 3.0.3, scipy 1.17.1, torch 2.14.0+cpu); command: <venv python> -E -s -X utf8 UAV-EnergyCast/scripts/smart_city/exp77_controlled_comparison.py, run from the worktree's UAV-EnergyCast folder.",
+    "The worktrees are removed after the comparison; their outputs are not kept, only their SHA-256 values."
+  ],
+  "input_checks": [
+    "every file of the forecast store has the SHA-256 listed in results/EXP77_mission_simulator_correction/forecast_store_manifest.csv",
+    "results/EXP66_robust_mission_decisions/mission_decisions.csv.gz in each worktree has the original_sha256 of the stored record",
+    "the flight files are verified by the script itself (energycast_v5.motion_data.raw_grid, verify=True)",
+    "no output file of the comparison exists in the worktree before the run"
+  ],
+  "outputs_compared": [
+    "controlled_requests.csv.gz",
+    "controlled_missions.csv.gz",
+    "controlled_audit.csv.gz",
+    "controlled_comparison_summary.csv",
+    "controlled_comparison_record.json"
+  ],
+  "comparison": {
+    "csv": "byte for byte (for .csv.gz the decompressed bytes, because a gzip header holds the time it was written); if the bytes differ, cell by cell: the same columns and rows in the same order, each cell equal as text or, for a number, equal at the precision of the stored cell (the same value when both are written with the number of significant digits of the stored cell)",
+    "record": "every field except created_utc, environment, git and seconds (provenance and timing) equal; numbers at the precision of the stored value"
+  },
+  "decision": {
+    "reproduced": "A commit reproduces the stored results when all five files match at it. If at least one commit does, the README of Online Resource 3 and Online Resource 4 state that the EXP77 results were reproduced from that commit (from each commit that does).",
+    "not_reproduced": "If no commit reproduces them, stop (rule R10) and report where the files differ; no number is changed.",
+    "failed_run": "If a run fails or an input check fails, stop and report; nothing is concluded."
+  },
+  "records": "UAV-EnergyCast/results/R1_exp77_rerun/ (new folder): the commands, the environment (Python and library versions), the input checks, the comparison and the decision; written by UAV-EnergyCast/scripts/r1/r1_31_exp77_rerun.py.",
+  "time_estimate": "The stored run took 109 s with 10 worker processes; two runs, the worktrees and the copies take about 10 min. A run that has not finished after 2 hours is stopped and reported."
+}

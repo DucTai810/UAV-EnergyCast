@@ -1,0 +1,45 @@
+{
+  "gate": "A",
+  "decision": "PASS",
+  "per_dataset": {
+    "AMOVFLY": {
+      "velocity_available_fraction": 0.9972274823452463,
+      "position_source": "local_metres",
+      "pearson_r": 0.9905959190577781,
+      "median_flight_path_ratio": 1.0025295826388396,
+      "criteria": {
+        "velocity_available": true,
+        "pearson": true,
+        "path_ratio": true
+      },
+      "passed": true
+    },
+    "M100D": {
+      "velocity_available_fraction": 0.9998216665304042,
+      "position_source": "geodetic",
+      "pearson_r": 0.9876428513702761,
+      "median_flight_path_ratio": 1.0298533797678775,
+      "criteria": {
+        "velocity_available": true,
+        "pearson": true,
+        "path_ratio": true
+      },
+      "passed": true
+    }
+  },
+  "vertical_sign": {
+    "AMOVFLY": {
+      "r": 0.9339962785949578,
+      "n_seconds": 35536,
+      "resolved": true,
+      "vz_sign": 1.0
+    },
+    "M100D": {
+      "r": 0.9542405772717673,
+      "n_seconds": 13661,
+      "resolved": true,
+      "vz_sign": 1.0
+    }
+  },
+  "criteria_source": "configs/v5/EXP51_motion_audit.json (committed before this run)"
+}

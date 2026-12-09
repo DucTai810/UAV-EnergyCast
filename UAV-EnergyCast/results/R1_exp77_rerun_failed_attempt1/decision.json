@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-09T07:51:14+00:00",
+  "rule": "UAV-EnergyCast/configs/r1/R1_exp77_rerun.json",
+  "rule_sha256": "789cf234112198ff15300fdc71b7fa1f4850b32ba69e0acba7fe8f827973e9d9",
+  "outcome": "failed_run",
+  "reproduced_from": [],
+  "commits_run": [],
+  "rule_text": "If a run fails or an input check fails, stop and report; nothing is concluded.",
+  "per_commit": {
+    "1739406": {},
+    "603228d": {}
+  }
+}

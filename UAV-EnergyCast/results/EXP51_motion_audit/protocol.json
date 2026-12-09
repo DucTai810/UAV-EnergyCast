@@ -1,0 +1,85 @@
+{
+  "created_utc": "2026-12-04T08:29:24+00:00",
+  "config": {
+    "experiment_id": "EXP51_motion_audit",
+    "inputs": "results/EXP33_data_feasibility_v1/derived_1hz (hash-checked against dataset_manifest.json); V4 splits",
+    "grid": {
+      "interval_s": 1.0,
+      "max_staleness_s": 0.6,
+      "rule": "latest raw sample at or before the grid second (EXP33)"
+    },
+    "windows": {
+      "lookback_s": 30,
+      "horizon_s": 60,
+      "stride_s": 5,
+      "horizons_s": [
+        1,
+        5,
+        10,
+        30,
+        60
+      ]
+    },
+    "moving_threshold_mps": 1.0,
+    "near_zero_thresholds_mps": [
+      0.1,
+      0.5
+    ],
+    "hover_run": {
+      "speed_below_mps": 0.5,
+      "minimum_seconds": 5
+    },
+    "position_sources": {
+      "AMOVFLY": {
+        "local_metres": [
+          "local_x_m",
+          "local_y_m"
+        ],
+        "geodetic": {
+          "lat": "latitude_deg",
+          "lon": "longitude_deg"
+        },
+        "vertical": "local_z_m"
+      },
+      "M100D": {
+        "geodetic_candidate": {
+          "lat": "local_y_m",
+          "lon": "local_x_m",
+          "note": "EXP33 stored M100D position_x/position_y under local_* names; tested here as longitude/latitude"
+        },
+        "vertical": "local_z_m"
+      }
+    },
+    "earth_radius_m": 6371008.8,
+    "gate_A": {
+      "per_dataset": {
+        "velocity_available_fraction_min": 0.95,
+        "position_vs_velocity_pearson_min": 0.9,
+        "median_flight_path_ratio_range": [
+          0.9,
+          1.1
+        ]
+      },
+      "decision": "PASS if both datasets meet all three; PARTIAL if one dataset does; FAIL otherwise. A dataset that fails is excluded from physical motion claims; cross-dataset speed transfer then becomes NOT_APPLICABLE.",
+      "vertical_sign": "Sign of corr(vz, dz/dt) on moving-vertical seconds (|dz/dt| >= 0.3 m/s); resolved if |r| >= 0.5, else vertical speed enters models as |vz|"
+    },
+    "locked_before_outputs": true
+  },
+  "config_sha256": "cd52d82da7ba8416167e000de3e8440358a05d01d814122c0570874bcf23ce22",
+  "config_commit": "b6602b3222aced94986af2baabc2a572829e1530",
+  "script_sha256": "ea1dd137a253a7d0c3e5de69ab358ca22b51717684b6795ed3f5d54c04020a50",
+  "motion_data_sha256": "c70630eb07f06394bd5a5791f8b919a853e456d55de7f52aa349914060d8947c",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  }
+}

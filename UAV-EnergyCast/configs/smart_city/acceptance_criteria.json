@@ -1,0 +1,45 @@
+{
+  "purpose": "Directive section 25: technical, scientific and publication acceptance, each criterion with one status (PASS, PARTIAL, FAIL, BLOCKED, NOT_APPLICABLE). Written and committed before any Smart City experiment produced an outcome; the rules are not changed after results are seen (a changed rule needs a new, versioned file and the old decision is kept).",
+  "frozen_before": "any EXP77-EXP86 outcome (only the read-only preflight had run)",
+  "evaluated_by": "scripts/smart_city/sc_status.py",
+  "technical": {
+    "T01_corrected_simulator": "PASS if the corrected simulator exists and every regression-test category of directive 5.5 has at least one test and all tests pass; PARTIAL if some categories have no test; FAIL if any test fails.",
+    "T02_no_unauthorized_overlap": "PASS if the overlap audit of every evaluated run (EXP77, EXP78, EXP82, EXP83) and of the regression tests counts zero assignments to a UAV that was not AVAILABLE; FAIL otherwise.",
+    "T03_energy_and_reserve_accounting": "PASS if, in every evaluated run, the per-UAV energy ledger reconciles with the recorded consumption to within 1e-9 Wh, the reserve enters each margin exactly once and no forecast energy is counted as consumption; FAIL otherwise.",
+    "T04_local_budget_integrated": "PASS if the local energy-budget distance is computed by one shared function used by the simulator and the application API, and it reproduces the stored EXP74 values on a sample of stored origins; PARTIAL if only one of the two uses it; FAIL if neither.",
+    "T05_actual_forecasts_displayed": "PASS if the application QA compares displayed forecast values with direct calls of the same models for sampled UAVs and origins and all agree within rounding; FAIL otherwise.",
+    "T06_mission_evaluation_functional": "PASS if the mission-planning page returns a decision with a reason code for each candidate UAV in the QA scenarios, including at least one rejection or abstention; FAIL otherwise.",
+    "T07_charging_and_rth_functional": "PASS if the charging and return-to-home page shows station states and advisories derived from the simulator in the QA scenarios; FAIL otherwise.",
+    "T08_responsive_ui": "PASS if the QA of every page at desktop (1920x1080) and mobile (390x844) viewports finds no console error, no failed API call, no horizontally clipped text element and no missing chart, keyboard focus reaches every navigation item and reduced-motion disables animations; PARTIAL if one check fails on at most two pages; FAIL otherwise.",
+    "T09_application_tests_executed": "PASS if the backend unit tests and the browser QA ran and passed; PARTIAL if either ran with failures that are recorded; FAIL if either did not run.",
+    "T10_performance_measured": "PASS if the final application was measured at 1, 5, 10 and 20 UAVs and the paced 5-, 15- and 30-minute workloads at 20 UAVs had zero missed 1-s deadlines and P99 pipeline latency below 1,000 ms; PARTIAL if measured but the target was not met (the sustainable rate is then reported); FAIL if not measured.",
+    "T11_publication_screenshots": "PASS if all 11 screens of directive 13.3 were captured from the running application at a native width of at least 3,840 pixels with a capture record each, and every screenshot figure of the manuscript has an effective resolution of at least 300 dpi and its smallest text at least 7 pt at final size; PARTIAL if captured but a figure misses the resolution or text-size rule; FAIL if not captured."
+  },
+  "scientific": {
+    "S01_negative_results_preserved": "PASS if the re-verification of reproducibility/smart_city_initial_manifest.json finds no missing or changed file; FAIL otherwise.",
+    "S02_protocol_frozen_before_scoring": "PASS if every new evaluation protocol file was committed before the first run that scored outcomes under it (git history and run log) and its SHA-256 is recorded in the outputs; FAIL otherwise.",
+    "S03_moving_average_retained": "PASS if the Moving Average policy is part of every mission comparison and of the forecast-selection comparison; FAIL otherwise.",
+    "S04_domains_separated": "PASS if within-domain and cross-domain strata are reported separately for every mission metric and no headline pools them; FAIL otherwise.",
+    "S05_denominators_reported": "PASS if a denominator table reports, per policy and stratum, total requests, no available UAV, rejected, deferred, abstained, assigned, truth-evaluable, censored and completed; PARTIAL if some counts are missing; FAIL if none.",
+    "S06_censoring_and_abstention_reported": "PASS if censored assignments and abstentions are counted and explained in the results and manuscript; FAIL otherwise.",
+    "S07_risk_utility_evaluated": "PASS if risk-coverage and completion-violation curves are produced for the uncertainty-aware policies and the Moving Average; FAIL otherwise.",
+    "S08_no_target_test_leakage": "PASS if every threshold, weight, normaliser and calibration constant was fitted on development (source validation or calibration) flights only, as enforced by an assertion in code and recorded in the fit records; FAIL otherwise.",
+    "S09_no_unsupported_claims": "PASS if the manuscript claim checks all hold and a scan finds none of the forbidden claims of directive 15.4; FAIL otherwise.",
+    "S10_default_by_valid_evidence": "PASS if the application default policy is the one the frozen advancement rule selects (a new policy only if it passed its frozen criteria, otherwise the most defensible existing policy); FAIL otherwise."
+  },
+  "publication": {
+    "P01_declarations_updated": "PASS if funding, competing interests, ethics, AI use and categories in the manuscript match FINAL_AUTHOR_DECLARATION_REGISTRY.md; FAIL otherwise.",
+    "P02_authors_preserved": "PASS if author names, order, affiliations and corresponding author equal those of the final manuscript; FAIL otherwise.",
+    "P03_credit_confirmed": "PASS only with an author-confirmed CRediT statement; otherwise BLOCKED.",
+    "P04_dataset_rights": "PASS if every dataset's reuse terms are resolved with evidence; PARTIAL if unresolved terms are documented transparently with the blocker; FAIL otherwise.",
+    "P05_conference_extension": "PASS if the publication metadata are verified and the reuse finding is confirmed against the publication agreement (or permission is evidenced); PARTIAL if metadata are verified and the disclosure is prepared but the agreement has not been checked by the authors; BLOCKED if permission is required and not evidenced.",
+    "P06_references_verified": "PASS if every cited reference with a DOI matches its authoritative metadata (title and year) and every other cited reference is checked against an authoritative record; PARTIAL if some references could not be verified (listed); FAIL if a mismatch remains uncorrected.",
+    "P07_supplement_updated": "PASS if the online resources were rebuilt with the new sections, every item is referenced and the build has no pending result; FAIL otherwise.",
+    "P08_no_placeholders": "PASS if the manuscript source and rendered PDF contain no author-confirmation marker, TODO, FIXME, TBD, unresolved citation or '??' reference; BLOCKED if the only remaining markers are author or permission items listed in FINAL_SUBMISSION_BLOCKERS.md; FAIL otherwise.",
+    "P09_figures_readable": "PASS if every figure passes the readability checks of directive 13.5 at its final size (screenshots by T11's rule); PARTIAL if one figure fails; FAIL otherwise.",
+    "P10_source_and_pdf_complete": "PASS if the editable source compiles to the PDF with no undefined reference, no overfull line above 1 pt and no pending result; FAIL otherwise.",
+    "P11_cover_letter": "PASS if a cover letter draft states the problem, contributions, relevance, conference extension and disclosures without unverified statements (author-only statements are marked); FAIL otherwise.",
+    "P12_author_approval": "PASS only with a recorded approval of the final revision by all authors; otherwise BLOCKED.",
+    "P13_blockers_resolved": "PASS if FINAL_SUBMISSION_BLOCKERS.md has no open item; BLOCKED otherwise."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "evaluated_utc": "2026-12-04T15:22:35+00:00",
+  "rule": {
+    "mapping_and_fail_rule": "docs/V5_LITERATURE_AND_NOVELTY_AUDIT.md section 4.3 and section 7 at commit 29b812e (2026-12-04T16:53:31+07:00); Gate B was evaluated at 2026-12-04T10:45:41+00:00",
+    "supported": "a candidate distinction is supported only if every gate mapped to it is PASS",
+    "FAIL": "no candidate distinction is supported (declared in the audit before the experiments)",
+    "PASS": "a methodological distinction (D2 or D3) is supported and every closest paper in research/v5/fulltext_review.csv was read in full (fixed in EXP60, after Gates B-H were known)",
+    "PARTIAL": "otherwise (fixed in EXP60, after Gates B-H were known)",
+    "architecture": "no architectural novelty is claimed in any case (audit section 4.1)"
+  },
+  "distinctions": [
+    {
+      "id": "D1",
+      "kind": "empirical",
+      "statement": "Forecast speed instead of constant observed speed improves distance and range",
+      "gates": {
+        "B": "PASS",
+        "E": "PASS"
+      },
+      "supported": true,
+      "scope_restrictions": [
+        "M100D_to_AMOVFLY: 1 source-validation flights eligible at 10 Wh (< 5); test results for this direction are exploratory only"
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "methodological",
+      "statement": "Shared causal encoder improves 60 s distance without degrading energy",
+      "gates": {
+        "C": "FAIL",
+        "D": "PASS"
+      },
+      "supported": false,
+      "scope_restrictions": []
+    },
+    {
+      "id": "D3",
+      "kind": "methodological",
+      "statement": "Joint flight-grouped calibration of energy and distance with joint coverage reported",
+      "gates": {
+        "F": "PARTIAL"
+      },
+      "supported": false,
+      "scope_restrictions": []
+    },
+    {
+      "id": "D4",
+      "kind": "empirical",
+      "statement": "Generalization under leakage-safe splits, including an independent dataset",
+      "gates": {
+        "G": "PARTIAL"
+      },
+      "supported": false,
+      "scope_restrictions": [
+        "G1 does not hold",
+        "G2 AMOVFLY_to_M100D: holds, M100D_to_AMOVFLY: does not hold",
+        "G3 does not hold; independent confirmation claimed: False"
+      ]
+    },
+    {
+      "id": "D5",
+      "kind": "empirical",
+      "statement": "Decision value of motion-aware forecasts in mission simulation",
+      "gates": {
+        "H": "FAIL"
+      },
+      "supported": false,
+      "scope_restrictions": []
+    }
+  ],
+  "literature": {
+    "verified_references": 46,
+    "high_closeness": 14,
+    "closest_reviewed": 14,
+    "closest_read_in_full": 9,
+    "closest_unread": [
+      "amovfly2026",
+      "dcoss2024mtl",
+      "bmsb2026mtl",
+      "icns2026remoteid",
+      "alkassas2026survival"
+    ]
+  },
+  "decision": "PARTIAL",
+  "manuscript_positioning": "controlled joint energy-motion forecasting framework and application-oriented empirical study (audit section 4.3 default positioning)"
+}

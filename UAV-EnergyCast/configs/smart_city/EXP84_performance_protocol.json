@@ -1,0 +1,101 @@
+{
+  "experiment_id": "EXP84",
+  "name": "End-to-end computational performance of the Smart City application",
+  "directive": "UAV_ENERGYCAST_FINAL_SMART_CITY_AND_SUBMISSION.md section 12",
+  "frozen_before": "the first EXP84 measurement run",
+  "acceptance_rule": "configs/smart_city/acceptance_criteria.json technical/T10_performance_measured",
+  "application": {
+    "backend": "web/smart_city/backend/app.py (uvicorn, one worker, 127.0.0.1)",
+    "frontend": "web/smart_city/frontend/dist (production build)",
+    "policy": "application default read from results/EXP82_mission_completion_risk/advancement.json",
+    "reassignment": "application default read from results/EXP83_charging_and_reassignment/exp83_decision.json",
+    "forecasts": "causal forecast store written by the frozen models (verified by tests/smart_city/test_store_causality.py and the live re-inference check)"
+  },
+  "scenario": {
+    "stratum": "AMOVFLY_within",
+    "seed": 2101,
+    "beta": 0.6,
+    "start_t_s": 600,
+    "why_start_t": "all UAVs of every fleet size have launched by t = 528 s, so measurements cover an active fleet"
+  },
+  "fleet_sizes": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "fleet_size_note": "1 UAV is a performance-only scenario generated with the same protocol generator; the mission benchmark used 5, 10 and 20",
+  "fresh_server_per_run": true,
+  "warm_up_s": 5,
+  "runs": {
+    "request_response": {
+      "updates": 600,
+      "endpoint": "POST /api/sc/session/{sid}/step {n: 1}",
+      "measures": "client round-trip latency per update and maximum sequential throughput"
+    },
+    "websocket": {
+      "interval_s": 1.0,
+      "duration_s": 120,
+      "client": "Python websockets client",
+      "measures": "server update latency (step + fleet frame + JSON + send), deadline misses, dropped slots, received freshness"
+    },
+    "browser": {
+      "interval_s": 1.0,
+      "duration_s": 120,
+      "client": "headless Google Chrome via Playwright",
+      "page": "#/fleet",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "measures": "browser freshness = time from the server send timestamp to the next animation frame after the React commit"
+    },
+    "paced": {
+      "fleet_size": 20,
+      "durations_min": [
+        5,
+        15,
+        30
+      ],
+      "interval_s": 1.0,
+      "client": "browser",
+      "page": "#/fleet",
+      "on_episode_end": "load the next protocol seed at start_t_s (counted; the gap is excluded from freshness)"
+    },
+    "headroom": {
+      "fleet_size": 20,
+      "interval_s": [
+        0.5,
+        0.2
+      ],
+      "duration_s": 60,
+      "client": "Python websockets client",
+      "purpose": "faster-than-target update intervals, reported as sustainable or not"
+    },
+    "online_inference": {
+      "fleet_sizes": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "ticks": 120,
+      "measures": "cost of re-running every frozen model online for all forecastable UAVs at each 1-s update (batched, CPU), with the maximum absolute difference from the store",
+      "purpose": "component measurement; the application itself reads the verified store"
+    }
+  },
+  "definitions": {
+    "server_update_ms": "server time for one WebSocket update: simulation step + fleet frame + JSON serialisation + send",
+    "pipeline_ms": "tick start on the server to the next browser animation frame after the React commit of that update (matched by sequence number; same machine clock)",
+    "browser_freshness_ms": "server send timestamp to the next browser animation frame after the React commit",
+    "received_freshness_ms": "server send timestamp to receipt by the client",
+    "deadline_miss": "an update slot whose server update exceeded the interval, whose pipeline latency exceeded the interval, or that was dropped",
+    "dropped": "update slots skipped by the server after an overrun plus sequence gaps observed by the client",
+    "throughput_hz": "updates delivered per wall-clock second",
+    "cpu_pct_of_one_core": "100 x process CPU time / wall time (server; browser processes reported separately)",
+    "rss_growth_mb": "server resident memory at the end minus after warm-up",
+    "rss_slope_mb_per_h": "least-squares slope of 1-s server RSS samples after warm-up"
+  },
+  "screenshot_capture": "measured separately: the screenshot capture uses its own server process and its live summary is stored with the figures, never mixed with these runs",
+  "T10_operationalisation": "zero deadline misses (definition above) and P99 pipeline_ms < 1000 in each paced 5-, 15- and 30-min browser run at 20 UAVs; all four fleet sizes measured"
+}

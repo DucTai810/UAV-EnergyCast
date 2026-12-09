@@ -1,0 +1,30 @@
+experiment,study,study_title,rq,manuscript_section,decision,decision_file,decision_key
+EXP33,1,Data quality and motion feasibility,RQ1,Datasets and problem formulation,descriptive,,
+EXP51,1,Data quality and motion feasibility,RQ1,Datasets and problem formulation,PASS,results/EXP51_motion_audit/gate_A.json,decision
+EXP24,2,Multi-horizon forecasting,RQ1,Multi-horizon forecasting results,descriptive,,
+EXP52,2,Multi-horizon forecasting,RQ1,Speed and path length,PASS,results/EXP52_speed_forecasting/gate_B.json,overall
+EXP53,3,"Shared, adaptive and residual architectures",RQ2,"Shared, adaptive and residual architectures",FAIL,results/EXP53_joint_energy_motion/gates_C_D.json,gate_C_overall
+EXP54,4,"Ablations, history length and flight regimes",RQ2,"Ablations, history length and flight regimes",descriptive,,
+EXP55,6,Conditional range,RQ4,Threshold distance and extrapolated range,PASS,results/EXP55_trajectory_range/gate_E.json,overall
+EXP56,7,Uncertainty,RQ4,Uncertainty,PARTIAL,results/EXP56_joint_uncertainty/gate_F.json,decision
+EXP57,5,Generalization and adaptation,RQ3,"Held-out UAVs, scenarios and datasets; Independent datasets",PARTIAL,results/EXP57_generalization/gate_G.json,decision
+EXP58,9,Smart City mission decisions,RQ5,Simulated mission decisions,FAIL,results/EXP58_mission_decisions/gate_H.json,decision
+EXP59,10,Computation and prototype,RQ5,Computation and prototype,PASS,results/EXP59_cpu_application/gate_I.json,decision
+EXP60,,supporting (no study block),-,Related work (literature audit of the first stage),PARTIAL,results/EXP60_synthesis/gate_J.json,decision
+EXP61,3,"Shared, adaptive and residual architectures",RQ2,"Shared, adaptive and residual architectures",PARTIAL,results/EXP61_adaptive_energy_motion/gates_B_C_D.json,V6_B
+EXP62,5,Generalization and adaptation,RQ3,"Held-out UAVs, scenarios and datasets",PARTIAL,results/EXP62_regime_aware_forecasting/gate_E.json,V6_E
+EXP63,6,Conditional range,RQ4,Threshold distance and extrapolated range,FAIL,results/EXP63_adaptive_range/gate_F.json,V6_F
+EXP64,7,Uncertainty,RQ4,Uncertainty,FAIL,results/EXP64_joint_uncertainty/gate_G.json,V6_G
+EXP65,8,Independent external validation,RQ3,Independent datasets,FAIL,results/EXP65_independent_validation/independent_results.json,V6_H
+EXP66,9,Smart City mission decisions,RQ5,Simulated mission decisions,FAIL,results/EXP66_robust_mission_decisions/gate_I.json,decision
+EXP67,10,Computation and prototype,RQ5,Computation and prototype,PASS,results/EXP67_runtime_application/gate_JK.json,V6_J
+EXP68,,supporting (no study block),-,Discussion (second-stage synthesis),PARTIAL,results/EXP68_final_synthesis/gate_L.json,V6_L
+EXP69,,supporting (no study block),-,Correction register (Online Resource 1),descriptive,,
+EXP70,3,"Shared, adaptive and residual architectures",RQ2,"Shared, adaptive and residual architectures (residual anchoring)",FAIL,results/EXP70_residual_forecasting/gate_R.json,decision
+EXP71,4,"Ablations, history length and flight regimes",RQ2,"Ablations, history length and flight regimes",PASS,results/EXP71_temporal_context/gate_T.json,decision
+EXP72,5,Generalization and adaptation,RQ3,Pooled training on both datasets,FAIL,results/EXP72_multi_domain/gate_M.json,decision
+EXP73,5,Generalization and adaptation,RQ3,Prequential online correction,PARTIAL,results/EXP73_online_adaptation/gate_O.json,decision
+EXP74,6,Conditional range,RQ4,Local energy-budget distance; Uncertainty,PASS,results/EXP74_local_budget_range/gate_C.json,decision
+EXP75,9,Smart City mission decisions,RQ5,Simulated mission decisions (denominator audit),descriptive,,
+EXP76,10,Computation and prototype,RQ5,Computation and prototype (final latency),descriptive,,
+final all-horizon matrix,2,Multi-horizon forecasting,RQ1,Power and energy; Speed and path length (tables),descriptive,,

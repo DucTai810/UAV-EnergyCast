@@ -1,0 +1,53 @@
+{
+  "created_utc": "2026-12-06T12:45:05+00:00",
+  "status": "POST_HOC_DESCRIPTIVE",
+  "purpose": "Speed-TCN against the fold's source-selected moving average of speed (the stronger simple reference); the stored fold study paired Speed-TCN with constant speed only.",
+  "estimator": "energycast_v5.metrics.paired_bootstrap: mean over shared held-out flights of (Speed-TCN - reference) macro-flight 60-s path-length MAE; percentile 95% CI from 2000 flight resamples, seed 5701 (EXP57 configuration)",
+  "source": {
+    "file": "results/EXP57_generalization/fold_flight_metrics.csv.gz",
+    "sha256": "e7fb08e2b807575cc2701313281115f515e2d8bd5180b6c6c243e445ba2ebbd7"
+  },
+  "reproduces_stored_constant_speed_rows": {
+    "LOUO_UavG": true,
+    "LOUO_UavR": true,
+    "LOUO_UavY": true,
+    "LOSO_FAFS": true,
+    "LOSO_FAVS": true,
+    "LOSO_VAFS": true,
+    "LOSO_VAVS": true,
+    "LOSO_Random": true
+  },
+  "reproduction_ok": true,
+  "reproduction_tolerance_m": 0.0001,
+  "vs_moving_average": {
+    "lower_ci_below_zero": [
+      "LOUO_UavG",
+      "LOUO_UavR",
+      "LOUO_UavY",
+      "LOSO_VAFS"
+    ],
+    "higher_ci_above_zero": [
+      "LOSO_FAFS",
+      "LOSO_FAVS"
+    ],
+    "inconclusive_ci_includes_zero": [
+      "LOSO_VAVS",
+      "LOSO_Random"
+    ],
+    "point_estimate_lower": [
+      "LOUO_UavG",
+      "LOUO_UavR",
+      "LOUO_UavY",
+      "LOSO_VAFS",
+      "LOSO_VAVS",
+      "LOSO_Random"
+    ]
+  },
+  "limitations": [
+    "post hoc: added after the fold results were known; not a frozen criterion and not used to select anything",
+    "fold cohorts were scored before (EXP57/EXP62); all fold results are descriptive",
+    "the speed-model family was selected on AMOVFLY validation flights that are test flights of some folds",
+    "UAV and scenario are confounded (UavG flew only FAVS; FAFS was flown only by UavY and VAVS only by UavR)",
+    "per-fold 95% CIs, no multiplicity adjustment"
+  ]
+}

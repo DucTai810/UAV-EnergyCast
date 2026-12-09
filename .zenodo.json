@@ -1,0 +1,37 @@
+{
+  "title": "UAV-EnergyCast: code and results for 'Forecasting Ground Speed as Well as Power for Short-Horizon Energy-Distance Prediction in Multirotor UAVs'",
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "v1.0-jint-submission",
+  "keywords": [
+    "UAV power forecasting",
+    "Multi-horizon forecasting",
+    "Ground-speed forecasting",
+    "Held-out generalization",
+    "Energy-distance prediction",
+    "Mission decision support"
+  ],
+  "description": "Analysis code, protocols, decision files, result tables and the research prototype behind the article 'Forecasting Ground Speed as Well as Power for Short-Horizon Energy-Distance Prediction in Multirotor UAVs'. The datasets are obtained from their sources (DATA_ACCESS.md); no telemetry, derived arrays or model weights are included.",
+  "creators": [
+    {
+      "name": "Tai, Hoang Duc",
+      "affiliation": "FPT University",
+      "orcid": "0009-0007-8077-5787"
+    },
+    {
+      "name": "Truong, Phan Tan Nhat",
+      "affiliation": "FPT University",
+      "orcid": "0009-0009-0839-540X"
+    },
+    {
+      "name": "Duong, Quach The",
+      "affiliation": "FPT University",
+      "orcid": "0009-0002-2384-6706"
+    },
+    {
+      "name": "Le, Thu",
+      "affiliation": "FPT University",
+      "orcid": "0009-0008-3480-8311"
+    }
+  ]
+}

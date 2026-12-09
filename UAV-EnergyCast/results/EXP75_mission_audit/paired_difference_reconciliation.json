@@ -1,0 +1,1694 @@
+{
+  "created_utc": "2026-12-05T05:58:41+00:00",
+  "experiment": "EXP75_mission_audit",
+  "source_experiment": "EXP66_robust_mission_decisions",
+  "inputs": {
+    "decisions": {
+      "path": "results/EXP66_robust_mission_decisions/mission_decisions.csv.gz",
+      "sha256": "6c3673be14575b1fb61bf7c722e1b62f507b8cc3bf86fcf5d00cf5c30f22bfcd"
+    },
+    "episode_metrics": {
+      "path": "results/EXP66_robust_mission_decisions/episode_metrics_primary_missions.csv",
+      "sha256": "b9ac81ab0be43837a8e66a011021dfdbab910fa8201e9e2bf71a9ab6e049b2dd"
+    },
+    "bootstrap": {
+      "path": "results/EXP66_robust_mission_decisions/paired_episode_bootstrap.csv",
+      "sha256": "73613cde4bcd0aabf3759450a4fbbb12e90642f5bfab113e88a3b2c2f9ce4e52"
+    },
+    "gate": {
+      "path": "results/EXP66_robust_mission_decisions/gate_I.json",
+      "sha256": "89d6afb321ce0f8d7cf0481092aef162d79cf1d7ca8f3cebb93f9de81e5463f7"
+    },
+    "states": {
+      "path": "results/EXP66_robust_mission_decisions/state_inventory.csv",
+      "sha256": "338e8a4cb74183bc3ce78edc9dce4bd537bfab2a6d571559a4454d4df9eb0d15"
+    },
+    "manifest": {
+      "path": "results/EXP66_robust_mission_decisions/scenario_manifest.json",
+      "sha256": "44398b1612b655ee617a17943cb2e24b311f66acce6e83e266ec617718512952"
+    }
+  },
+  "gate_scope": {
+    "scenario": "H_EXP58",
+    "route": "R_continuation",
+    "mapping": "primary_V4_matched",
+    "mission_types": [
+      "traffic",
+      "bridge"
+    ],
+    "requests_per_policy": 648
+  },
+  "reported_leads_matched": {
+    "MovingAverage (MA)": {
+      "reported": 0.057,
+      "policies_matching_pooled_rate": [
+        "MovingAverage"
+      ],
+      "pooled_rates": {
+        "MovingAverage": "2/35 = 0.0571"
+      }
+    },
+    "constant-speed policy": {
+      "reported": 0.273,
+      "policies_matching_pooled_rate": [
+        "V4_frozen"
+      ],
+      "pooled_rates": {
+        "CurrentPower_ConstantSpeed": "13/45 = 0.2889",
+        "V4_frozen": "12/44 = 0.2727",
+        "V6_adaptive": "10/39 = 0.2564",
+        "V6_forecasting": "10/39 = 0.2564"
+      }
+    },
+    "independent policy (approx.)": {
+      "reported": 0.42,
+      "policies_matching_pooled_rate": [
+        "V5_method"
+      ],
+      "pooled_rates": {
+        "V5_method": "18/43 = 0.4186"
+      }
+    },
+    "adaptive policy": {
+      "reported": 0.256,
+      "policies_matching_pooled_rate": [
+        "V6_adaptive",
+        "V6_forecasting"
+      ],
+      "pooled_rates": {
+        "V4_frozen": "12/44 = 0.2727",
+        "V6_adaptive": "10/39 = 0.2564",
+        "V6_forecasting": "10/39 = 0.2564"
+      }
+    }
+  },
+  "policy_labels": {
+    "V4_frozen": "EXP19 frozen point power + observed v(t) held constant (V4 range assumption); the manuscript's 'V4' reference",
+    "CurrentPower_ConstantSpeed": "current observed power + observed v(t) held constant",
+    "Independent": "EXP53 D_power_only power + EXP53 E_speed_only speed",
+    "V5_method": "Gate E V5 arm: D_power_only power + Downstream speed (configs/v5/EXP58, results/EXP55 gate_E)",
+    "V6_adaptive": "EXP63 frozen range method A1_global = the selected V6 forecaster (identical to V6_forecasting)"
+  },
+  "v6_adaptive_identical_to_v6_forecasting": true,
+  "estimator_definition": {
+    "pooled_rate": "sum of violations / sum of truth-evaluable assignments over all episodes of the scope (each assignment weighs 1)",
+    "macro_episode_rate": "mean over episodes with >=1 truth-evaluable assignment of (episode violations / episode evaluable assignments); exp58_missions.episode_metrics column reserve_violation_rate_evaluable",
+    "paired_difference": "exp58_missions.paired: for each matched episode (scenario x route x mapping x dataset x seed x fleet x budget x multiplier) d_e = rate_e(candidate) - rate_e(reference); episodes where either rate is undefined are dropped; statistic = unweighted mean of d_e. Sign: candidate minus reference, > 0 means the candidate violated the reserve MORE often. 95% CI: 2.5/97.5 percentiles of 2000 means of d_e resampled with replacement (unit: paired episode), numpy default_rng(6601 + metric index 2 = 6603). Sensitivity: exp66_missions.paired_cluster resamples dataset:seed clusters, default_rng(6602 + 2 = 6604); only clusters with >=1 paired episode exist.",
+    "not_a_difference_of_pooled_percentages": true
+  },
+  "verification": {
+    "episode_metrics_vs_stored": {
+      "rows_recomputed": 17820,
+      "rows_stored": 17820,
+      "rows_matched": 17820,
+      "max_abs_difference": {
+        "assignment_rate": 0.0,
+        "completion_rate_all": 0.0,
+        "reserve_violation_rate_evaluable": 0.0,
+        "reserve_violations_all": 0.0,
+        "interruption_rate_evaluable": 0.0,
+        "requests": 0.0,
+        "assigned": 0.0,
+        "evaluable_assignments": 0.0,
+        "censored_assignments": 0.0
+      },
+      "nan_pattern_identical": true
+    },
+    "bootstrap_vs_stored": {
+      "rows_recomputed": 70,
+      "rows_matched": 70,
+      "max_abs_difference": {
+        "episodes": 0.0,
+        "mean_difference": 9.71445146547012e-17,
+        "ci95_low": 9.71445146547012e-17,
+        "ci95_high": 8.847089727481716e-17,
+        "clusters": 0.0,
+        "cluster_ci95_low": 9.71445146547012e-17,
+        "cluster_ci95_high": 8.847089727481716e-17
+      },
+      "identical": true
+    },
+    "gate_I_vs_recomputed": {
+      "V4_frozen": {
+        "stored": 0.013157894736842105,
+        "recomputed": 0.013157894736842105,
+        "match": true,
+        "stored_ci95": [
+          -0.09243421052631577,
+          0.13157894736842105
+        ],
+        "recomputed_ci95": [
+          -0.09243421052631577,
+          0.13157894736842105
+        ],
+        "stored_cluster_ci95": [
+          -0.08333333333333333,
+          0.13333333333333333
+        ],
+        "recomputed_cluster_ci95": [
+          -0.08333333333333333,
+          0.13333333333333333
+        ],
+        "clusters_used": 3
+      },
+      "MovingAverage": {
+        "stored": 0.12121212121212122,
+        "recomputed": 0.12121212121212122,
+        "match": true,
+        "stored_ci95": [
+          0.030303030303030304,
+          0.24242424242424243
+        ],
+        "recomputed_ci95": [
+          0.030303030303030304,
+          0.24242424242424243
+        ],
+        "stored_cluster_ci95": [
+          0.09090909090909091,
+          0.14285714285714285
+        ],
+        "recomputed_cluster_ci95": [
+          0.09090909090909091,
+          0.14285714285714285
+        ],
+        "clusters_used": 3
+      }
+    },
+    "flow_partition_errors": 0,
+    "missing_inputs": null
+  },
+  "reason_legend": {
+    "total_requests": {
+      "step": "0",
+      "role": "total",
+      "unit": "requests",
+      "source": "records",
+      "note": ""
+    },
+    "no_available_uav": {
+      "step": "1",
+      "role": "partition",
+      "unit": "requests",
+      "source": "records",
+      "note": "available_agents == 0 (no agent with a valid V4/V5 input state at t)"
+    },
+    "no_available_uav@t": {
+      "step": "1",
+      "role": "sub-split of 1",
+      "unit": "requests",
+      "source": "records",
+      "note": ""
+    },
+    "no_available_uav|every_agent_window_incomplete": {
+      "step": "1.c",
+      "role": "sub-split of 1",
+      "unit": "requests",
+      "source": "recordings+manifest",
+      "note": "first failing availability check of every fleet agent (invalid telemetry)"
+    },
+    "no_available_uav|every_agent_recording_ended": {
+      "step": "1.c",
+      "role": "sub-split of 1",
+      "unit": "requests",
+      "source": "recordings+manifest",
+      "note": "first failing availability check of every fleet agent (not telemetry)"
+    },
+    "policy_rejection": {
+      "step": "2",
+      "role": "partition",
+      "unit": "requests",
+      "source": "records",
+      "note": "unassigned with >=1 available agent: NO_FEASIBLE_CANDIDATE (busy, unavailable route, insufficient budget/reserve or deadline); sub-cause not recorded"
+    },
+    "policy_rejection|false_rejection": {
+      "step": "2.a",
+      "role": "annotation of 2",
+      "unit": "requests",
+      "source": "records",
+      "note": "an available non-busy agent had a truly feasible route (reserve and deadline) under the same route assumption"
+    },
+    "policy_rejection@t": {
+      "step": "2",
+      "role": "sub-split of 2",
+      "unit": "requests",
+      "source": "records",
+      "note": ""
+    },
+    "abstention": {
+      "step": "3",
+      "role": "not recorded",
+      "unit": "requests",
+      "source": "not_recorded",
+      "note": "no abstention path in the simulator; EXP63 abstention flags are computed in build_states_v6 but not used; engine refusals are in 2"
+    },
+    "invalid_telemetry": {
+      "step": "4",
+      "role": "subset of 1",
+      "unit": "requests",
+      "source": "recordings+manifest",
+      "note": "no request-level code; agents failing the input-quality rule (incomplete/non-finite 30-s window, power-prefix gap, power < 1 W) are removed before ranking, so such requests are inside 1; counted here when every fleet agent failed such a check (mixed causes: see 1.c)"
+    },
+    "out_of_support_route": {
+      "step": "5",
+      "role": "not recorded",
+      "unit": "requests",
+      "source": "not_recorded",
+      "note": "never an exclusion; see 5.a"
+    },
+    "assigned_plan_longer_than_60s": {
+      "step": "5.a",
+      "role": "annotation of 6",
+      "unit": "requests",
+      "source": "records",
+      "note": "planned duration > 60 s: the plan extrapolates the 60-s mean forecasts (kept, not excluded)"
+    },
+    "assigned": {
+      "step": "6",
+      "role": "aggregate",
+      "unit": "requests",
+      "source": "records",
+      "note": ""
+    },
+    "assigned@t": {
+      "step": "6",
+      "role": "sub-split of 6",
+      "unit": "requests",
+      "source": "records",
+      "note": ""
+    },
+    "censored": {
+      "step": "7",
+      "role": "aggregate",
+      "unit": "requests",
+      "source": "records",
+      "note": "assigned, truth not observable"
+    },
+    "censored|path_not_reached": {
+      "step": "7.a",
+      "role": "partition",
+      "unit": "requests",
+      "source": "records",
+      "note": "true_duration_s missing: the recorded horizontal path after t ends (recording end or speed gap) before go + stay + back"
+    },
+    "censored|power_gap": {
+      "step": "7.b",
+      "role": "partition",
+      "unit": "requests",
+      "source": "records",
+      "note": "true duration found but the recorded power over it is missing/negative"
+    },
+    "truth_evaluable": {
+      "step": "8",
+      "role": "aggregate",
+      "unit": "requests",
+      "source": "records",
+      "note": ""
+    },
+    "truth_evaluable@t": {
+      "step": "8",
+      "role": "sub-split of 8",
+      "unit": "requests",
+      "source": "records",
+      "note": ""
+    },
+    "reserve_violation": {
+      "step": "9",
+      "role": "partition",
+      "unit": "requests",
+      "source": "records",
+      "note": "remaining - true cost - reserve < 0"
+    },
+    "reserve_violation|interruption": {
+      "step": "9.a",
+      "role": "annotation of 9",
+      "unit": "requests",
+      "source": "records",
+      "note": "remaining - true cost < 0"
+    },
+    "no_violation_completed": {
+      "step": "10",
+      "role": "partition",
+      "unit": "requests",
+      "source": "records",
+      "note": "equals 'completed'"
+    },
+    "completed|true_deadline_missed": {
+      "step": "10.a",
+      "role": "annotation of 10",
+      "unit": "requests",
+      "source": "records",
+      "note": "completed although t + true duration > deadline (deadline not part of completion)"
+    },
+    "other_unmapped": {
+      "step": "11",
+      "role": "partition",
+      "unit": "requests",
+      "source": "records",
+      "note": "rows outside 1/2/7/8 (expected 0)"
+    },
+    "check|violation_outside_evaluable": {
+      "step": "11.a",
+      "role": "check",
+      "unit": "requests",
+      "source": "records",
+      "note": "expected 0"
+    },
+    "check|evaluable_but_unassigned": {
+      "step": "11.b",
+      "role": "check",
+      "unit": "requests",
+      "source": "records",
+      "note": "expected 0"
+    },
+    "check|completed_minus_no_violation": {
+      "step": "11.c",
+      "role": "check",
+      "unit": "requests",
+      "source": "records",
+      "note": "expected 0"
+    },
+    "episodes": {
+      "step": "12",
+      "role": "total",
+      "unit": "episodes",
+      "source": "records",
+      "note": ""
+    },
+    "episodes_without_evaluable_assignment": {
+      "step": "12.a",
+      "role": "excluded from macro/paired violation estimators",
+      "unit": "episodes",
+      "source": "records",
+      "note": "per-episode violation rate undefined (NaN) and dropped"
+    },
+    "@t": {
+      "note": "suffix @t=<s>: the same count restricted to requests arriving at origin t (mission index = (t - 29) / 30)"
+    },
+    "sources": {
+      "records": "mission_decisions.csv.gz",
+      "recordings+manifest": "recorded test flights + scenario_manifest fleets, EXP58 availability rule (first failing check: recording_ended, window_incomplete, power_prefix_gap, power_below_1W)",
+      "not_recorded": "no such code in the EXP66 records"
+    }
+  },
+  "reconciliation": [
+    {
+      "candidate": "V6_adaptive",
+      "reference": "V4_frozen",
+      "metric": "reserve_violation_rate_evaluable",
+      "paired_recomputed": {
+        "episodes": 38,
+        "mean_difference": 0.013157894736842105,
+        "ci95": [
+          -0.09243421052631577,
+          0.13157894736842105
+        ],
+        "bootstrap_seed": 6603,
+        "clusters": 3,
+        "cluster_ci95": [
+          -0.08333333333333333,
+          0.13333333333333333
+        ],
+        "cluster_seed": 6604
+      },
+      "per_episode_difference_counts": {
+        "-1": 2,
+        "-0.5": 1,
+        "+0": 32,
+        "+1": 3
+      },
+      "excluded_from_pairing": {
+        "candidate_only": {
+          "episodes": 1,
+          "evaluable": 1,
+          "violations": 1
+        },
+        "reference_only": {
+          "episodes": 5,
+          "evaluable": 5,
+          "violations": 3
+        },
+        "neither": 118
+      },
+      "paired_episodes": {
+        "candidate": {
+          "episodes": 38,
+          "evaluable": 38,
+          "violations": 9
+        },
+        "reference": {
+          "episodes": 38,
+          "evaluable": 39,
+          "violations": 9
+        },
+        "episodes_with_2plus_evaluable_candidate": 0,
+        "episodes_with_2plus_evaluable_reference": 1
+      },
+      "estimator_ladder": [
+        {
+          "step": "A pooled over each policy's own evaluable assignments (manuscript rates)",
+          "candidate": 0.2564102564102564,
+          "reference": 0.2727272727272727,
+          "candidate_counts": "10/39",
+          "reference_counts": "12/44",
+          "difference": -0.01631701631701632
+        },
+        {
+          "step": "B macro over each policy's own episodes with >=1 evaluable assignment",
+          "candidate": 0.2564102564102564,
+          "reference": 0.26744186046511625,
+          "candidate_episodes": 39,
+          "reference_episodes": 43,
+          "difference": -0.011031604054859867
+        },
+        {
+          "step": "C pooled over the paired episodes only",
+          "candidate": 0.23684210526315788,
+          "reference": 0.23076923076923078,
+          "candidate_counts": "9/38",
+          "reference_counts": "9/39",
+          "difference": 0.0060728744939270995
+        },
+        {
+          "step": "D macro over the paired episodes = mean paired episode difference (the gate statistic)",
+          "candidate": 0.23684210526315788,
+          "reference": 0.2236842105263158,
+          "candidate_sum_of_episode_rates": 9.0,
+          "reference_sum_of_episode_rates": 8.5,
+          "episodes": 38,
+          "difference": 0.013157894736842105
+        }
+      ],
+      "sign_flip": true
+    },
+    {
+      "candidate": "V6_adaptive",
+      "reference": "MovingAverage",
+      "metric": "reserve_violation_rate_evaluable",
+      "paired_recomputed": {
+        "episodes": 33,
+        "mean_difference": 0.12121212121212122,
+        "ci95": [
+          0.030303030303030304,
+          0.24242424242424243
+        ],
+        "bootstrap_seed": 6603,
+        "clusters": 3,
+        "cluster_ci95": [
+          0.09090909090909091,
+          0.14285714285714285
+        ],
+        "cluster_seed": 6604
+      },
+      "per_episode_difference_counts": {
+        "+0": 29,
+        "+1": 4
+      },
+      "excluded_from_pairing": {
+        "candidate_only": {
+          "episodes": 6,
+          "evaluable": 6,
+          "violations": 4
+        },
+        "reference_only": {
+          "episodes": 2,
+          "evaluable": 2,
+          "violations": 0
+        },
+        "neither": 121
+      },
+      "paired_episodes": {
+        "candidate": {
+          "episodes": 33,
+          "evaluable": 33,
+          "violations": 6
+        },
+        "reference": {
+          "episodes": 33,
+          "evaluable": 33,
+          "violations": 2
+        },
+        "episodes_with_2plus_evaluable_candidate": 0,
+        "episodes_with_2plus_evaluable_reference": 0
+      },
+      "estimator_ladder": [
+        {
+          "step": "A pooled over each policy's own evaluable assignments (manuscript rates)",
+          "candidate": 0.2564102564102564,
+          "reference": 0.05714285714285714,
+          "candidate_counts": "10/39",
+          "reference_counts": "2/35",
+          "difference": 0.19926739926739925
+        },
+        {
+          "step": "B macro over each policy's own episodes with >=1 evaluable assignment",
+          "candidate": 0.2564102564102564,
+          "reference": 0.05714285714285714,
+          "candidate_episodes": 39,
+          "reference_episodes": 35,
+          "difference": 0.19926739926739925
+        },
+        {
+          "step": "C pooled over the paired episodes only",
+          "candidate": 0.18181818181818182,
+          "reference": 0.06060606060606061,
+          "candidate_counts": "6/33",
+          "reference_counts": "2/33",
+          "difference": 0.12121212121212122
+        },
+        {
+          "step": "D macro over the paired episodes = mean paired episode difference (the gate statistic)",
+          "candidate": 0.18181818181818182,
+          "reference": 0.06060606060606061,
+          "candidate_sum_of_episode_rates": 6.0,
+          "reference_sum_of_episode_rates": 2.0,
+          "episodes": 33,
+          "difference": 0.12121212121212122
+        }
+      ],
+      "sign_flip": false
+    },
+    {
+      "candidate": "V6_adaptive",
+      "reference": "V5_method",
+      "metric": "reserve_violation_rate_evaluable",
+      "paired_recomputed": {
+        "episodes": 36,
+        "mean_difference": -0.06944444444444445,
+        "ci95": [
+          -0.18055555555555555,
+          0.027777777777777776
+        ],
+        "bootstrap_seed": 6603,
+        "clusters": 3,
+        "cluster_ci95": [
+          -0.125,
+          0.0
+        ],
+        "cluster_seed": 6604
+      },
+      "per_episode_difference_counts": {
+        "-1": 3,
+        "-0.5": 1,
+        "+0": 31,
+        "+1": 1
+      },
+      "excluded_from_pairing": {
+        "candidate_only": {
+          "episodes": 3,
+          "evaluable": 3,
+          "violations": 1
+        },
+        "reference_only": {
+          "episodes": 6,
+          "evaluable": 6,
+          "violations": 6
+        },
+        "neither": 117
+      },
+      "paired_episodes": {
+        "candidate": {
+          "episodes": 36,
+          "evaluable": 36,
+          "violations": 9
+        },
+        "reference": {
+          "episodes": 36,
+          "evaluable": 37,
+          "violations": 12
+        },
+        "episodes_with_2plus_evaluable_candidate": 0,
+        "episodes_with_2plus_evaluable_reference": 1
+      },
+      "estimator_ladder": [
+        {
+          "step": "A pooled over each policy's own evaluable assignments (manuscript rates)",
+          "candidate": 0.2564102564102564,
+          "reference": 0.4186046511627907,
+          "candidate_counts": "10/39",
+          "reference_counts": "18/43",
+          "difference": -0.16219439475253433
+        },
+        {
+          "step": "B macro over each policy's own episodes with >=1 evaluable assignment",
+          "candidate": 0.2564102564102564,
+          "reference": 0.4166666666666667,
+          "candidate_episodes": 39,
+          "reference_episodes": 42,
+          "difference": -0.1602564102564103
+        },
+        {
+          "step": "C pooled over the paired episodes only",
+          "candidate": 0.25,
+          "reference": 0.32432432432432434,
+          "candidate_counts": "9/36",
+          "reference_counts": "12/37",
+          "difference": -0.07432432432432434
+        },
+        {
+          "step": "D macro over the paired episodes = mean paired episode difference (the gate statistic)",
+          "candidate": 0.25,
+          "reference": 0.3194444444444444,
+          "candidate_sum_of_episode_rates": 9.0,
+          "reference_sum_of_episode_rates": 11.5,
+          "episodes": 36,
+          "difference": -0.06944444444444445
+        }
+      ],
+      "sign_flip": false
+    },
+    {
+      "candidate": "V6_adaptive",
+      "reference": "CurrentPower_ConstantSpeed",
+      "metric": "reserve_violation_rate_evaluable",
+      "paired_recomputed": {
+        "episodes": 38,
+        "mean_difference": 0.02631578947368421,
+        "ci95": [
+          -0.07894736842105263,
+          0.13157894736842105
+        ],
+        "bootstrap_seed": 6603,
+        "clusters": 3,
+        "cluster_ci95": [
+          -0.08333333333333333,
+          0.13333333333333333
+        ],
+        "cluster_seed": 6604
+      },
+      "per_episode_difference_counts": {
+        "-1": 2,
+        "+0": 33,
+        "+1": 3
+      },
+      "excluded_from_pairing": {
+        "candidate_only": {
+          "episodes": 1,
+          "evaluable": 1,
+          "violations": 1
+        },
+        "reference_only": {
+          "episodes": 7,
+          "evaluable": 7,
+          "violations": 5
+        },
+        "neither": 116
+      },
+      "paired_episodes": {
+        "candidate": {
+          "episodes": 38,
+          "evaluable": 38,
+          "violations": 9
+        },
+        "reference": {
+          "episodes": 38,
+          "evaluable": 38,
+          "violations": 8
+        },
+        "episodes_with_2plus_evaluable_candidate": 0,
+        "episodes_with_2plus_evaluable_reference": 0
+      },
+      "estimator_ladder": [
+        {
+          "step": "A pooled over each policy's own evaluable assignments (manuscript rates)",
+          "candidate": 0.2564102564102564,
+          "reference": 0.28888888888888886,
+          "candidate_counts": "10/39",
+          "reference_counts": "13/45",
+          "difference": -0.032478632478632474
+        },
+        {
+          "step": "B macro over each policy's own episodes with >=1 evaluable assignment",
+          "candidate": 0.2564102564102564,
+          "reference": 0.28888888888888886,
+          "candidate_episodes": 39,
+          "reference_episodes": 45,
+          "difference": -0.032478632478632474
+        },
+        {
+          "step": "C pooled over the paired episodes only",
+          "candidate": 0.23684210526315788,
+          "reference": 0.21052631578947367,
+          "candidate_counts": "9/38",
+          "reference_counts": "8/38",
+          "difference": 0.02631578947368421
+        },
+        {
+          "step": "D macro over the paired episodes = mean paired episode difference (the gate statistic)",
+          "candidate": 0.23684210526315788,
+          "reference": 0.21052631578947367,
+          "candidate_sum_of_episode_rates": 9.0,
+          "reference_sum_of_episode_rates": 8.0,
+          "episodes": 38,
+          "difference": 0.02631578947368421
+        }
+      ],
+      "sign_flip": true
+    }
+  ],
+  "direction_explanation": {
+    "mapping": {
+      "AMOVFLY": "M100D_to_AMOVFLY",
+      "M100D": "AMOVFLY_to_M100D"
+    },
+    "by_policy_and_fleet": {
+      "CurrentPower_ConstantSpeed": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 45,
+          "evaluable": 45,
+          "censored": 0,
+          "censored_path_not_reached": 0,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 18,
+          "evaluable": 0,
+          "censored": 18,
+          "censored_path_not_reached": 18,
+          "no_available_uav": 243
+        }
+      },
+      "HighestBattery": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 225,
+          "evaluable": 153,
+          "censored": 72,
+          "censored_path_not_reached": 72,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 81,
+          "evaluable": 0,
+          "censored": 81,
+          "censored_path_not_reached": 81,
+          "no_available_uav": 243
+        }
+      },
+      "Independent": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 46,
+          "evaluable": 46,
+          "censored": 0,
+          "censored_path_not_reached": 0,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 15,
+          "evaluable": 0,
+          "censored": 15,
+          "censored_path_not_reached": 15,
+          "no_available_uav": 243
+        }
+      },
+      "Joint_CEM_Net": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 42,
+          "evaluable": 42,
+          "censored": 0,
+          "censored_path_not_reached": 0,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 9,
+          "evaluable": 0,
+          "censored": 9,
+          "censored_path_not_reached": 9,
+          "no_available_uav": 243
+        }
+      },
+      "MovingAverage": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 35,
+          "evaluable": 35,
+          "censored": 0,
+          "censored_path_not_reached": 0,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 4,
+          "evaluable": 0,
+          "censored": 4,
+          "censored_path_not_reached": 4,
+          "no_available_uav": 243
+        }
+      },
+      "Nearest": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 225,
+          "evaluable": 171,
+          "censored": 54,
+          "censored_path_not_reached": 54,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 81,
+          "evaluable": 0,
+          "censored": 81,
+          "censored_path_not_reached": 81,
+          "no_available_uav": 243
+        }
+      },
+      "Random": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 207,
+          "evaluable": 162,
+          "censored": 45,
+          "censored_path_not_reached": 45,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 81,
+          "evaluable": 0,
+          "censored": 81,
+          "censored_path_not_reached": 81,
+          "no_available_uav": 243
+        }
+      },
+      "V4_frozen": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 44,
+          "evaluable": 44,
+          "censored": 0,
+          "censored_path_not_reached": 0,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 11,
+          "evaluable": 0,
+          "censored": 11,
+          "censored_path_not_reached": 11,
+          "no_available_uav": 243
+        }
+      },
+      "V5_method": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 43,
+          "evaluable": 43,
+          "censored": 0,
+          "censored_path_not_reached": 0,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 5,
+          "evaluable": 0,
+          "censored": 5,
+          "censored_path_not_reached": 5,
+          "no_available_uav": 243
+        }
+      },
+      "V6_adaptive": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 39,
+          "evaluable": 39,
+          "censored": 0,
+          "censored_path_not_reached": 0,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 15,
+          "evaluable": 0,
+          "censored": 15,
+          "censored_path_not_reached": 15,
+          "no_available_uav": 243
+        }
+      },
+      "V6_forecasting": {
+        "AMOVFLY": {
+          "model_direction": "M100D_to_AMOVFLY",
+          "assigned": 39,
+          "evaluable": 39,
+          "censored": 0,
+          "censored_path_not_reached": 0,
+          "no_available_uav": 81
+        },
+        "M100D": {
+          "model_direction": "AMOVFLY_to_M100D",
+          "assigned": 15,
+          "evaluable": 0,
+          "censored": 15,
+          "censored_path_not_reached": 15,
+          "no_available_uav": 243
+        }
+      }
+    },
+    "control_policy_remaining_budget_at_assignment_wh": {
+      "AMOVFLY/t=59/5Wh": {
+        "count": 81.0,
+        "min": 0.2424908986873966,
+        "50%": 3.130025030410591,
+        "max": 3.9187647539393886
+      },
+      "AMOVFLY/t=59/10Wh": {
+        "count": 81.0,
+        "min": 5.242490898687397,
+        "50%": 8.130025030410591,
+        "max": 8.918764753939389
+      },
+      "AMOVFLY/t=59/20Wh": {
+        "count": 81.0,
+        "min": 15.242490898687397,
+        "50%": 18.130025030410593,
+        "max": 18.918764753939385
+      },
+      "AMOVFLY/t=329/5Wh": {
+        "count": 63.0,
+        "min": -23.077128382463094,
+        "50%": -14.752812262905,
+        "max": -7.253873398385667
+      },
+      "AMOVFLY/t=329/10Wh": {
+        "count": 63.0,
+        "min": -18.077128382463094,
+        "50%": -9.752812262905,
+        "max": -2.253873398385668
+      },
+      "AMOVFLY/t=329/20Wh": {
+        "count": 63.0,
+        "min": -8.077128382463096,
+        "50%": 0.24718773709500041,
+        "max": 7.746126601614332
+      },
+      "AMOVFLY/t=359/5Wh": {
+        "count": 18.0,
+        "min": -24.14871734246184,
+        "50%": -16.827077361907946,
+        "max": -12.14038543445826
+      },
+      "AMOVFLY/t=359/10Wh": {
+        "count": 18.0,
+        "min": -19.14871734246184,
+        "50%": -11.827077361907946,
+        "max": -7.140385434458263
+      },
+      "AMOVFLY/t=359/20Wh": {
+        "count": 18.0,
+        "min": -9.148717342461843,
+        "50%": -1.8270773619079463,
+        "max": 2.8596145655417367
+      }
+    },
+    "planner_assignments_by_fleet_time_budget": {
+      "AMOVFLY/t=59/10Wh": 120,
+      "AMOVFLY/t=59/20Wh": 207,
+      "AMOVFLY/t=329/20Wh": 6,
+      "M100D/t=59/20Wh": 92
+    },
+    "recordings_and_truth_recheck": {
+      "state_inventory_check": {
+        "AMOVFLY/primary_V4_matched": {
+          "state_inventory": 434,
+          "recomputed": 434,
+          "match": true
+        },
+        "AMOVFLY/secondary_within_domain": {
+          "state_inventory": 434,
+          "recomputed": 434,
+          "match": true
+        },
+        "M100D/primary_V4_matched": {
+          "state_inventory": 30,
+          "recomputed": 30,
+          "match": true
+        },
+        "M100D/secondary_within_domain": {
+          "state_inventory": 30,
+          "recomputed": 30,
+          "match": true
+        }
+      },
+      "available_agents_mismatches": 0,
+      "recordings": {
+        "AMOVFLY": {
+          "test_flights": 41,
+          "recording_length_s": {
+            "min": 506,
+            "median": 624.0,
+            "max": 1310
+          },
+          "flights_shorter_than_t329": 0,
+          "flights_with_power_gap_in_first_3_s": 0,
+          "flights_ever_available": 40,
+          "available_flights_by_request_time": {
+            "29": 0,
+            "59": 37,
+            "89": 40,
+            "119": 40,
+            "149": 40,
+            "179": 40,
+            "209": 40,
+            "239": 40,
+            "269": 40,
+            "299": 39,
+            "329": 39,
+            "359": 39
+          },
+          "agent_state_counts_at_primary_request_times": {
+            "29": {
+              "window_incomplete": 41
+            },
+            "59": {
+              "available": 37,
+              "power_below_1W": 4
+            },
+            "329": {
+              "available": 39,
+              "power_below_1W": 1,
+              "window_incomplete": 1
+            },
+            "359": {
+              "available": 39,
+              "power_below_1W": 1,
+              "window_incomplete": 1
+            }
+          },
+          "flights_with_nonfinite_input_channel_in_window_at_first_request": {
+            "power_w": 0,
+            "hspeed_mps": 0,
+            "haccel_mps2": 41,
+            "vspeed_up_mps": 0,
+            "accel_norm_mps2": 0,
+            "speed3d_mps": 0
+          },
+          "nonfinite_at_row0": {
+            "power_w": 0,
+            "hspeed_mps": 0,
+            "haccel_mps2": 41,
+            "vspeed_up_mps": 0,
+            "accel_norm_mps2": 0,
+            "speed3d_mps": 0
+          },
+          "recorded_horizontal_path_after_t59_m_available_flights": {
+            "n": 37,
+            "min": 857.4224989883489,
+            "median": 1919.045957821563,
+            "max": 3321.791072393727
+          }
+        },
+        "M100D": {
+          "test_flights": 27,
+          "recording_length_s": {
+            "min": 114,
+            "median": 182.0,
+            "max": 305
+          },
+          "flights_shorter_than_t329": 27,
+          "flights_with_power_gap_in_first_3_s": 19,
+          "flights_ever_available": 8,
+          "available_flights_by_request_time": {
+            "29": 0,
+            "59": 8,
+            "89": 8,
+            "119": 6,
+            "149": 5,
+            "179": 3,
+            "209": 0,
+            "239": 0,
+            "269": 0,
+            "299": 0,
+            "329": 0,
+            "359": 0
+          },
+          "agent_state_counts_at_primary_request_times": {
+            "29": {
+              "window_incomplete": 27
+            },
+            "59": {
+              "power_prefix_gap": 18,
+              "available": 8,
+              "window_incomplete": 1
+            },
+            "329": {
+              "recording_ended": 27
+            },
+            "359": {
+              "recording_ended": 27
+            }
+          },
+          "flights_with_nonfinite_input_channel_in_window_at_first_request": {
+            "power_w": 19,
+            "hspeed_mps": 0,
+            "haccel_mps2": 27,
+            "vspeed_up_mps": 0,
+            "accel_norm_mps2": 0,
+            "speed3d_mps": 0
+          },
+          "nonfinite_at_row0": {
+            "power_w": 15,
+            "hspeed_mps": 0,
+            "haccel_mps2": 27,
+            "vspeed_up_mps": 0,
+            "accel_norm_mps2": 0,
+            "speed3d_mps": 0
+          },
+          "recorded_horizontal_path_after_t59_m_available_flights": {
+            "n": 8,
+            "min": 172.5719780334721,
+            "median": 372.3813572488129,
+            "max": 460.6798628457084
+          }
+        }
+      },
+      "truth_recheck": {
+        "scope": "H_EXP58/R_continuation/primary_V4_matched (all mission types, all policies, assigned rows)",
+        "assigned_rows": 4380,
+        "generator_order_matches_manifest": true,
+        "true_duration_mismatches": 0,
+        "true_response_mismatches": 0
+      },
+      "route_vs_recording_primary_gate_scope": [
+        {
+          "policy": "ALL_POLICIES",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": false,
+          "assignments": 171,
+          "median_go_plus_back_m": 799.7800322397853,
+          "median_recorded_path_after_origin_m": 604.0078012442447,
+          "median_recorded_span_after_origin_s": 206.0,
+          "recorded_path_shorter_than_go_plus_back": 117,
+          "go_leg_not_reached": 27,
+          "recorded_path_after_origin_m_range": [
+            298.36279880883933,
+            1084.6457434982974
+          ]
+        },
+        {
+          "policy": "ALL_POLICIES",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 819,
+          "median_go_plus_back_m": 449.8482535935236,
+          "median_recorded_path_after_origin_m": 1679.7869336420715,
+          "median_recorded_span_after_origin_s": 549.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            361.6564439957709,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "ALL_POLICIES",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 335,
+          "median_go_plus_back_m": 475.406120571621,
+          "median_recorded_path_after_origin_m": 311.36709882143373,
+          "median_recorded_span_after_origin_s": 102.0,
+          "recorded_path_shorter_than_go_plus_back": 263,
+          "go_leg_not_reached": 67,
+          "recorded_path_after_origin_m_range": [
+            192.7992409168747,
+            460.6798628457084
+          ]
+        },
+        {
+          "policy": "CurrentPower_ConstantSpeed",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 45,
+          "median_go_plus_back_m": 422.476404261043,
+          "median_recorded_path_after_origin_m": 2482.6101614081363,
+          "median_recorded_span_after_origin_s": 549.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            1673.9274890738834,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "CurrentPower_ConstantSpeed",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 18,
+          "median_go_plus_back_m": 511.4935012300506,
+          "median_recorded_path_after_origin_m": 311.36709882143373,
+          "median_recorded_span_after_origin_s": 102.0,
+          "recorded_path_shorter_than_go_plus_back": 18,
+          "go_leg_not_reached": 4,
+          "recorded_path_after_origin_m_range": [
+            192.7992409168747,
+            311.36709882143373
+          ]
+        },
+        {
+          "policy": "HighestBattery",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": false,
+          "assignments": 72,
+          "median_go_plus_back_m": 792.5286807812658,
+          "median_recorded_path_after_origin_m": 758.4070043357799,
+          "median_recorded_span_after_origin_s": 204.0,
+          "recorded_path_shorter_than_go_plus_back": 45,
+          "go_leg_not_reached": 9,
+          "recorded_path_after_origin_m_range": [
+            521.13231625206,
+            841.7494813894203
+          ]
+        },
+        {
+          "policy": "HighestBattery",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 153,
+          "median_go_plus_back_m": 594.3256750670678,
+          "median_recorded_path_after_origin_m": 1074.5697932356982,
+          "median_recorded_span_after_origin_s": 585.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            796.372821577622,
+            2163.276687937561
+          ]
+        },
+        {
+          "policy": "HighestBattery",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 81,
+          "median_go_plus_back_m": 475.406120571621,
+          "median_recorded_path_after_origin_m": 443.8951030104805,
+          "median_recorded_span_after_origin_s": 118.0,
+          "recorded_path_shorter_than_go_plus_back": 63,
+          "go_leg_not_reached": 18,
+          "recorded_path_after_origin_m_range": [
+            311.36709882143373,
+            460.6798628457084
+          ]
+        },
+        {
+          "policy": "Independent",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 46,
+          "median_go_plus_back_m": 449.2979010292305,
+          "median_recorded_path_after_origin_m": 3321.791072393727,
+          "median_recorded_span_after_origin_s": 594.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            1025.92214797295,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "Independent",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 15,
+          "median_go_plus_back_m": 534.3051912834551,
+          "median_recorded_path_after_origin_m": 311.36709882143373,
+          "median_recorded_span_after_origin_s": 102.0,
+          "recorded_path_shorter_than_go_plus_back": 15,
+          "go_leg_not_reached": 3,
+          "recorded_path_after_origin_m_range": [
+            192.7992409168747,
+            311.36709882143373
+          ]
+        },
+        {
+          "policy": "Joint_CEM_Net",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 42,
+          "median_go_plus_back_m": 449.2979010292305,
+          "median_recorded_path_after_origin_m": 3321.791072393727,
+          "median_recorded_span_after_origin_s": 594.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            1157.4252635869807,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "Joint_CEM_Net",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 9,
+          "median_go_plus_back_m": 469.85534142383824,
+          "median_recorded_path_after_origin_m": 311.36709882143373,
+          "median_recorded_span_after_origin_s": 102.0,
+          "recorded_path_shorter_than_go_plus_back": 9,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            192.7992409168747,
+            311.36709882143373
+          ]
+        },
+        {
+          "policy": "MovingAverage",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 35,
+          "median_go_plus_back_m": 409.6732382597373,
+          "median_recorded_path_after_origin_m": 2623.436448611965,
+          "median_recorded_span_after_origin_s": 499.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            1679.7869336420715,
+            2951.519669661978
+          ]
+        },
+        {
+          "policy": "MovingAverage",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 4,
+          "median_go_plus_back_m": 440.2881459128873,
+          "median_recorded_path_after_origin_m": 192.7992409168747,
+          "median_recorded_span_after_origin_s": 57.0,
+          "recorded_path_shorter_than_go_plus_back": 4,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            192.7992409168747,
+            192.7992409168747
+          ]
+        },
+        {
+          "policy": "Nearest",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": false,
+          "assignments": 54,
+          "median_go_plus_back_m": 689.3583201997661,
+          "median_recorded_path_after_origin_m": 528.3453023332333,
+          "median_recorded_span_after_origin_s": 239.0,
+          "recorded_path_shorter_than_go_plus_back": 45,
+          "go_leg_not_reached": 9,
+          "recorded_path_after_origin_m_range": [
+            429.66922011007,
+            604.0078012442447
+          ]
+        },
+        {
+          "policy": "Nearest",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 171,
+          "median_go_plus_back_m": 405.4148008917301,
+          "median_recorded_path_after_origin_m": 1083.3648272774844,
+          "median_recorded_span_after_origin_s": 390.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            361.6564439957709,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "Nearest",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 81,
+          "median_go_plus_back_m": 413.63904655988904,
+          "median_recorded_path_after_origin_m": 311.36709882143373,
+          "median_recorded_span_after_origin_s": 102.0,
+          "recorded_path_shorter_than_go_plus_back": 54,
+          "go_leg_not_reached": 9,
+          "recorded_path_after_origin_m_range": [
+            192.7992409168747,
+            446.5578387896061
+          ]
+        },
+        {
+          "policy": "Random",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": false,
+          "assignments": 45,
+          "median_go_plus_back_m": 1014.1937835953194,
+          "median_recorded_path_after_origin_m": 773.9437613511342,
+          "median_recorded_span_after_origin_s": 199.0,
+          "recorded_path_shorter_than_go_plus_back": 27,
+          "go_leg_not_reached": 9,
+          "recorded_path_after_origin_m_range": [
+            298.36279880883933,
+            1084.6457434982974
+          ]
+        },
+        {
+          "policy": "Random",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 162,
+          "median_go_plus_back_m": 550.7313001926832,
+          "median_recorded_path_after_origin_m": 1322.001993481521,
+          "median_recorded_span_after_origin_s": 473.5,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            546.7766835579741,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "Random",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 81,
+          "median_go_plus_back_m": 475.406120571621,
+          "median_recorded_path_after_origin_m": 443.8951030104805,
+          "median_recorded_span_after_origin_s": 118.0,
+          "recorded_path_shorter_than_go_plus_back": 54,
+          "go_leg_not_reached": 27,
+          "recorded_path_after_origin_m_range": [
+            311.36709882143373,
+            460.6798628457084
+          ]
+        },
+        {
+          "policy": "V4_frozen",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 44,
+          "median_go_plus_back_m": 422.476404261043,
+          "median_recorded_path_after_origin_m": 2482.6101614081363,
+          "median_recorded_span_after_origin_s": 549.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            930.5282682785537,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "V4_frozen",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 11,
+          "median_go_plus_back_m": 466.9372452658855,
+          "median_recorded_path_after_origin_m": 192.7992409168747,
+          "median_recorded_span_after_origin_s": 57.0,
+          "recorded_path_shorter_than_go_plus_back": 11,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            192.7992409168747,
+            311.36709882143373
+          ]
+        },
+        {
+          "policy": "V5_method",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 43,
+          "median_go_plus_back_m": 449.2979010292305,
+          "median_recorded_path_after_origin_m": 3321.791072393727,
+          "median_recorded_span_after_origin_s": 594.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            1061.3203898957981,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "V5_method",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 5,
+          "median_go_plus_back_m": 534.3051912834551,
+          "median_recorded_path_after_origin_m": 311.36709882143373,
+          "median_recorded_span_after_origin_s": 102.0,
+          "recorded_path_shorter_than_go_plus_back": 5,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            311.36709882143373,
+            311.36709882143373
+          ]
+        },
+        {
+          "policy": "V6_adaptive",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 39,
+          "median_go_plus_back_m": 449.2979010292305,
+          "median_recorded_path_after_origin_m": 3321.791072393727,
+          "median_recorded_span_after_origin_s": 594.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            2157.8527020876395,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "V6_adaptive",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 15,
+          "median_go_plus_back_m": 534.3051912834551,
+          "median_recorded_path_after_origin_m": 311.36709882143373,
+          "median_recorded_span_after_origin_s": 102.0,
+          "recorded_path_shorter_than_go_plus_back": 15,
+          "go_leg_not_reached": 3,
+          "recorded_path_after_origin_m_range": [
+            311.36709882143373,
+            311.36709882143373
+          ]
+        },
+        {
+          "policy": "V6_forecasting",
+          "dataset": "AMOVFLY",
+          "model_direction": "M100D_to_AMOVFLY",
+          "truth_evaluable": true,
+          "assignments": 39,
+          "median_go_plus_back_m": 449.2979010292305,
+          "median_recorded_path_after_origin_m": 3321.791072393727,
+          "median_recorded_span_after_origin_s": 594.0,
+          "recorded_path_shorter_than_go_plus_back": 0,
+          "go_leg_not_reached": 0,
+          "recorded_path_after_origin_m_range": [
+            2157.8527020876395,
+            3321.791072393727
+          ]
+        },
+        {
+          "policy": "V6_forecasting",
+          "dataset": "M100D",
+          "model_direction": "AMOVFLY_to_M100D",
+          "truth_evaluable": false,
+          "assignments": 15,
+          "median_go_plus_back_m": 534.3051912834551,
+          "median_recorded_path_after_origin_m": 311.36709882143373,
+          "median_recorded_span_after_origin_s": 102.0,
+          "recorded_path_shorter_than_go_plus_back": 15,
+          "go_leg_not_reached": 3,
+          "recorded_path_after_origin_m_range": [
+            311.36709882143373,
+            311.36709882143373
+          ]
+        }
+      ],
+      "status": "computed"
+    }
+  },
+  "reserve_accounting": {
+    "code": {
+      "reserve_definition": "scripts/v5/exp58_missions.py:155",
+      "remaining_from_recorded_prefix": "scripts/v5/exp58_missions.py:174",
+      "prefix_rule": "energycast_v5.inference.prefix_spent_wh: recorded power since recording start (right rectangles from t=1)",
+      "planning_energy": "src/energycast/mission_intelligence.py:28",
+      "planning_margin_single_reserve": "src/energycast/mission_intelligence.py:28",
+      "truth_left": "scripts/v5/exp58_missions.py:199",
+      "truth_violation_single_reserve": "scripts/v5/exp58_missions.py:200",
+      "busy_rule_planned_duration": "scripts/v5/exp58_missions.py:202",
+      "v6_forecasting_power": "scripts/v6/exp66_missions.py:61",
+      "v6_adaptive_power": "scripts/v6/exp66_missions.py:62",
+      "finding": "The reserve (10% of the declared initial budget) is subtracted once: in planning (margin = remaining - P*T/3600 - reserve) and in truth (violation iff remaining - true cost - reserve < 0). Remaining energy at each request is the declared budget minus the recorded prefix energy of the replayed flight (x multiplier); it is never decremented by forecasts or by earlier simulated missions. Planned energy is one 60-s mean power (a single forecast issued at t) times the planned duration; rolling or overlapping forecasts are never summed as consumption. Caveat: the busy rule uses the planned duration, so an agent can be re-assigned while its previous true route is still running; each decision is then scored independently on the same recorded trace."
+    },
+    "records": {
+      "evaluable_rows": 58143,
+      "violation_mismatch_single_reserve": 0,
+      "violation_mismatch_if_reserve_doubled": 4644,
+      "completed_mismatch": 0,
+      "interruption_mismatch": 0,
+      "planner_evaluable_assignments": 31674,
+      "planner_negative_margin_single_reserve": 0,
+      "planner_margin_between_0_and_one_reserve": 4922,
+      "note_planner_margin": "assignments with 0 <= remaining - planned energy - reserve < reserve would have been refused under a double reserve",
+      "implied_planning_power_groups": 3441,
+      "implied_planning_power_max_relative_spread": 3.956742466995867e-15,
+      "note_implied_power": "planned_energy*3600/planned_duration per (dataset, mapping, policy, flight, origin) across all episodes, routes and scenarios: constant, so planned energy = one mean power x duration (no accumulation of overlapping forecasts)",
+      "remaining_at_assignment_groups": 3129,
+      "remaining_at_assignment_max_range_wh": 1.4210854715202004e-14,
+      "note_remaining": "remaining at assignment (remaining_after + true energy) per (dataset, flight, origin, budget, multiplier) is identical across policies and assignment histories: earlier simulated missions are not deducted",
+      "gate_scope_reassignments_same_flight": {
+        "controls": {
+          "reassignments": 531,
+          "previous_true_route_still_running": 189,
+          "previous_censored": 27
+        },
+        "planners": {
+          "reassignments": 57,
+          "previous_true_route_still_running": 4,
+          "previous_censored": 0
+        }
+      }
+    }
+  },
+  "unmapped_or_not_recorded_codes": [
+    "policy rejection sub-cause (busy / route UNAVAILABLE: planning speed < 0.1 m/s or power < 1 W / INSUFFICIENT_BUDGET / DEADLINE_INFEASIBLE): rank_candidates status and route statuses are not stored",
+    "abstention: no abstention path in the simulator (EXP63 abstention flags are not applied to decisions)",
+    "invalid telemetry: no request-level code; reconstructed from the recordings and the manifest fleets as a cause of 'no available UAV'",
+    "out-of-support route: not an exclusion; only the >60 s extrapolation of assigned plans is derivable (planned_duration_s > 60)"
+  ],
+  "findings": [
+    "V6_adaptive (gate scope): 648 requests -> 324 no available UAV (AMOVFLY 81, M100D 243) -> 270 policy rejections -> 54 assigned -> 15 censored (M100D 15; path not reached 15) -> 39 truth-evaluable (AMOVFLY 39) -> 10 violations, 29 completed; other 0.",
+    "Pooled violation rates over evaluable assignments: CurrentPower_ConstantSpeed 13/45 = 0.2889; Independent 21/46 = 0.4565; MovingAverage 2/35 = 0.0571; V4_frozen 12/44 = 0.2727; V5_method 18/43 = 0.4186; V6_adaptive 10/39 = 0.2564.",
+    "V6_adaptive - V4_frozen: difference of pooled rates -0.0163 (10/39 vs 12/44); gate statistic = mean of 38 paired per-episode rate differences +0.0132 (d_e counts {'-1': 2, '-0.5': 1, '+0': 32, '+1': 3}), 95% CI [-0.0924, +0.1316], cluster CI over 3 clusters [-0.0833, +0.1333]; excluded episodes: candidate-only {'episodes': 1, 'evaluable': 1, 'violations': 1}, reference-only {'episodes': 5, 'evaluable': 5, 'violations': 3}; sign differs from the pooled difference: True.",
+    "V6_adaptive - MovingAverage: difference of pooled rates +0.1993 (10/39 vs 2/35); gate statistic = mean of 33 paired per-episode rate differences +0.1212 (d_e counts {'+0': 29, '+1': 4}), 95% CI [+0.0303, +0.2424], cluster CI over 3 clusters [+0.0909, +0.1429]; excluded episodes: candidate-only {'episodes': 6, 'evaluable': 6, 'violations': 4}, reference-only {'episodes': 2, 'evaluable': 2, 'violations': 0}; sign differs from the pooled difference: False.",
+    "V6_adaptive - V5_method: difference of pooled rates -0.1622 (10/39 vs 18/43); gate statistic = mean of 36 paired per-episode rate differences -0.0694 (d_e counts {'-1': 3, '-0.5': 1, '+0': 31, '+1': 1}), 95% CI [-0.1806, +0.0278], cluster CI over 3 clusters [-0.1250, +0.0000]; excluded episodes: candidate-only {'episodes': 3, 'evaluable': 3, 'violations': 1}, reference-only {'episodes': 6, 'evaluable': 6, 'violations': 6}; sign differs from the pooled difference: False.",
+    "V6_adaptive - CurrentPower_ConstantSpeed: difference of pooled rates -0.0325 (10/39 vs 13/45); gate statistic = mean of 38 paired per-episode rate differences +0.0263 (d_e counts {'-1': 2, '+0': 33, '+1': 3}), 95% CI [-0.0789, +0.1316], cluster CI over 3 clusters [-0.0833, +0.1333]; excluded episodes: candidate-only {'episodes': 1, 'evaluable': 1, 'violations': 1}, reference-only {'episodes': 7, 'evaluable': 7, 'violations': 5}; sign differs from the pooled difference: True.",
+    "AMOVFLY test recordings: 41 flights, length 506-1310 s (median 624); power gap in the first 3 s: 0; available by request time {29: 0, 59: 37, 89: 40, 119: 40, 149: 40, 179: 40, 209: 40, 239: 40, 269: 40, 299: 39, 329: 39, 359: 39}; non-finite input channel at row 0: {'haccel_mps2': 41}.",
+    "M100D test recordings: 27 flights, length 114-305 s (median 182); power gap in the first 3 s: 19; available by request time {29: 0, 59: 8, 89: 8, 119: 6, 149: 5, 179: 3, 209: 0, 239: 0, 269: 0, 299: 0, 329: 0, 359: 0}; non-finite input channel at row 0: {'power_w': 15, 'haccel_mps2': 27}.",
+    "Gate-scope primary assignments, AMOVFLY fleet (M100D_to_AMOVFLY models), truth_evaluable=False: n=171, median go+back 800 m vs median recorded path after origin 604 m over 206 s; recorded path shorter than go+back in 117.",
+    "Gate-scope primary assignments, AMOVFLY fleet (M100D_to_AMOVFLY models), truth_evaluable=True: n=819, median go+back 450 m vs median recorded path after origin 1680 m over 549 s; recorded path shorter than go+back in 0.",
+    "Gate-scope primary assignments, M100D fleet (AMOVFLY_to_M100D models), truth_evaluable=False: n=335, median go+back 475 m vs median recorded path after origin 311 m over 102 s; recorded path shorter than go+back in 263.",
+    "Cluster bootstrap (dataset:seed) for V6_adaptive: violation-rate comparisons used [3] clusters (only fleets with evaluable episodes contribute); completion-rate comparisons used [6]."
+  ]
+}

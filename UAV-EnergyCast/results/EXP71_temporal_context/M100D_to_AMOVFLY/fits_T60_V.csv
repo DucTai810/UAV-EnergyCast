@@ -1,0 +1,4 @@
+L,target,tag,seed,lr,score,parameters,selected_update,completed_updates,stop_reason,training_seconds,training_windows,checkpoint_sha256
+60,hspeed_mps,T60_V_lr0.001_seed42,42,0.001,0.19503367761589613,19404,1520,1600,maximum_updates,303.5852249000018,817,03b54b810c06e5f930ba45e31f739879fcc32ae84e1db0ea2d1280b0fc1ebefc
+60,hspeed_mps,T60_V_lr0.001_seed43,43,0.001,0.19869008542057628,19404,1600,1600,maximum_updates,416.3236001999976,817,6f9bf799df08f213d6b5a4e3a7ff2ff2ac55f6819de9cdd3a2c995e19b967fcf
+60,hspeed_mps,T60_V_lr0.001_seed44,44,0.001,0.19973102254495315,19404,1600,1600,maximum_updates,426.9698303999976,817,85beaf662572b7e1c1a36d0baa9a799ffe6643acf1b61898662f0d32f2c2fd00

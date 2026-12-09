@@ -1,0 +1,231 @@
+{
+  "created_utc": "2026-12-05T10:10:31+00:00",
+  "tolerance": 0.002,
+  "worst_max_abs_difference": 0.0001220703125,
+  "passes": true,
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "validation": {
+        "matched_origins": 4183,
+        "max_abs_difference": {
+          "P_D": 6.103515625e-05,
+          "V_E": 1.430511474609375e-06,
+          "P_J": 6.103515625e-05,
+          "V_J": 1.430511474609375e-06,
+          "P_ACEM": 6.103515625e-05,
+          "V_ACEM": 1.430511474609375e-06,
+          "P_RES": 6.103515625e-05,
+          "V_L": 1.9073486328125e-06
+        }
+      },
+      "calibration": {
+        "matched_origins": 2824,
+        "max_abs_difference": {
+          "P_D": 6.103515625e-05,
+          "V_E": 1.430511474609375e-06,
+          "P_J": 6.103515625e-05,
+          "V_J": 1.9073486328125e-06,
+          "P_ACEM": 6.103515625e-05,
+          "V_ACEM": 1.9073486328125e-06,
+          "P_RES": 6.103515625e-05,
+          "V_L": 1.9073486328125e-06
+        }
+      },
+      "source_test": {
+        "matched_origins": 4357,
+        "max_abs_difference": {
+          "P_D": 6.103515625e-05,
+          "V_E": 1.430511474609375e-06,
+          "P_J": 6.103515625e-05,
+          "V_J": 1.430511474609375e-06,
+          "P_ACEM": 6.103515625e-05,
+          "V_ACEM": 1.430511474609375e-06,
+          "P_RES": 6.103515625e-05,
+          "V_L": 1.430511474609375e-06
+        }
+      },
+      "target_test": {
+        "matched_origins": 382,
+        "max_abs_difference": {
+          "P_D": 0.0001220703125,
+          "V_E": 1.9073486328125e-06,
+          "P_J": 0.0001220703125,
+          "V_J": 1.9073486328125e-06,
+          "P_ACEM": 0.0001220703125,
+          "V_ACEM": 1.9073486328125e-06,
+          "P_RES": 0.0001220703125,
+          "V_L": 1.9073486328125e-06
+        }
+      },
+      "model_identity": {
+        "direction": "AMOVFLY_to_M100D",
+        "v6_selected": "ACEM_G",
+        "v6_members": [
+          "a43c48cd247803dc6d245ee3f884a430c65553cb19b10a3c0d4d0b16ebf811ed",
+          "ce89dff5d70db8ad7509ab55b7148c45b110ba706278dc9b181cf76fce0e220f",
+          "0e98980b5627af0ddd66a10a2c8c0ef5a3ea207fa53b9d2c194a8ecf5d49a29d"
+        ],
+        "v5": [
+          "2624c22b933f1f897e27adaaf54e94e27bb86aa0e5e5820ffbdea0c298a1bfa8",
+          "5b711acfd0327a87753ed4fa9cb2c856dfa46cb321958e10b35e77b0ba3753ea",
+          "7a8c3977a7d6ad6f5cb3160187e8568990dd8ce2199d3c03c828d5bbacdb4609",
+          "83e1dd6bff5bf4705fd529d6f76e12a125893bb4abba99060b41e49898431f32",
+          "95f39f82970f3ca60589daae951073d6af6c16e51530eaca48c9cf4462f4b0ab",
+          "9a589eaca6500b710f8222230d8b7caf90934f135c3cdbfe4b672937cd4c035f",
+          "9cacb57bd8a68f303df2da8fbd159404fca9aff52ac130df45b87967f8829353",
+          "a4ccd9e0ac65b333dcd49b380c554b57acfb2073cec48786f56ecac739dad826",
+          "b24d956f3fde33528e034fd808e14ba68eb0f4526e0d95d58821660cc3ced9f2",
+          "b406234acd7952c6f88009ded13044bbab9d249b8425023ed05e665f157ea8f4",
+          "f52f05ec6b88b132711dcba529e3807be8396ddfe8b918a00afba91814a7663d",
+          "f60acc495e53bb0d8dbd2cccf2c2a31f547face73358c0a9d4509a5ccb3d1b8b"
+        ],
+        "exp24": [
+          "38f2572f822b4a0cc0bfb68b3de4e743a85850cfd6f97c95a1f1dcd25bbea633",
+          "bccf52178e02d284c65e88603221e9a1c21a94ddc8d77e5971705fc36a6c36b0",
+          "5acb5f30bd75ba1f948d2da6fff3c20f54edb8af1cc5675a154f6f0d035ec581"
+        ],
+        "residual": {
+          "power_w": [
+            "e3ff84b4123256ebc44519ff939925378415b9df8affe39a792501ce8031404e",
+            "812d78fa2cc9b23f87c931613f4229120d2ec7dce7ea629425464c94388d931a",
+            "6b23044aee788e3e18f164a14fd54bc5bb4422c3ebb9fedd8f91d34785f10327"
+          ]
+        },
+        "J": "G_joint_integrated"
+      },
+      "exp19_interval_horizons_s": [
+        1,
+        5,
+        10,
+        30,
+        60
+      ]
+    },
+    "M100D_to_AMOVFLY": {
+      "validation": {
+        "matched_origins": 433,
+        "max_abs_difference": {
+          "P_D": 0.0001220703125,
+          "V_E": 1.9073486328125e-06,
+          "P_J": 0.0001220703125,
+          "V_J": 1.9073486328125e-06,
+          "P_ACEM": 0.0001220703125,
+          "V_ACEM": 2.86102294921875e-06,
+          "P_RES": 0.0001220703125,
+          "V_L": 1.430511474609375e-06
+        }
+      },
+      "calibration": {
+        "matched_origins": 272,
+        "max_abs_difference": {
+          "P_D": 0.0001220703125,
+          "V_E": 9.5367431640625e-07,
+          "P_J": 0.0001220703125,
+          "V_J": 1.430511474609375e-06,
+          "P_ACEM": 0.0001220703125,
+          "V_ACEM": 1.9073486328125e-06,
+          "P_RES": 6.103515625e-05,
+          "V_L": 1.9073486328125e-06
+        }
+      },
+      "source_test": {
+        "matched_origins": 382,
+        "max_abs_difference": {
+          "P_D": 0.0001220703125,
+          "V_E": 1.9073486328125e-06,
+          "P_J": 0.0001220703125,
+          "V_J": 1.9073486328125e-06,
+          "P_ACEM": 0.0001220703125,
+          "V_ACEM": 1.9073486328125e-06,
+          "P_RES": 0.0001220703125,
+          "V_L": 1.9073486328125e-06
+        }
+      },
+      "target_test": {
+        "matched_origins": 4357,
+        "max_abs_difference": {
+          "P_D": 4.57763671875e-05,
+          "V_E": 1.430511474609375e-06,
+          "P_J": 6.103515625e-05,
+          "V_J": 1.9073486328125e-06,
+          "P_ACEM": 6.103515625e-05,
+          "V_ACEM": 1.430511474609375e-06,
+          "P_RES": 6.103515625e-05,
+          "V_L": 1.430511474609375e-06
+        }
+      },
+      "model_identity": {
+        "direction": "M100D_to_AMOVFLY",
+        "v6_selected": "ACEM_G",
+        "v6_members": [
+          "6184aed417c431910d259db63302ccf546e7009ba8394271b8e42d3b0fb3386f",
+          "e0d7fe6ffddb717d6aa3945b8477eb9c7506cd71a8d2860dff0e4a8929af4170",
+          "d7037013d1bee03ba58f5c93c360f1f75268b0336d3550ae7057ee29e0d6601f"
+        ],
+        "v5": [
+          "2f9a5f679d4e4f25363f90241f2f9ce9aebbd91b8b9c5a1c575f49d154927d2a",
+          "3f2b7ded1efe84a436839b525e73278b7ad893ff06608ec4be27fb3146351b04",
+          "4218f22aafc181d93e90abb9c71087a506a5796a2a3e5c090d10442768b0e4b2",
+          "560c1499cd2252b10cb0714fdb43e8ded7cdd9263dad65f8cae1a1a34b2fdb2f",
+          "5902b3b7bd47addb73b0be976a608b735364bc1ecd1a2b9718e60838f5ccf56f",
+          "6a33398145183b8f922711d31886643018e8e5588d904239f76ffb9f9fde35c3",
+          "6d3641d0a7b43a4729cc119a3430fbf6b117822850bcd67edbff1639cff543b0",
+          "b207b11f17cea8b4fb4667633b0ee4d2a9170d005a9f9ad4d00b6df8d639e956",
+          "bbc38e159ed9d9c7658251bb32b56dc2abeda977a5208e5eb5108e36060c2c11",
+          "c59076843d9467b5f6ecd37593b5c87ecf17a1bfbd723710337c2395f1181b83",
+          "d8ef35bb161addf2327a2fdb4bbd55c23dddd28808c9a16b7ae953e909954b5e",
+          "f1b459f10596dc60e4d35da2bb4a9e20ff6df10889f4498acdea21724e207b80"
+        ],
+        "exp24": [
+          "51f908a3f34a00ad504e48887d6502e1df17dc0fb5152ca9f63c6549d9c99878",
+          "3a169fa3d7c65954293d040015caf116d951e97e806aa5648e479f880f80bbc7",
+          "a90215d343a43c9dc5b87b73c7660ec7ecc824bfbd16a4b58bf892ad1e5402b5"
+        ],
+        "residual": {
+          "power_w": [
+            "d08d5e4b26f597c1b4e5032700f1ed989f3a400faaae827a1e1cb2c567854780",
+            "c696bbeac200739539cb71133cd9f0793357dedde3d7f0087796b98520c36477",
+            "5f8248d7f85fec95f56dfdf2708597004e411c98101b9bfae84a9eb836214601"
+          ],
+          "hspeed_mps": [
+            "230f7056720547026898cea7a2aaf47986aa91b95c472c367bd6ec8fada067e2",
+            "feb9afcec96c596e1162e9d57f7cb837270a06ea8bfe7ffc57ff96414ceb6fe8",
+            "c8f07b58fd4a14b75ee11dff92e995691df532a22d43b1627f87923afa960041"
+          ]
+        },
+        "J": "G_joint_integrated"
+      },
+      "exp19_interval_horizons_s": [
+        1,
+        5,
+        10,
+        30,
+        60
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "git": {
+    "branch": "smart-city-final",
+    "commit": "68bd183d8b3626076b60680951a7a64e124e3f00",
+    "dirty_files": [
+      "?? UAV-EnergyCast/results/EXP67_runtime_application/logs/server_final_shots.log",
+      "?? UAV-EnergyCast/results/EXP77_mission_simulator_correction/",
+      "?? UAV-EnergyCast/results/logs/final_smart_city_exp77_store.log",
+      "?? UAV-EnergyCast/src/energycast_smartcity/simulator.py"
+    ]
+  },
+  "seconds": 244.10457910000696
+}

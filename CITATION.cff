@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "UAV-EnergyCast: code and results for 'Forecasting Ground Speed as Well as Power for Short-Horizon Energy-Distance Prediction in Multirotor UAVs'"
+type: software
+license: MIT
+version: "v1.0-jint-submission"
+repository-code: "https://github.com/DucTai810/UAV-EnergyCast"
+authors:
+  - family-names: "Tai"
+    given-names: "Hoang Duc"
+    affiliation: "FPT University"
+    orcid: "https://orcid.org/0009-0007-8077-5787"
+  - family-names: "Truong"
+    given-names: "Phan Tan Nhat"
+    affiliation: "FPT University"
+    orcid: "https://orcid.org/0009-0009-0839-540X"
+  - family-names: "Duong"
+    given-names: "Quach The"
+    affiliation: "FPT University"
+    orcid: "https://orcid.org/0009-0002-2384-6706"
+  - family-names: "Le"
+    given-names: "Thu"
+    affiliation: "FPT University"
+    orcid: "https://orcid.org/0009-0008-3480-8311"
+keywords:
+  - "UAV power forecasting"
+  - "Multi-horizon forecasting"
+  - "Ground-speed forecasting"
+  - "Held-out generalization"
+  - "Energy-distance prediction"
+  - "Mission decision support"

@@ -1,0 +1,231 @@
+{
+  "id": "R1_baselines",
+  "version": 3,
+  "written": "2026-12-08",
+  "status": "APPROVED (version 2 approved with four amendments, recorded here as version 3 before any fit). No model of this protocol had been fitted, timed or scored when version 3 was committed.",
+  "approval": {
+    "approved_by": "Hoang Duc Tai",
+    "approved_on": "2026-12-08",
+    "approved_version": "2 (commit 7048257), with the amendments below written into version 3",
+    "conditional_approval": {
+      "on": "2026-12-08",
+      "answer": "checkpoint C, answer 1",
+      "conditions": [
+        "a fixed feature list for the kinematic model; no feature chosen on any result",
+        "the source of every future feature in every variant: speed (constant / Speed-TCN / recorded), acceleration (difference of the speed series in use), vertical speed (held at the current value); only the oracle variant uses recorded future values",
+        "the comparisons to be reported: 60 s, source test and the other dataset's test, against MA, Power-TCN and Speed-TCN; descriptive only, not added to the Holm families"
+      ],
+      "met_in_version": 2
+    },
+    "changes_at_approval": [
+      "amendment 1: the kinematic model form (absolute or window-anchored) is the one with the lower 60-s cumulative-energy MAE (macro-flight) on source validation, chosen separately for each training dataset with driving source (a); on a tie, the absolute form. On the folds the coefficients are refitted per fold, with the form chosen for the AMOVFLY training dataset (direction AMOVFLY_to_M100D), not chosen again",
+      "amendment 2: the horizontal acceleration of the first forecast second is taken from the current observed speed: a_h(t+1) = v_hat(t+1) - v(t)",
+      "amendment 3: the pilot is timed with three processes running at the same time, as in the real run, each with a fixed number of PyTorch threads; the time is not estimated from one process divided by three",
+      "amendment 4: Online Resource 1 states the limitation of the design: in every variant the vertical speed and the acceleration norm are held at their current value, and the oracle variant replaces only the horizontal speed"
+    ],
+    "confirmed_at_approval": [
+      "the 6-h budget is wall-clock time of the whole grid on the laptop; process CPU time is recorded as well",
+      "the acceleration norm is held at its current value, like the vertical speed",
+      "Speed-TCN is the speed source of variant (b) and the reference of the path-length comparisons of PatchTST"
+    ],
+    "reporting_of_karima_at_approval": "keep the verdict \"not directly comparable\". The article has one neutral sentence on the differences in split, horizon, sampling rate and inputs; the details, including the scaler fitted on rows that include the test rows, go to Online Resource 1 in a descriptive tone. Their repository has no licence: none of their code or data enters Online Resource 3; results/R1_karima_check/ holds only this project's analysis (with one-line quotations as evidence)",
+    "server_port_8000": "not answered at approval (placeholder left unfilled), so the server is not stopped: the pilot is timed with the idle server running and labelled so"
+  },
+  "history": [
+    {"version": 1, "commit": "d953617", "status": "proposed at checkpoint C"},
+    {"version": 2, "changes": [
+      "kinematic model: feature list fixed and stated as fixed; the vertical speed and the acceleration norm are held at their current value (last second of the window), not at their window mean; the source of every future feature is stated per variant",
+      "kinematic model: run on the eight AMOVFLY folds (answer 3)",
+      "comparisons: fixed to 60 s, source test and the other dataset's test, against the source-selected MA, Power-TCN and Speed-TCN; descriptive, outside the Holm families",
+      "PatchTST: budget fixed at 6 h by the authors (answer 2); not run on the folds (answer 3)",
+      "the model of Karima et al.: checked, not run; not directly comparable (answer 4)",
+      "script names: r1_20 and r1_21 (r1_18 and r1_19 were used by the duplicate follow-up and the Karima check)"
+    ]},
+    {"version": 3, "changes": [
+      "approval filled in (Hoang Duc Tai, 2026-12-08)",
+      "the four amendments of the approval: form selection rule and tie rule, fold form fixed to the AMOVFLY choice; a_h(t+1) from the current speed; pilot of three concurrent processes with fixed threads; the limitation stated in Online Resource 1",
+      "reporting of the Karima et al. check; the server is not stopped (question unanswered)"
+    ]}
+  ],
+  "purpose": "Additional baselines requested by the revision (WP3): a physics-shaped kinematic power model and a modern patch-based transformer forecaster, trained and scored like the article's existing models. Answer 13 of checkpoint B: the kinematic power model is done; PatchTST is added if the CPU time allows (rule below).",
+  "rules": {
+    "no_refit_of_existing_models": "no existing model is refitted, re-selected or re-scored; the existing models enter only through their stored predictions and stored per-flight metrics (R3)",
+    "descriptive_decision_rule": "every result of this protocol is descriptive. No new model becomes a default, enters the Smart City policies, the headline families (configs/r1/R1_headline_family.json, fixed; Holm adjustment of checkpoint B) or the abstract. If a new model has a lower 60-s source-test error than every model of the article's consolidated tables for energy or path length on a dataset, or if it changes the sign of a comparison the article states, the work stops at checkpoint D and the authors decide what the article says (WP3.3).",
+    "exposure": "every test cohort used here (the source test flights and the other dataset's test flights of both datasets, and the AMOVFLY fold test flights) was scored before in the earlier stages; all test results of this protocol are therefore exploratory, as are those of the article",
+    "selection": "every choice of this protocol (the kinematic variant, the transformer hyperparameters, the ensemble members) is made on source validation only, by the rule written here, before any test score of the new model is computed",
+    "reporting": "every seed and the 3-seed ensemble are stored; no best-seed reporting; failed or excluded runs are reported with the reason (R4)",
+    "numbers": "every number that reaches the article or an Online Resource is written by script from a stored file and registered (R1)"
+  },
+  "shared_setup": {
+    "source_of_truth": "configs/v5/EXP52_speed_forecasting.json and configs/v5/EXP53_54_joint_energy_motion.json (training budget, splits, origins and window cap of the existing models); configs/v5/EXP57_generalization.json for the folds",
+    "directions": {"AMOVFLY_to_M100D": ["AMOVFLY", "M100D"], "M100D_to_AMOVFLY": ["M100D", "AMOVFLY"]},
+    "data_function": "energycast_v5.experiment_data.direction_data(direction, cap=12000, cap_seed=42): the joint-task origins of the existing models in every split, training windows capped at 12,000 with seed 42",
+    "inputs": "30-s window (lookback 30 s at 1 Hz), the five channels of energycast_v5.motion_data.CHANNELS in this order: power_w, hspeed_mps, haccel_mps2 (backward first difference of hspeed_mps), vspeed_up_mps, accel_norm_mps2",
+    "current_value": "the value of a channel at the last second of the 30-s window, the forecast origin",
+    "horizon_s": 60,
+    "stride_s": 5,
+    "splits": "original flight splits (data/metadata/flight_splits.csv): source train, validation, calibration (unused here), source test; the other dataset's test flights (target_test)",
+    "learning_rates": [0.001, 0.0003],
+    "tuning_seed": 42,
+    "training_seeds": [42, 43, 44],
+    "batch_size": 256,
+    "max_optimizer_updates": 1600,
+    "minimum_optimizer_updates": 480,
+    "validate_every_updates": 80,
+    "early_stopping_patience_checks": 6,
+    "lr_patience_checks": 3,
+    "minimum_learning_rate": 1e-05,
+    "gradient_clip": 5.0,
+    "dropout": 0.1,
+    "losses": {
+      "power": "as Power-TCN (EXP53 D_power_only): MSE(P)/sd_P + mean_h MSE(E_h)/sd_E,h, scales from source train",
+      "speed": "as Speed-TCN (EXP53 E_speed_only): MSE(v)/sd_v + mean_h MSE(D_h)/sd_D,h, scales from source train"
+    },
+    "output_layer": "as the existing TCN forecasters: temperature-softplus non-negative per-second outputs around the window mean of the target channel (positive_output_temperature_fraction 0.02); cumulative energy and path length are cumulative sums of the per-second trajectory",
+    "selection_score": {
+      "power": "standardised cumulative-energy MAE averaged over the 5 horizons (macro-flight, source validation), as the existing power models",
+      "speed": "standardised cumulative-distance MAE averaged over the 5 horizons (macro-flight, source validation), as the existing speed models"
+    },
+    "threads": "three training processes of three PyTorch threads, as the existing models; the laptop of the article (Intel Core i7-1355U, 16 GB RAM, no graphics processor)"
+  },
+  "candidates": [
+    {
+      "id": "B1_kinematic_power",
+      "directive_item": "WP3.2 item 2",
+      "name_in_text": "kinematic power model",
+      "description": "least-squares regression of per-second power on a fixed set of per-second kinematic features, fitted per training dataset (the source train flights of each direction, and the training flights of each AMOVFLY fold); no neural network, no seeds, no hyperparameters",
+      "features_fixed": {
+        "list": [
+          "1 (intercept)",
+          "v (horizontal ground speed, hspeed_mps)",
+          "v^2",
+          "v^3",
+          "a_h (horizontal acceleration, haccel_mps2)",
+          "max(w, 0) (climb speed; w = vspeed_up_mps)",
+          "max(-w, 0) (descent speed)",
+          "|a| (acceleration norm, accel_norm_mps2)"
+        ],
+        "count": 8,
+        "rule": "the list is fixed in this protocol. No feature is added, removed, transformed or screened on any result (validation or test); no regularisation; every coefficient is kept whatever its size or sign"
+      },
+      "fit": "ordinary least squares (numpy.linalg.lstsq) on every second of the training flights with all five channels finite, using the recorded values of that same second; coefficients, the number of rows and the training R^2 are stored",
+      "variants": {
+        "absolute": "P(t+h) = beta . phi(t+h)",
+        "window_anchored": "P(t+h) = mean of power over the 30-s window + beta . (phi(t+h) - mean of phi over the window); absorbs per-flight differences of mass and battery that the features do not see",
+        "selection": "amendment 1: the form with the lower 60-s cumulative-energy MAE (macro-flight) on source validation, computed separately for each training dataset (each direction) with driving source (a); on a tie, the absolute form. The chosen form is then used for (b) and (c). The choice is between two model forms with the same fixed features, not a choice of features",
+        "folds": "the coefficients are refitted on each fold's training flights; the form is the one chosen for the AMOVFLY training dataset (direction AMOVFLY_to_M100D) and is not chosen again on the folds"
+      },
+      "future_features_by_variant": {
+        "a_constant_speed": {
+          "horizontal_speed": "the current horizontal speed held for 60 s (Persistence)",
+          "horizontal_acceleration": "first difference of that speed series, starting from the current speed (zero at every step)",
+          "vertical_speed": "held at the current value",
+          "acceleration_norm": "held at the current value"
+        },
+        "b_speed_tcn": {
+          "horizontal_speed": "the stored Speed-TCN 3-seed ensemble forecast (EXP53 E_speed_only; on the folds, the stored fold E_speed_only ensemble of EXP57)",
+          "horizontal_acceleration": "first difference of that forecast series, starting from the current speed",
+          "vertical_speed": "held at the current value",
+          "acceleration_norm": "held at the current value"
+        },
+        "c_recorded_speed_oracle": {
+          "horizontal_speed": "the recorded future horizontal speed (truth_speed)",
+          "horizontal_acceleration": "first difference of the recorded speed series, starting from the current speed",
+          "vertical_speed": "held at the current value",
+          "acceleration_norm": "held at the current value",
+          "status": "an oracle: it uses recorded future values and is reported as such, as a bound on what a perfect speed forecast would give this model; never compared as a forecast"
+        },
+        "first_step": "amendment 2: in every variant the horizontal acceleration of the first forecast second is a_h(t+1) = v_hat(t+1) - v(t), v(t) the current observed speed; then a_h(t+k) = v_hat(t+k) - v_hat(t+k-1)",
+        "rule": "only variant (c) uses recorded future values, and only for the horizontal speed and its difference. The vertical speed and the acceleration norm are held at their current value in all three variants (the study forecasts no vertical motion)",
+        "limitation_in_online_resource_1": "amendment 4: Online Resource 1 states that in every variant the vertical speed and the acceleration norm are held at their current value, and that the oracle variant replaces only the horizontal speed"
+      },
+      "output": "clipped at 0 W per second; cumulative energy is the cumulative sum (Wh)",
+      "fold_runs": "the eight AMOVFLY folds of EXP57 (LOUO_UavG, LOUO_UavR, LOUO_UavY, LOSO_FAFS, LOSO_FAVS, LOSO_VAFS, LOSO_VAVS, LOSO_Random): coefficients fitted on each fold's training flights with the form of the AMOVFLY direction, windows from scripts/v5/exp57_fit.py fold_data (imported, not edited) and checked against the stored flight_id, origin_s and truth arrays of results/EXP57_generalization/folds/<fold>/predictions_<split>.npz",
+      "estimated_cost": "seconds per direction and per fold (closed-form fit)"
+    },
+    {
+      "id": "B2_patchtst",
+      "directive_item": "WP3.2 item 1",
+      "name_in_text": "PatchTST",
+      "reference": "Nie Y, Nguyen NH, Sinthong P, Kalagnanam J. A time series is worth 64 words: long-term forecasting with transformers. ICLR 2023 (to be verified against a bibliographic registry and logged in docs/r1/CITATIONS_LOG.md before it is cited, R7)",
+      "implementation": "written in the project's PyTorch code following the paper (no new package; not the authors' reference code): per-window instance normalisation of each input channel, patches of the 30-s window, a shared channel-independent transformer encoder, the flattened encodings of the five channels joined by a linear head that outputs the 60-s trajectory of one target, followed by the shared output layer",
+      "targets": ["power_w", "hspeed_mps"],
+      "fixed": {"d_model": 32, "heads": 4, "encoder_layers": 2, "feedforward": 64, "dropout": 0.1, "positional_encoding": "learned"},
+      "grid": {
+        "patch_length_and_stride_s": [[6, 3], [10, 5]],
+        "learning_rate": [0.001, 0.0003]
+      },
+      "fits": "4 grid points x 2 targets x 2 directions with seed 42 (16 fits); the selected point of each target and direction refitted with seeds 43 and 44 (8 fits); 24 fits in all",
+      "folds": "not run on the folds (answer 3 of checkpoint C)",
+      "budget": {
+        "hours": 6,
+        "fixed_by": "the authors, checkpoint C answer 2",
+        "measure": "wall-clock time of the whole grid on the laptop's CPU (no graphics processor), confirmed at approval; the process CPU time of every fit is recorded as well",
+        "pilot": "amendment 3: three pilot fits run at the same time as three processes, as in the real run, each with torch.set_num_threads(3) (three processes of three threads, as the existing models; the laptop has 12 logical processors): AMOVFLY_to_M100D power_w, AMOVFLY_to_M100D hspeed_mps and M100D_to_AMOVFLY power_w, each at patch 6/3, learning rate 1e-3, seed 42 (grid points). Projection for the 24 fits = 8 rounds of three concurrent fits x the longest of the three pilot wall times"
+      },
+      "compute_rule": "If the projection is at most 6 h, PatchTST is run; the three pilot fits are grid fits and are kept, not fitted again. Otherwise iTransformer (Liu Y et al., ICLR 2024; verified before citing) is piloted under the same rule (d_model 32, 2 layers, 4 heads, feedforward 64, the learning-rate pair as grid, seeds as above: 2 learning rates x 2 targets x 2 directions with seed 42, then 2 seeds x 4 selected points, 16 fits; projection 6 rounds x the longest pilot). If it also exceeds 6 h, no transformer baseline is run and Online Resource 1 states that, with the measured pilot times. The pilot fits are reported in every case.",
+      "server_during_pilot": {
+        "decision": "not stopped: the authors left the question unanswered at approval, and stopping the server needs their yes",
+        "if_stopped": "the local web server on port 8000 is stopped only for the pilot timing; its start command is recorded in results/R1_baselines/pilot_timing.json and it is started again right after the pilot",
+        "if_not_stopped": "the pilot is timed with the idle server running; the timing is labelled so and used only for the budget rule, never as a benchmark"
+      }
+    }
+  ],
+  "not_included": [
+    {
+      "item": "the model of Karima et al. [karima2026mdfa] on M100D (WP3.2 item 3)",
+      "status": "checked at checkpoint C (answer 4), not run: not directly comparable (kept at approval)",
+      "reporting": "article: one neutral sentence on the differences in split, horizon, sampling rate and inputs; Online Resource 1: the details, descriptive, including the scaler; Online Resource 3: none of their code or data",
+      "reasons": "their code and prepared data are public (no licence file). Their split is a time-ordered 80:20 split of the concatenated rows with three single test flights (177, 197, 277), which are training or calibration flights here; they score one-step-ahead power at a 0.1-s interval (MSE, MAE in W, R2 per flight), here macro-flight MAE of endpoint power and cumulative energy at 1-60 s on a 1-s grid; their model reads wind and payload; their scaler is fitted on rows that include the test rows",
+      "source": "results/R1_karima_check/summary.json and facts.csv (scripts/r1/r1_19_karima_check.py)"
+    },
+    {
+      "item": "PatchTST on the AMOVFLY folds",
+      "reason": "not run (answer 3 of checkpoint C)"
+    },
+    {
+      "item": "latency of the new models",
+      "reason": "not measured: the new models enter no policy and no prototype, and timing on the shared laptop is not a benchmark; only the training wall time is recorded"
+    }
+  ],
+  "cohorts": {
+    "selection": "source validation of each direction (and of each fold for the kinematic model)",
+    "reported": ["source test", "other dataset's test (target_test)", "AMOVFLY fold test flights (kinematic model only)"],
+    "validation_scores": "stored in selection.csv; not reported as results"
+  },
+  "metrics": {
+    "horizons_s": [1, 5, 10, 30, 60],
+    "power": ["endpoint power MAE (W)", "cumulative energy MAE (Wh)", "RMSE of both"],
+    "speed": ["endpoint speed MAE (m/s)", "cumulative path-length MAE (m)", "RMSE of both"],
+    "averaging": "macro-flight: per-flight mean first, then across flights, on the identical origins of the existing models",
+    "tables": "all horizons and RMSE in Online Resource 1, in the layout of results/final_phase/all_horizon_results.csv, next to the stored values of the existing models"
+  },
+  "comparisons_reported": {
+    "horizon_s": 60,
+    "cohorts": ["source test of both directions", "other dataset's test of both directions", "the eight AMOVFLY folds (kinematic model only)"],
+    "references": {
+      "MA": "the source-selected moving average (power for energy, speed for path length), as stored and as tabulated in results/final_phase/all_horizon_results.csv; on the folds the fold SelectedMA_power ensemble of EXP57",
+      "Power-TCN": "EXP53 D_power_only 3-seed ensemble; on the folds the fold D_power_only ensemble of EXP57",
+      "Speed-TCN": "EXP53 E_speed_only 3-seed ensemble"
+    },
+    "pairs": {
+      "energy_Wh": "kinematic model with driving source (a) and with (b), and PatchTST power (or its fallback), each against MA and against Power-TCN",
+      "path_length_m": "PatchTST speed (or its fallback) against MA and against Speed-TCN",
+      "folds_energy_Wh": "kinematic model with (a) and with (b) against the fold MA and the fold Power-TCN",
+      "speed_tcn_and_the_kinematic_model": "the kinematic model forecasts power only, so Speed-TCN enters it as the speed source of variant (b), not as a reference of an energy comparison",
+      "oracle": "variant (c) is tabulated, never paired"
+    },
+    "method": "mean paired per-flight difference of 60-s MAE (candidate minus reference) with a flight-bootstrap 95% CI (2,000 replicates, seed 1801), and the ratio of the macro-flight MAEs as a point value",
+    "status": "descriptive only: not adjusted for multiplicity, not added to the headline families F1 and F2 or to their Holm adjustment, and no claim of superiority is made from them",
+    "duplicate_flight": "the AMOVFLY source-test comparisons are also given without the test flight whose telemetry a training flight repeats (answer 4 of checkpoint B); the UavR and FAVS fold comparisons are also given with one copy of the repeated test flight, the copy listed in Flight_info.csv (answer 6 of checkpoint C)"
+  },
+  "outputs": {
+    "scripts": ["scripts/r1/r1_20_kinematic_power.py", "scripts/r1/r1_21_patch_transformer.py (only after the pilot rule)"],
+    "results": "results/R1_baselines/ (coefficients.csv, selection.csv, metrics_all_horizons.csv, paired_60s.csv, folds_60s.csv, fits.csv with wall times, pilot_timing.json, summary.json)",
+    "checkpoints": "checkpoints/r1/baselines/ (model weights; not in an Online Resource)",
+    "reporting": "a new section of Online Resource 1; the new models join Fig. A and the compact 60-s table (WP3.3), marked as added in the revision"
+  },
+  "open": [
+    "answer 5 of checkpoint C (may the local web server on port 8000 be stopped): unanswered; the server keeps running"
+  ]
+}

@@ -1,0 +1,10 @@
+cohort,split_file,UavR_P0A30VarS8_1,UavR_P0A30VarS8_8
+main split (data/metadata/flight_splits.csv),data/metadata/flight_splits.csv,test,train
+fold LOSO_FAFS,results/EXP08_loso_v1/FAFS_flight_splits.csv,train,train
+fold LOSO_FAVS,results/EXP08_loso_v1/FAVS_flight_splits.csv,test,test
+fold LOSO_Random,results/EXP08_loso_v1/Random_flight_splits.csv,train,calibration
+fold LOSO_VAFS,results/EXP08_loso_v1/VAFS_flight_splits.csv,train,validation
+fold LOSO_VAVS,results/EXP08_loso_v1/VAVS_flight_splits.csv,train,validation
+fold LOUO_UavG,data/metadata/EXP08_louo_v1/UavG_splits.csv,train,validation
+fold LOUO_UavR,data/metadata/EXP08_louo_v1/UavR_splits.csv,test,test
+fold LOUO_UavY,data/metadata/EXP08_louo_v1/UavY_splits.csv,train,train

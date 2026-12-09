@@ -1,0 +1,60 @@
+{
+  "created_utc": "2026-12-06T13:17:04+00:00",
+  "checks": 212,
+  "passed": 212,
+  "failed": [],
+  "scenario": {
+    "stratum": "AMOVFLY_within",
+    "n": 20,
+    "seed": 2101,
+    "beta": 0.6,
+    "t": 600
+  },
+  "uid": "V-10",
+  "origin_k": 70,
+  "frontend_dist_sha256": {
+    "UAV-EnergyCast/web/smart_city/frontend_premium/dist/assets/index-BNocf9oz.css": "09fbea393dcecdb1402ffab5c7d810f4489d14f98cda2903cef19b1afa78fd6d",
+    "UAV-EnergyCast/web/smart_city/frontend_premium/dist/assets/index-QvB6RMmx.js": "f71fd6634e9f14d325eff4e56efcf2e9610331678a19909453c10a5b6c70c56e",
+    "UAV-EnergyCast/web/smart_city/frontend_premium/dist/index.html": "934361f3eb3161826ef0560fca3c5852a0a6b127d19b9d0d4dfc0220969ec09d"
+  },
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "git": {
+    "branch": "polish-final",
+    "commit": "cefa489dd0aec942f5f8995d0266c0eb8a23a651",
+    "dirty_files": [
+      "M Paper_JINT_refocused/ESM_1.pdf",
+      " M Paper_JINT_refocused/ESM_1.tex",
+      " M Paper_JINT_refocused/ESM_2.csv",
+      " M Paper_JINT_refocused/ESM_2_data_dictionary.md",
+      " M Paper_JINT_refocused/ESM_4.pdf",
+      " M Paper_JINT_refocused/build_esm4.py",
+      " M Paper_JINT_refocused/build_paper.py",
+      " M Paper_JINT_refocused/claim_checks.csv",
+      " M Paper_JINT_refocused/number_sources.csv",
+      " M Paper_JINT_refocused/refocus_sections.py",
+      " M Paper_JINT_refocused/refocused_template.tex",
+      " M Paper_JINT_refocused/relocated_map.csv",
+      " M Paper_JINT_refocused/relocated_text.json",
+      " M Paper_JINT_refocused/uav_energycast_jint_refocused.pdf",
+      " M Paper_JINT_refocused/uav_energycast_jint_refocused.tex",
+      " M UAV-EnergyCast/results/EXP93_premium_ui_validation/checks.csv",
+      "?? UAV-EnergyCast/manuscript/figures/smart_city_polished/",
+      "?? UAV-EnergyCast/results/EXP67_runtime_application/logs/server_final_shots.log",
+      "?? UAV-EnergyCast/results/EXP90_polish_baseline_captures/"
+    ]
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "seconds": 112.4
+}

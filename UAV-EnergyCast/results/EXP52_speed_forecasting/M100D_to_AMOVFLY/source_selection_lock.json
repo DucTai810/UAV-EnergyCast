@@ -1,0 +1,73 @@
+{
+  "created_utc": "2026-12-04T10:40:45+00:00",
+  "selections": {
+    "Ridge": {
+      "feature_set": "A",
+      "option": "{\"alpha\": 10.0}",
+      "score": 1.0235489432888802,
+      "set_scores": {
+        "A": 1.0235489432888802,
+        "B": 1.0239763287881334,
+        "C": 1.143943549563312,
+        "D": 1.2288284504787395
+      }
+    },
+    "XGBoost": {
+      "feature_set": "D",
+      "option": "{\"max_depth\": 6}",
+      "score": 0.5594410629554791,
+      "set_scores": {
+        "A": 0.5962708804755685,
+        "B": 0.6608090299862306,
+        "C": 0.6838838259849643,
+        "D": 0.5594410629554791
+      }
+    },
+    "DLinear": {
+      "feature_set": "B",
+      "option": "{\"learning_rate\": 0.001}",
+      "score": 0.6495503767703588,
+      "set_scores": {
+        "A": 0.6581586066084257,
+        "B": 0.6495503767703588,
+        "C": 0.6500651893895627,
+        "D": 0.6615500562111538
+      }
+    },
+    "GRU": {
+      "feature_set": "D",
+      "option": "{\"learning_rate\": 0.001}",
+      "score": 0.4316001527461478,
+      "set_scores": {
+        "A": 0.44472812622602015,
+        "B": 0.4339842777067987,
+        "C": 0.4386003889509652,
+        "D": 0.4316001527461478
+      }
+    },
+    "LSTM": {
+      "feature_set": "D",
+      "option": "{\"learning_rate\": 0.001}",
+      "score": 0.40412996326573625,
+      "set_scores": {
+        "A": 0.45935537170242763,
+        "B": 0.40775822018743846,
+        "C": 0.4193870634535662,
+        "D": 0.40412996326573625
+      }
+    },
+    "StandardTCN": {
+      "feature_set": "D",
+      "option": "{\"learning_rate\": 0.001}",
+      "score": 0.34525049993229645,
+      "set_scores": {
+        "A": 0.37396610721857126,
+        "B": 0.3665698413297386,
+        "C": 0.36213597542713577,
+        "D": 0.34525049993229645
+      }
+    }
+  },
+  "rule": "Per family: the feature set with the lowest tuned seed-42 source-validation score. Seeds 43 and 44 are then fitted for that set only. Seed-42 results of every set are reported.",
+  "target_information_used": false
+}

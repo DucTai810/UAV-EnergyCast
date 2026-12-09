@@ -1,0 +1,73 @@
+{
+  "created_utc": "2026-12-04T10:45:13+00:00",
+  "selections": {
+    "Ridge": {
+      "feature_set": "B",
+      "option": "{\"alpha\": 10.0}",
+      "score": 0.3094896488130666,
+      "set_scores": {
+        "A": 0.32333304616826697,
+        "B": 0.3094896488130666,
+        "C": 0.32574691703610476,
+        "D": 0.3344626800553617
+      }
+    },
+    "XGBoost": {
+      "feature_set": "C",
+      "option": "{\"max_depth\": 6}",
+      "score": 0.2302531412045191,
+      "set_scores": {
+        "A": 0.23188482945896025,
+        "B": 0.23132124741723148,
+        "C": 0.2302531412045191,
+        "D": 0.2329890336622332
+      }
+    },
+    "DLinear": {
+      "feature_set": "D",
+      "option": "{\"learning_rate\": 0.001}",
+      "score": 0.27634895703503265,
+      "set_scores": {
+        "A": 0.2821540614033753,
+        "B": 0.2827164206636402,
+        "C": 0.27662664551830024,
+        "D": 0.27634895703503265
+      }
+    },
+    "GRU": {
+      "feature_set": "D",
+      "option": "{\"learning_rate\": 0.001}",
+      "score": 0.1920305713029285,
+      "set_scores": {
+        "A": 0.20895306094100013,
+        "B": 0.20504356769886364,
+        "C": 0.2035896259084077,
+        "D": 0.1920305713029285
+      }
+    },
+    "LSTM": {
+      "feature_set": "D",
+      "option": "{\"learning_rate\": 0.001}",
+      "score": 0.1910625788477502,
+      "set_scores": {
+        "A": 0.19995700604771346,
+        "B": 0.20005775048065214,
+        "C": 0.1968799944419818,
+        "D": 0.1910625788477502
+      }
+    },
+    "StandardTCN": {
+      "feature_set": "C",
+      "option": "{\"learning_rate\": 0.001}",
+      "score": 0.19174231394035898,
+      "set_scores": {
+        "A": 0.19485049566344648,
+        "B": 0.19580626414912858,
+        "C": 0.19174231394035898,
+        "D": 0.19212787223397582
+      }
+    }
+  },
+  "rule": "Per family: the feature set with the lowest tuned seed-42 source-validation score. Seeds 43 and 44 are then fitted for that set only. Seed-42 results of every set are reported.",
+  "target_information_used": false
+}

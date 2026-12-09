@@ -1,0 +1,49 @@
+{
+  "protocol": "UAV-EnergyCast V6 global protocol (Master Prompt V6 sections 4, 19, 29, 31, 32)",
+  "frozen_before": "any V6 model is trained and before any V6 outcome is scored; committed to git before the first EXP61/EXP62 fit",
+  "inherited_unchanged": {
+    "datasets": "271 AMOVFLY flights (UavG, UavR, UavY) and 179 M100D flights; EXP33 causal 1 Hz grids verified by hash",
+    "splits": "data/metadata/flight_splits.csv (AMOVFLY 161/41/28/41) and results/EXP24_strong_baselines_v1/MDFA_flight_splits.csv (M100D 107/27/18/27); LOUO folds data/metadata/EXP08_louo_v1, LOSO folds results/EXP08_loso_v1",
+    "windows": "30 s causal lookback, 1 Hz, horizons 1/5/10/30/60 s, stride 5 s, EXP51 joint_task origins, training cap 12,000 windows (seed 42)",
+    "directions": ["AMOVFLY_to_M100D", "M100D_to_AMOVFLY"],
+    "training_recipe": "configs/v5/EXP52_speed_forecasting.json budget: Adam, learning rates {1e-3, 3e-4} with seed 42, chosen rate refitted with seeds 43 and 44, batch 256, at most 1,600 updates, validation every 80, early stopping after 6 checks without improvement (minimum 480 updates), learning-rate halving every 3 stale checks, gradient clip 5, dropout 0.1, temperature-softplus outputs; 3-seed ensemble reported with every seed",
+    "budget_note": "EXP61 budget check (results/EXP61_adaptive_energy_motion/budget_check/): doubling the cap to 3,200 updates lowered seed-42 60 s distance MAE by 0-4% for both E_speed_only and the shared model and left the AMOVFLY joint-versus-independent gap in place; the V5 cap is kept so that V5 checkpoints serve as matched controls without refitting. All V6 and V5 neural models share this mild budget limitation.",
+    "range_scenarios": "simulated usable energy 5, 10, 20 Wh at recording start, 10% reserve, primary 10 Wh; A(t) = max(0, B - 0.1 B - recorded energy spent since recording start); the reserve is subtracted once; budgets are declared scenarios, not measured battery capacity"
+  },
+  "exposure": {
+    "exposed_cohorts": [
+      "AMOVFLY test split (41 flights) and M100D test split (27 flights): scored in V3, V4 and V5 (source_test and target_test of both directions)",
+      "LOUO and LOSO fold test flights of AMOVFLY: scored in V5 EXP57",
+      "KIOS seven recordings: scored after the V5 post-freeze amendment (exploratory)"
+    ],
+    "development_cohorts": "source train (fitting), source validation (model selection, early stopping, gate decisions), source calibration (selector validation, interval calibration). Validation and calibration flights were used for V5 selection and calibration but never scored as test outcomes.",
+    "consequence": "Every V6 number on an exposed cohort is an exposed-cohort, exploratory result. The EXP62 domain-shift diagnostics read exposed target-test errors to motivate the V6 interventions, which makes all later V6 target-test comparisons exploratory. Independent confirmation can only come from a dataset that is new, untouched and eligible under the EXP65 frozen protocol.",
+    "target_domain_adaptation_data": "Only for the separately labelled few-shot protocol (EXP62 F): target-domain calibration flights may be used for adaptation and target-domain validation flights for early stopping; target test flights are never used for any choice."
+  },
+  "endpoint_hierarchy": [
+    {"rank": 1, "endpoint": "60 s cumulative horizontal path-length (distance) MAE, macro over flights, source validation for decisions", "unit": "m"},
+    {"rank": 2, "endpoint": "60 s cumulative energy MAE, macro over flights", "unit": "Wh"},
+    {"rank": 3, "endpoint": "Task C truncated threshold-distance MAE at 10 Wh / 10% reserve, macro over eligible flights", "unit": "m"},
+    {"rank": 4, "endpoint": "Task C and Task D optimistic error: overestimation rate and mean positive error", "unit": "fraction, m"},
+    {"rank": 5, "endpoint": "Range interval coverage and informativeness (coverage, normalised width, lower-bound violation, availability)", "unit": "fraction"},
+    {"rank": 6, "endpoint": "Mission decision trade-off: reserve-violation rate over evaluable assignments versus completion rate over all requests", "unit": "fraction"}
+  ],
+  "endpoint_justification": "Distance is the quantity V5 failed to improve by sharing and the one the range tasks integrate; energy guards the V4/V5 power results; Task C is the only range task scored entirely inside the validated 60 s horizon; optimism matters for advisory decisions; intervals and missions are downstream and evaluated only after their inputs.",
+  "improvement_threshold": {
+    "value": 0.05,
+    "rule": "an improvement is 'meaningful' when the macro-flight endpoint is at least 5% lower and the paired flight-bootstrap 95% CI of the difference has upper bound < 0",
+    "justification": "Retained from V5 Gate C so that V6 and V5 decisions are comparable. At V5 source-validation levels 5% of the 60 s distance MAE is about 1.0 m (AMOVFLY, 20.2 m) and 2.2 m (M100D, 44.6 m); the seed-to-seed standard deviation of single E_speed_only members is about 0.3 m and 1.1 m (failure_mechanism/seed_table.csv), so a 5% ensemble difference exceeds seed noise in both directions. Smaller differences with CI < 0 are reported as 'lower, below the practical threshold'."
+  },
+  "degradation_tolerance": {"value": 0.05, "rule": "energy 60 s MAE and mean power endpoint MAE of a candidate may exceed the matched single-task power encoder D_power_only by at most 5% (V5 Gate D reference)"},
+  "statistics": {
+    "unit": "flight (forecasting, range, uncertainty); UAV identity or scenario fold for held-out generalisation; paired episode with shared recordings acknowledged for missions",
+    "bootstrap": "paired flight bootstrap, 2,000 replicates, percentile 95% CI; seeds: EXP61 6111, EXP62 6211, EXP63 6311, EXP64 6411, EXP66 6611",
+    "multiplicity": "gate decisions use pre-specified single comparisons per direction; families of secondary comparisons report Holm-adjusted p-values (bootstrap p) and are never used for promotion",
+    "windows": "overlapping windows are never treated as independent; per-origin values are averaged within flight first",
+    "rmse": "per-flight RMSE aggregation: sqrt of the mean over flights of per-flight MSE (V5 definition); pooled RMSE is never mixed with it",
+    "small_groups": "a regime, fold or budget group with fewer than 5 flights is reported as insufficient evidence, without ranking"
+  },
+  "compute_policy": "CPU only (Intel i7-1355U, 12 logical CPUs, no GPU). At most three training processes at a time with 3 torch threads each. No CPU benchmark (EXP67) runs while training runs. Every training job is resumable from its per-fit JSON record; a mismatching record is preserved and a new tag is used.",
+  "naming": "ACEM-Net is a provisional working name and not a novelty claim; regimes are operational proxy categories, not autopilot modes",
+  "prohibited": "Master Prompt V6 section 31 and V5 section 25 apply unchanged"
+}

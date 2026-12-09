@@ -1,0 +1,9 @@
+commit,file,method,match,rows,cells_differing,max_abs_difference,first_difference
+1739406,controlled_requests.csv.gz,bytes,True,77760,0,0.0,
+1739406,controlled_missions.csv.gz,bytes,True,11694,0,0.0,
+1739406,controlled_comparison_summary.csv,bytes,True,240,0,0.0,
+1739406,controlled_comparison_record.json,"fields (all but created_utc, environment, git, seconds)",True,20,0,0.0,
+603228d,controlled_requests.csv.gz,bytes,True,77760,0,0.0,
+603228d,controlled_missions.csv.gz,bytes,True,11694,0,0.0,
+603228d,controlled_comparison_summary.csv,bytes,True,240,0,0.0,
+603228d,controlled_comparison_record.json,"fields (all but created_utc, environment, git, seconds)",True,20,0,0.0,

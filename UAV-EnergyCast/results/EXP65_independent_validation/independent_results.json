@@ -1,0 +1,67 @@
+{
+  "created_utc": "2026-12-04T17:31:49+00:00",
+  "protocol_sha256": "afa2c9c947be253dc172f620cf5524097d8b44be9f1e2f981cbda649ca334d57",
+  "motion_audit": {
+    "velocity_available_fraction": 1.0,
+    "pearson_r": 0.9892741837890281,
+    "moving_seconds": 11462,
+    "median_flight_path_ratio": 1.0024008153893056,
+    "flights_with_ratio": 11,
+    "criteria": {
+      "velocity_available": true,
+      "pearson": true,
+      "path_ratio": true
+    },
+    "passed": true,
+    "vertical_sign": {
+      "r": 0.9968758264731494,
+      "n_seconds": 1636,
+      "resolved": true,
+      "vz_sign": 1.0
+    }
+  },
+  "median_power_w": 818.319966,
+  "flights_with_origins": 11,
+  "flights_excluded": [],
+  "origins": 3390,
+  "chains_with_origins": 6,
+  "abstention_flags_share": {
+    "AMOVFLY_to_M100D": {
+      "invalid_telemetry": 0.0,
+      "unsupported_range": 0.03126843657817109,
+      "disagreement_speed": 0.26371681415929205,
+      "disagreement_power": 0.06814159292035399
+    },
+    "M100D_to_AMOVFLY": {
+      "invalid_telemetry": 0.0,
+      "unsupported_range": 0.018289085545722714,
+      "disagreement_speed": 0.008259587020648967,
+      "disagreement_power": 0.024188790560471976
+    }
+  },
+  "status": "EVALUATED",
+  "primary": {
+    "AMOVFLY_to_M100D": {
+      "selected": "ACEM_G",
+      "distance_ratio": 0.9527715115236005,
+      "distance_chain_ci95_high": 0.7640037250518774,
+      "distance_ok": false,
+      "energy_ratio": 1.0263739824295044,
+      "energy_ok": true,
+      "energy_comparison_trivial": false,
+      "holds": false
+    },
+    "M100D_to_AMOVFLY": {
+      "selected": "ACEM_G",
+      "distance_ratio": 0.8896120916307692,
+      "distance_chain_ci95_high": 0.6455743963068182,
+      "distance_ok": false,
+      "energy_ratio": 1.0718170404434204,
+      "energy_ok": false,
+      "energy_comparison_trivial": false,
+      "holds": false
+    }
+  },
+  "distance_evaluable": true,
+  "V6_H": "FAIL"
+}

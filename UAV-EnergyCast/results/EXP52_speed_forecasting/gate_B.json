@@ -1,0 +1,153 @@
+{
+  "evaluated_utc": "2026-12-04T10:45:41+00:00",
+  "split": "source validation",
+  "criteria": {
+    "evaluated_on": "source validation only, per direction, before any target-test score is opened",
+    "B1_distance_vs_persistence": "60 s distance MAE of L at most 0.90 x Persistence, and the paired flight-bootstrap 95% CI of (L - Persistence) has upper bound < 0",
+    "B2_speed_vs_persistence": "mean over the 5 horizons of endpoint speed MAE of L <= Persistence",
+    "B3_hovering": "on hover origins, 60 s distance MAE of L <= 1.10 x Persistence (not evaluable if fewer than 5 flights have hover origins)",
+    "B4_compute": "batch-1 CPU latency p95 <= 50 ms per UAV",
+    "B5_availability": "a prediction for 100% of joint-task origins (no added abstention)",
+    "B6_vs_simple": "60 s distance MAE of L at most 0.95 x S*, with the paired 95% CI upper bound < 0",
+    "direction_decision": "PASS if L meets B1-B6. PARTIAL if L fails some criterion but L or S* meets B1-B5 against Persistence; the downstream speed method is then S* if it meets B1-B5, otherwise L. FAIL if neither meets B1-B3; downstream then keeps Persistence (the V4 assumption).",
+    "overall": "PASS if both directions PASS; FAIL if both FAIL; otherwise PARTIAL",
+    "rationale": "10% is a practically relevant reduction of the primary distance error, larger than the 3-seed spread typical of EXP24. 5% versus the best simple method is required because a learned model must earn its added cost. Hover protection guards against invented motion during hover."
+  },
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "decision": "PASS",
+      "learned_candidate": "LSTM_D_ensemble",
+      "best_simple": "MA30",
+      "learned": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true,
+        "B5": true,
+        "distance60_mae": 20.1102290793163,
+        "persistence_distance60_mae": 69.44695237787758,
+        "relative_to_persistence": -0.7104231591057919,
+        "bootstrap_vs_persistence": {
+          "n_flights": 41,
+          "difference": -49.33672335089707,
+          "ci95_low": -61.37608277012662,
+          "ci95_high": -38.041729971548406,
+          "relative": -0.7104231553384079,
+          "reference_mean": 69.44695281982422
+        },
+        "mean_speed_mae": 0.8869824002428753,
+        "persistence_mean_speed_mae": 1.2755873435517637,
+        "hover": {
+          "model": 104.49466930116925,
+          "persistence": 172.82944200720107,
+          "flights": 28
+        },
+        "latency_p95_ms": 9.84405018389225,
+        "B6": true,
+        "bootstrap_vs_simple": {
+          "n_flights": 41,
+          "difference": -5.9584835011784625,
+          "ci95_low": -7.523003019428835,
+          "ci95_high": -4.58404975976886,
+          "relative": -0.2285684035152743,
+          "reference_mean": 26.068710327148438
+        }
+      },
+      "simple": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true,
+        "B5": true,
+        "distance60_mae": 26.068712580494765,
+        "persistence_distance60_mae": 69.44695237787758,
+        "relative_to_persistence": -0.624624095256929,
+        "bootstrap_vs_persistence": {
+          "n_flights": 41,
+          "difference": -43.3782400154486,
+          "ci95_low": -54.891898133405824,
+          "ci95_high": -32.80227412886741,
+          "relative": -0.6246240944219789,
+          "reference_mean": 69.44695281982422
+        },
+        "mean_speed_mae": 1.2156238550093117,
+        "persistence_mean_speed_mae": 1.2755873435517637,
+        "hover": {
+          "model": 131.7452904667173,
+          "persistence": 172.82944200720107,
+          "flights": 28
+        },
+        "latency_p95_ms": 0.006724992999806998
+      },
+      "downstream_speed_method": "LSTM_D_ensemble"
+    },
+    "M100D_to_AMOVFLY": {
+      "decision": "PASS",
+      "learned_candidate": "StandardTCN_D_ensemble",
+      "best_simple": "SelectedMA",
+      "learned": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true,
+        "B5": true,
+        "distance60_mae": 42.34146478441026,
+        "persistence_distance60_mae": 191.71149939077873,
+        "relative_to_persistence": -0.7791396712301397,
+        "bootstrap_vs_persistence": {
+          "n_flights": 27,
+          "difference": -149.3700336880154,
+          "ci95_low": -187.62543137515033,
+          "ci95_high": -107.6665841738383,
+          "relative": -0.7791397175436889,
+          "reference_mean": 191.71148681640625
+        },
+        "mean_speed_mae": 1.2586425067925895,
+        "persistence_mean_speed_mae": 3.0366627306022025,
+        "hover": {
+          "model": 58.080960646919586,
+          "persistence": 229.6993461277174,
+          "flights": 23
+        },
+        "latency_p95_ms": 28.13827499630861,
+        "B6": true,
+        "bootstrap_vs_simple": {
+          "n_flights": 27,
+          "difference": -123.27940990306713,
+          "ci95_low": -155.76409268909032,
+          "ci95_high": -94.19828638853852,
+          "relative": -0.7443470280351726,
+          "reference_mean": 165.62088012695312
+        }
+      },
+      "simple": {
+        "B1": true,
+        "B2": false,
+        "B3": true,
+        "B4": true,
+        "B5": true,
+        "distance60_mae": 165.6208743342647,
+        "persistence_distance60_mae": 191.71149939077873,
+        "relative_to_persistence": -0.13609316676060057,
+        "bootstrap_vs_persistence": {
+          "n_flights": 27,
+          "difference": -26.090625056514032,
+          "ci95_low": -45.796438997763175,
+          "ci95_high": -8.370791142075152,
+          "relative": -0.13609317568696283,
+          "reference_mean": 191.71148681640625
+        },
+        "mean_speed_mae": 3.2592765302569773,
+        "persistence_mean_speed_mae": 3.0366627306022025,
+        "hover": {
+          "model": 245.83732505466628,
+          "persistence": 229.6993461277174,
+          "flights": 23
+        },
+        "latency_p95_ms": 0.020839984063059088
+      },
+      "downstream_speed_method": "StandardTCN_D_ensemble"
+    }
+  },
+  "overall": "PASS"
+}

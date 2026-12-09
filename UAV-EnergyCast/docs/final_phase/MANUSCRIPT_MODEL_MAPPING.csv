@@ -1,0 +1,46 @@
+internal_label,manuscript_name,kind,evidence
+V4 pipeline: EXP19_frozen power + observed v(t),Power-CS (power forecasting with constant speed),range method,results/EXP55_trajectory_range/gate_E.json
+EXP19_frozen,frozen power ensemble of the earlier stage (inside Power-CS),power model,results/EXP55_trajectory_range/gate_E.json
+EXP24_StandardTCN,Earlier-stage TCN (3 channels),power model,results/EXP65_independent_validation/kios2024_horizon_metrics.csv
+Persistence / Observed,Persistence / constant observed speed,baseline,results/EXP52_speed_forecasting/gate_B.json
+SelectedMA_power / SelectedMA_speed,Source-selected moving average (MA),baseline,configs/final/EXP70_residual_forecasting.json
+D_power_only (D),Power-TCN,neural forecaster,results/EXP53_joint_energy_motion/fits_all.csv
+E_speed_only (E),Speed-TCN,neural forecaster,results/EXP53_joint_energy_motion/fits_all.csv
+D + E (policy Independent),Independent TCNs,forecaster pair,results/EXP53_joint_energy_motion/fits_all.csv
+L (LSTM_D_ensemble / StandardTCN_D_ensemble),"Source-selected speed model (LSTM trained on AMOVFLY, TCN trained on M100D)",neural forecaster,results/EXP52_speed_forecasting/gate_B.json
+V5_method (D + L),Independent energy-motion method,range method,results/EXP55_trajectory_range/gate_E.json
+F_joint_pointwise (F),CEM-Pointwise,shared model,results/EXP53_joint_energy_motion/fits_all.csv
+G_joint_integrated (G),CEM-Integrated,shared model,results/EXP53_joint_energy_motion/fits_all.csv
+J (= G in both directions),CEM-Net,shared model,results/EXP53_joint_energy_motion/gates_C_D.json
+H_power_member + H_speed_member (H),Parameter-Matched Independent Models,control,results/EXP53_joint_energy_motion/fits_all.csv
+G_no_energy_loss / G_no_distance_loss,CEM-NoEnergyLoss / CEM-NoDistanceLoss (lambda_v also reset to 1),ablation,results/EXP53_joint_energy_motion/fits_all.csv
+G_capacity_matched,Capacity-Matched CEM,ablation,results/EXP53_joint_energy_motion/fits_all.csv
+D_without_motion_input / E_without_power_input,Power-TCN-NoMotion / Speed-TCN-NoPower,ablation,results/EXP53_joint_energy_motion/fits_all.csv
+ACEM_G,ACEM-Net,adaptive model,results/EXP61_adaptive_energy_motion/gates_B_C_D.json
+ACEM_noR,ACEM-NoRegime,control,results/EXP61_adaptive_energy_motion/gates_B_C_D.json
+Fixed_fusion / Partial_sharing,Fixed-Fusion / Partial-Sharing,control,results/EXP61_adaptive_energy_motion/gates_B_C_D.json
+R1_regime_conditioned / R2_regime_balanced,Regime-Conditioned TCN / Regime-Balanced TCN,regime model,results/EXP61_adaptive_energy_motion/gates_B_C_D.json
+V6_range_method (A1_global),ACEM-Net range method,range method,results/EXP63_adaptive_range/gate_F.json
+A3_fixed_mixture / A4_regime_rule,"fixed mixture / per-regime rule (adaptive range policies, not advanced)",range policy,results/EXP63_adaptive_range/gate_F.json
+EXP70 RES_local,Residual TCN,residual forecaster,configs/final/EXP70_residual_forecasting.json
+EXP70 RES_fixed,"Residual TCN, fixed scale",residual variant,configs/final/EXP70_residual_forecasting.json
+EXP70 DIRECT_global,Direct TCN,residual control,configs/final/EXP70_residual_forecasting.json
+EXP70 RES_local_pointwise,"Residual TCN, pointwise loss",residual ablation,configs/final/EXP70_residual_forecasting.json
+EXP70 RIDGE,Ridge residual,residual control,configs/final/EXP70_residual_forecasting.json
+EXP71 T10/T30/T60/T90,Residual TCN with 10/30/60/90-s history,history-length variant,configs/final/EXP71_temporal_context.json
+EXP72 POOL_RES_local / POOL_RES_local_balanced / POOL_DIRECT_global,"Pooled Residual TCN / Pooled Residual TCN, domain-balanced / Pooled Direct TCN",pooled model,configs/final/EXP72_multi_domain.json
+EXP73 online correction,Online bias correction,online adaptation,configs/final/EXP73_online_adaptation.json
+Task A / B / C / D,Fixed-horizon energy and distance / Truncated energy-threshold time / Truncated energy-threshold distance / Extrapolated range,task,results/EXP55_trajectory_range/gate_E.json
+EXP74 local budget,Local energy-budget distance,task,configs/final/EXP74_local_budget_range.json
+M1 / M2,Energy-to-range interval (constant speed / forecast speed),interval,results/EXP64_joint_uncertainty/gate_G.json
+M3 / M4,Direct absolute / scaled conformal interval,interval,results/EXP64_joint_uncertainty/gate_G.json
+M5 / M6,Joint residual scenarios / Conformalized joint scenarios,interval,results/EXP64_joint_uncertainty/gate_G.json
+L1 / L2,Direct one-sided lower bound / Conformalized scenario lower bound,interval,results/EXP64_joint_uncertainty/gate_G.json
+CurrentPower_ConstantSpeed,current power with constant speed,mission policy,results/EXP75_mission_audit/violation_estimators.csv
+V4_frozen,Power-CS policy,mission policy,results/EXP75_mission_audit/violation_estimators.csv
+MovingAverage,moving-average policy,mission policy,results/EXP75_mission_audit/violation_estimators.csv
+Independent,Independent TCNs policy,mission policy,results/EXP75_mission_audit/violation_estimators.csv
+V5_method,Independent energy-motion policy,mission policy,results/EXP75_mission_audit/violation_estimators.csv
+Joint_CEM_Net,CEM-Net policy,mission policy,results/EXP75_mission_audit/violation_estimators.csv
+V6_adaptive / V6_forecasting,ACEM-Net policy (identical decisions),mission policy,results/EXP75_mission_audit/paired_difference_reconciliation.json
+Random / Nearest / HighestBattery,energy-blind context baselines,mission policy,results/EXP75_mission_audit/violation_estimators.csv

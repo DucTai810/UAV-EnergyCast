@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-12-05T04:24:40+00:00",
+  "rule": "PASS if the literature audit identifies a specific methodological distinction and the experiment isolating it passes its gate (V6-B or V6-D PASS); PARTIAL if the supported contributions are empirical (evaluated combinations, measured diagnostics, negative results, protocols) without a validated new method; FAIL if no finding beyond V5 is supported.",
+  "methodological_distinction_in_audit": false,
+  "findings": [
+    {
+      "id": "F1",
+      "kind": "empirical, within-domain",
+      "gate": "V6-B (one direction)",
+      "statement": "trained on M100D, ACEM-Net lowered the source-validation 60-s distance error of the matched speed-only encoder",
+      "evidence": "ratio 0.850, difference CI [-11.59, -1.86] m, 27 flights"
+    },
+    {
+      "id": "F2",
+      "kind": "empirical",
+      "gate": "V6-C",
+      "statement": "the adaptive model kept 60-s energy accuracy within the frozen limits",
+      "evidence": "gates_B_C_D.json C1/C2 ratios"
+    },
+    {
+      "id": "F3",
+      "kind": "empirical, within-domain",
+      "gate": "V6-D (one direction)",
+      "statement": "trained on M100D, regime-conditioned gates lowered the distance error relative to unconditioned gates",
+      "evidence": "ratio 0.807, CI [-13.13, -5.17] m"
+    },
+    {
+      "id": "F4",
+      "kind": "empirical, negative",
+      "gate": "V6-F, V6-G, V6-H, V6-I",
+      "statement": "adaptive range, joint range intervals, an untouched independent dataset and mission decisions did not support the method",
+      "evidence": "V6-F FAIL, V6-G FAIL, V6-H FAIL, V6-I FAIL"
+    }
+  ],
+  "V6_L": "PARTIAL",
+  "note": "the untouched KIOS 2024 evaluation (V6-H) is a finding beyond V5 even though it is negative"
+}

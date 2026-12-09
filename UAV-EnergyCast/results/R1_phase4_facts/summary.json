@@ -1,0 +1,32 @@
+{
+ "created_utc": "2026-12-08T13:58:45+00:00",
+ "script": "scripts/r1/r1_24_phase4_facts.py",
+ "facts": 83,
+ "checks": {
+  "C1 AMOVFLY: the recorded speed removes most of the MA error (share > 0.5)": true,
+  "C1 AMOVFLY: Speed-TCN recovers part of the removable error (0 < share < 1)": true,
+  "C1 AMOVFLY: Power-TCN power alone changes the MA error by less than 5 %": true,
+  "C1 AMOVFLY: H5/H6 stored value equals the matrix cells": true,
+  "C1 M100D: the recorded speed removes most of the MA error (share > 0.5)": true,
+  "C1 M100D: Speed-TCN recovers part of the removable error (0 < share < 1)": true,
+  "C1 M100D: Power-TCN power alone changes the MA error by less than 5 %": true,
+  "C1 M100D: H5/H6 stored value equals the matrix cells": true,
+  "C1: speed dominates every row and column at every allowance and split (stored shares.csv)": true,
+  "C2: trained on AMOVFLY, every neural power model's 60-s energy MAE ratio to the MA on the M100D test flights has its interval below 1, PatchTST's paired interval below 0": true,
+  "C2: the Power-CS power ensemble (not a neural model) is also below the MA there": true,
+  "C2: the simple kinematic regression (constant or Speed-TCN speed) is above the MA there": true,
+  "C2: trained on M100D, every neural speed model is above the MA for path length on the AMOVFLY test flights (PatchTST included)": true,
+  "C2: trained on M100D, every neural power model except ACEM-Net is above the MA for energy on the AMOVFLY test flights; ACEM-Net's interval includes 1; PatchTST is above": true,
+  "C2: trained on M100D, the Direct TCN has the lowest source-test ratio and the highest other-dataset ratio (power_w)": true,
+  "C2: trained on M100D, the Direct TCN has the lowest source-test ratio and the highest other-dataset ratio (hspeed_mps)": true,
+  "C2: all eight fold comparisons with constant speed survive Holm (family F2)": true,
+  "C2: against the fold MA, Speed-TCN is lower in four folds, higher in two (FAFS, FAVS), inconclusive in two": true,
+  "C3: in the AMOVFLY setting no policy has a violation-rate interval below the MA policy's": true,
+  "C3: refusing every plan beyond 60 s cuts completion from 0.711 to 0.321 (AMOVFLY)": true,
+  "C3: in the M100D setting exactly two policies have intervals below the MA policy's: the risk-aware MA and the validated-horizon variant, both with no violation": true,
+  "C3: the M100D validated-horizon variant completed more requests than the MA policy": true,
+  "Answer 9: trained on AMOVFLY, PatchTST's 60-s path-length error on the M100D test flights is below Speed-TCN's (interval below zero)": true
+ },
+ "all_checks_hold": true,
+ "note": "Stored results only; no model fitted. C1 shares are ratios of macro-flight MAE (post hoc, descriptive)."
+}

@@ -1,0 +1,55 @@
+{
+  "source": "development flights (train, validation, calibration splits); test flights never read",
+  "datasets": {
+    "AMOVFLY": {
+      "development_flights": 230,
+      "flights_with_window": 230,
+      "first_window_q50_s": 30.0,
+      "first_window_q90_s": 30.0,
+      "warm_up_W_s": 30,
+      "length_median_s": 597.0,
+      "length_q25_s": 562.0,
+      "length_q10_s": 538.9,
+      "launch_spread_S_s": 597,
+      "request_window_s": [
+        30,
+        1129
+      ],
+      "v_ref_mps": 3.330113826969857,
+      "mean_power_median_w": 225.13087847868786,
+      "e_ref_wh": 37.33420401438241,
+      "allowance_wh": {
+        "0.35": 13.066971405033842,
+        "0.6": 22.400522408629445,
+        "1.0": 37.33420401438241
+      }
+    },
+    "M100D": {
+      "development_flights": 152,
+      "flights_with_window": 152,
+      "first_window_q50_s": 44.0,
+      "first_window_q90_s": 45.0,
+      "warm_up_W_s": 50,
+      "length_median_s": 184.0,
+      "length_q25_s": 162.0,
+      "length_q10_s": 140.0,
+      "launch_spread_S_s": 184,
+      "request_window_s": [
+        50,
+        316
+      ],
+      "v_ref_mps": 2.472553593555168,
+      "mean_power_median_w": 454.86650156963196,
+      "e_ref_wh": 23.248732302447856,
+      "allowance_wh": {
+        "0.35": 8.137056305856749,
+        "0.6": 13.949239381468713,
+        "1.0": 23.248732302447856
+      }
+    }
+  },
+  "expected_busy_s": 115.61398511346839,
+  "utilisation_rho": 0.5,
+  "created_utc": "2026-12-05T10:20:04+00:00",
+  "design_sha256": "24ebe832e35abe5cbcef2ceec425a3b34219aff9b6f85f4ecbae761e1b6ab57a"
+}

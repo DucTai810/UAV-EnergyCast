@@ -1,0 +1,132 @@
+{
+ "created_utc": "2026-12-08T07:06:57+00:00",
+ "config": "UAV-EnergyCast/configs/r1/R1_headline_family.json",
+ "config_sha256": "b4633459be18420d6f7f6665c0aeee103087741e65fe826f6fe6bf6388e7a380",
+ "permutations": 20000,
+ "seed": 20261208,
+ "alpha": 0.05,
+ "checks": 75,
+ "all_checks_equal": true,
+ "F1": {
+  "H1": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.0004999750012499375,
+   "survives": true
+  },
+  "H2": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.0004999750012499375,
+   "survives": true
+  },
+  "H3": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.0004999750012499375,
+   "survives": true
+  },
+  "H4": {
+   "p_perm": 0.0006999650017499125,
+   "p_holm": 0.00279986000699965,
+   "survives": true
+  },
+  "H5": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.0004999750012499375,
+   "survives": true
+  },
+  "H6": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.0004999750012499375,
+   "survives": true
+  },
+  "H7": {
+   "p_perm": 0.792210389480526,
+   "p_holm": 0.792210389480526,
+   "survives": false
+  },
+  "H8": {
+   "p_perm": 0.2336383180840958,
+   "p_holm": 0.4672766361681916,
+   "survives": false
+  },
+  "H9": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.0004999750012499375,
+   "survives": true
+  },
+  "H10": {
+   "p_perm": 0.0019499025048747563,
+   "p_holm": 0.0058497075146242685,
+   "survives": true
+  }
+ },
+ "F1_surviving": [
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "H6",
+  "H9",
+  "H10"
+ ],
+ "F2": {
+  "LOUO_UavG": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "survives": true
+  },
+  "LOUO_UavR": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "survives": true
+  },
+  "LOUO_UavY": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "survives": true
+  },
+  "LOSO_FAFS": {
+   "p_perm": 0.01809909504524774,
+   "p_holm": 0.01809909504524774,
+   "survives": true
+  },
+  "LOSO_FAVS": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "survives": true
+  },
+  "LOSO_VAFS": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "survives": true
+  },
+  "LOSO_VAVS": {
+   "p_perm": 4.999750012499375e-05,
+   "p_holm": 0.00039998000099995,
+   "survives": true
+  },
+  "LOSO_Random": {
+   "p_perm": 0.0023998800059997,
+   "p_holm": 0.0047997600119994,
+   "survives": true
+  }
+ },
+ "F2_all_eight_intersection_union": true,
+ "F2_all_eight_holm": true,
+ "duplicate_flight": "UavR_P0A30VarS8_1",
+ "without_duplicate_max_abs_relative_change_of_difference": 0.10253008342927394,
+ "without_duplicate_sign_or_raw_0p05_changes": [],
+ "inputs": {
+  "UAV-EnergyCast/results/EXP52_speed_forecasting/paired_flight_bootstrap.csv": "3bdc3cd7fa8517456142d4766864aa5dbc9b4a234b21f2bb497c7db23cddd3cb",
+  "UAV-EnergyCast/results/EXP52_speed_forecasting/gate_B.json": "0e82c900744085526e93d51cae7f26cd91b2252dc483b1d99644cf36083f65f6",
+  "UAV-EnergyCast/results/final_phase/all_horizon_results.csv": "a3d26a8001c8e902d2e12b1503449a9461576649f41acd3915f3a5f2d1ff338d",
+  "UAV-EnergyCast/results/final_phase/all_horizon_paired_vs_ma.csv": "d803568473fb502734b4c5bf83592fe66b8bdb8362e9c32ba7b3d2afea483740",
+  "UAV-EnergyCast/results/EXP74_local_budget_range/budgets_lock.json": "5e54f189bc88e9c427270d875160c07073a7ee393d37190ac088995a53ecfd78",
+  "UAV-EnergyCast/results/EXP74_local_budget_range/local_budget_metrics.csv": "49a9eabbe2856235ef8536ca3c1843507d348c01523253d68704dcce08feecf3",
+  "UAV-EnergyCast/results/EXP74_local_budget_range/paired_primary_budget.csv": "b5cc811b3accfc47bea5bb9c93db44f09a162f14b05c8113785c96e13a6a64a9",
+  "UAV-EnergyCast/results/EXP82_mission_completion_risk/violation_differences.csv": "6606013b242b3203fd11aca9362d75f5bef8c8f32ddb5cbe5a5968a5cf4661d0",
+  "UAV-EnergyCast/results/EXP82_mission_completion_risk/raw_exp82/missions.csv.gz": "aa25988af29340dda15030bbf4c745c5f49ff4a6df60f9ac3e3e3ea7493bf67d",
+  "UAV-EnergyCast/results/EXP57_generalization/fold_flight_metrics.csv.gz": "e7fb08e2b807575cc2701313281115f515e2d8bd5180b6c6c243e445ba2ebbd7",
+  "UAV-EnergyCast/results/EXP87_refocus_fold_matrix/fold_comparisons_60s.csv": "df1f46465ace7b4b477b07c435d30dd33361b228e57d13d47300dabbe702499c"
+ }
+}

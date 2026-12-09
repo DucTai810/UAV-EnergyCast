@@ -1,0 +1,89 @@
+model,family,feature_set,kind,seed,parameters,latency,option,members,direction
+Persistence,Persistence,speed history,statistical,,0.0,"{""p50_ms"": 0.00589998671784997, ""p95_ms"": 0.006399990525096655, ""max_ms"": 0.011499971151351929}",,,AMOVFLY_to_M100D
+MA30,MA30,speed history,statistical,,0.0,"{""p50_ms"": 0.005500041879713535, ""p95_ms"": 0.006724992999806998, ""max_ms"": 0.04409998655319214}",,,AMOVFLY_to_M100D
+SelectedMA,SelectedMA,speed history,statistical,,0.0,"{""p50_ms"": 0.005600013537332416, ""p95_ms"": 0.00890000956133008, ""max_ms"": 0.05000003147870302}",,,AMOVFLY_to_M100D
+ConstantAcceleration,ConstantAcceleration,speed history,statistical,,0.0,"{""p50_ms"": 0.003200024366378784, ""p95_ms"": 0.0058050412917509675, ""max_ms"": 0.006700051017105579}",,,AMOVFLY_to_M100D
+Ridge_A_seed42,Ridge,A,tabular,42,1800.0,"{""p50_ms"": 0.26614998932927847, ""p95_ms"": 0.3798550285864621, ""max_ms"": 0.5859999801032245}","{""alpha"": 10.0}",,AMOVFLY_to_M100D
+Ridge_B_seed42,Ridge,B,tabular,42,3600.0,"{""p50_ms"": 0.2358000201638788, ""p95_ms"": 0.33656000159680843, ""max_ms"": 0.44789997627958655}","{""alpha"": 10.0}",,AMOVFLY_to_M100D
+Ridge_C_seed42,Ridge,C,tabular,42,5400.0,"{""p50_ms"": 0.13294999371282756, ""p95_ms"": 0.3454000107012689, ""max_ms"": 0.9648000122979283}","{""alpha"": 1000.0}",,AMOVFLY_to_M100D
+Ridge_D_seed42,Ridge,D,tabular,42,9000.0,"{""p50_ms"": 0.281700020423159, ""p95_ms"": 0.4588949959725141, ""max_ms"": 0.7272000075317919}","{""alpha"": 1000.0}",,AMOVFLY_to_M100D
+Ridge_B_ensemble,Ridge,B,ensemble,42,,,"{""alpha"": 10.0}","[""Ridge_B_seed42""]",AMOVFLY_to_M100D
+XGBoost_A_seed42,XGBoost,A,tabular,42,,"{""p50_ms"": 1.3273500080686063, ""p95_ms"": 2.8709449688903983, ""max_ms"": 3.320900024846196}","{""max_depth"": 6}",,AMOVFLY_to_M100D
+XGBoost_B_seed42,XGBoost,B,tabular,42,,"{""p50_ms"": 1.4271500112954527, ""p95_ms"": 6.229129963321607, ""max_ms"": 22.717999992892146}","{""max_depth"": 6}",,AMOVFLY_to_M100D
+XGBoost_C_seed42,XGBoost,C,tabular,42,,"{""p50_ms"": 1.6065499803517014, ""p95_ms"": 2.3380499886116013, ""max_ms"": 3.645499993581325}","{""max_depth"": 6}",,AMOVFLY_to_M100D
+XGBoost_D_seed42,XGBoost,D,tabular,42,,"{""p50_ms"": 1.2785500148311257, ""p95_ms"": 1.894510013516992, ""max_ms"": 3.648500016424805}","{""max_depth"": 6}",,AMOVFLY_to_M100D
+XGBoost_C_seed43,XGBoost,C,tabular,43,,"{""p50_ms"": 1.2620000052265823, ""p95_ms"": 2.059765008743852, ""max_ms"": 3.189600014593452}","{""max_depth"": 6}",,AMOVFLY_to_M100D
+XGBoost_C_seed44,XGBoost,C,tabular,44,,"{""p50_ms"": 1.0415000142529607, ""p95_ms"": 3.0810850264970204, ""max_ms"": 4.66270005563274}","{""max_depth"": 6}",,AMOVFLY_to_M100D
+XGBoost_C_ensemble,XGBoost,C,ensemble,42+43+44,,,"{""max_depth"": 6}","[""XGBoost_C_seed42"", ""XGBoost_C_seed43"", ""XGBoost_C_seed44""]",AMOVFLY_to_M100D
+DLinear_A_seed42,DLinear,A,neural,42,3721.0,"{""p50_ms"": 0.8753000001888722, ""p95_ms"": 1.3023750187130645, ""max_ms"": 1.5181999769993126}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+DLinear_B_seed42,DLinear,B,neural,42,3722.0,"{""p50_ms"": 0.9641500073485076, ""p95_ms"": 1.3267950271256268, ""max_ms"": 2.0326999947428703}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+DLinear_C_seed42,DLinear,C,neural,42,3723.0,"{""p50_ms"": 0.9675000328570604, ""p95_ms"": 1.2416450335877012, ""max_ms"": 1.8063000170513988}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+DLinear_D_seed42,DLinear,D,neural,42,3725.0,"{""p50_ms"": 0.9506000205874443, ""p95_ms"": 1.285749999806285, ""max_ms"": 1.883000019006431}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+DLinear_D_seed43,DLinear,D,neural,43,3725.0,"{""p50_ms"": 0.8818999922368675, ""p95_ms"": 1.0975149722071365, ""max_ms"": 5.858499964233488}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+DLinear_D_seed44,DLinear,D,neural,44,3725.0,"{""p50_ms"": 0.953750015469268, ""p95_ms"": 1.3606349733890963, ""max_ms"": 1.9992999732494354}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+DLinear_D_ensemble,DLinear,D,ensemble,42+43+44,,,"{""learning_rate"": 0.001}","[""DLinear_D_seed42"", ""DLinear_D_seed43"", ""DLinear_D_seed44""]",AMOVFLY_to_M100D
+GRU_A_seed42,GRU,A,neural,42,7044.0,"{""p50_ms"": 5.717749998439103, ""p95_ms"": 8.450480029569007, ""max_ms"": 12.34909996856004}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+GRU_B_seed42,GRU,B,neural,42,7116.0,"{""p50_ms"": 5.295999988447875, ""p95_ms"": 5.758220003917813, ""max_ms"": 7.232200005091727}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+GRU_C_seed42,GRU,C,neural,42,7188.0,"{""p50_ms"": 5.496300000231713, ""p95_ms"": 6.0777599981520325, ""max_ms"": 20.7941000116989}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+GRU_D_seed42,GRU,D,neural,42,7332.0,"{""p50_ms"": 5.360649985959753, ""p95_ms"": 5.6842350284568965, ""max_ms"": 5.931699997745454}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+GRU_D_seed43,GRU,D,neural,43,7332.0,"{""p50_ms"": 6.111550028435886, ""p95_ms"": 7.737060089129955, ""max_ms"": 15.017400030046701}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+GRU_D_seed44,GRU,D,neural,44,7332.0,"{""p50_ms"": 8.298550033941865, ""p95_ms"": 13.792699965415522, ""max_ms"": 18.945000017993152}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+GRU_D_ensemble,GRU,D,ensemble,42+43+44,,,"{""learning_rate"": 0.001}","[""GRU_D_seed42"", ""GRU_D_seed43"", ""GRU_D_seed44""]",AMOVFLY_to_M100D
+LSTM_A_seed42,LSTM,A,neural,42,8892.0,"{""p50_ms"": 2.9433000017888844, ""p95_ms"": 4.198130022268742, ""max_ms"": 5.534700001589954}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+LSTM_B_seed42,LSTM,B,neural,42,8988.0,"{""p50_ms"": 2.7480500284582376, ""p95_ms"": 3.889855003217234, ""max_ms"": 5.432500038295984}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+LSTM_C_seed42,LSTM,C,neural,42,9084.0,"{""p50_ms"": 2.714299946092069, ""p95_ms"": 3.8895400299225003, ""max_ms"": 5.047400016337633}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+LSTM_D_seed42,LSTM,D,neural,42,9276.0,"{""p50_ms"": 2.601600019261241, ""p95_ms"": 3.2813500612974167, ""max_ms"": 3.687200020067394}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+LSTM_D_seed43,LSTM,D,neural,43,9276.0,"{""p50_ms"": 2.537849999498576, ""p95_ms"": 3.42894991626963, ""max_ms"": 4.038300015963614}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+LSTM_D_seed44,LSTM,D,neural,44,9276.0,"{""p50_ms"": 2.292049990501255, ""p95_ms"": 2.9064499773085113, ""max_ms"": 7.663099910132587}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+LSTM_D_ensemble,LSTM,D,ensemble,42+43+44,,,"{""learning_rate"": 0.001}","[""LSTM_D_seed42"", ""LSTM_D_seed43"", ""LSTM_D_seed44""]",AMOVFLY_to_M100D
+StandardTCN_A_seed42,StandardTCN,A,neural,42,15756.0,"{""p50_ms"": 7.54815002437681, ""p95_ms"": 9.660820098361, ""max_ms"": 11.45020010881126}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+StandardTCN_B_seed42,StandardTCN,B,neural,42,15780.0,"{""p50_ms"": 7.393250009045005, ""p95_ms"": 9.430779982358215, ""max_ms"": 24.100800044834614}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+StandardTCN_C_seed42,StandardTCN,C,neural,42,15804.0,"{""p50_ms"": 7.348399958573282, ""p95_ms"": 9.211305034114048, ""max_ms"": 10.922699933871627}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+StandardTCN_D_seed42,StandardTCN,D,neural,42,15852.0,"{""p50_ms"": 7.300900004338473, ""p95_ms"": 9.077555028488858, ""max_ms"": 10.00680006109178}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+StandardTCN_C_seed43,StandardTCN,C,neural,43,15804.0,"{""p50_ms"": 8.127650013193488, ""p95_ms"": 13.383574993349612, ""max_ms"": 41.81730002164841}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+StandardTCN_C_seed44,StandardTCN,C,neural,44,15804.0,"{""p50_ms"": 6.402800034265965, ""p95_ms"": 8.62068001879379, ""max_ms"": 31.68110002297908}","{""learning_rate"": 0.001}",,AMOVFLY_to_M100D
+StandardTCN_C_ensemble,StandardTCN,C,ensemble,42+43+44,,,"{""learning_rate"": 0.001}","[""StandardTCN_C_seed42"", ""StandardTCN_C_seed43"", ""StandardTCN_C_seed44""]",AMOVFLY_to_M100D
+Persistence,Persistence,speed history,statistical,,0.0,"{""p50_ms"": 0.01580000389367342, ""p95_ms"": 0.02500001282896844, ""max_ms"": 0.1175999641418457}",,,M100D_to_AMOVFLY
+MA30,MA30,speed history,statistical,,0.0,"{""p50_ms"": 0.01685001188889146, ""p95_ms"": 0.019504976808093488, ""max_ms"": 0.12850004713982344}",,,M100D_to_AMOVFLY
+SelectedMA,SelectedMA,speed history,statistical,,0.0,"{""p50_ms"": 0.017400016076862812, ""p95_ms"": 0.020839984063059088, ""max_ms"": 0.12559996685013175}",,,M100D_to_AMOVFLY
+ConstantAcceleration,ConstantAcceleration,speed history,statistical,,0.0,"{""p50_ms"": 0.016600009985268116, ""p95_ms"": 0.018600025214254856, ""max_ms"": 0.11959997937083244}",,,M100D_to_AMOVFLY
+Ridge_A_seed42,Ridge,A,tabular,42,1800.0,"{""p50_ms"": 0.27424999279901385, ""p95_ms"": 0.36386002902872855, ""max_ms"": 0.5157000268809497}","{""alpha"": 10.0}",,M100D_to_AMOVFLY
+Ridge_B_seed42,Ridge,B,tabular,42,3600.0,"{""p50_ms"": 0.2496499801054597, ""p95_ms"": 0.3637199755758047, ""max_ms"": 1.579499978106469}","{""alpha"": 1000.0}",,M100D_to_AMOVFLY
+Ridge_C_seed42,Ridge,C,tabular,42,5400.0,"{""p50_ms"": 0.2276499872095883, ""p95_ms"": 0.33264502708334476, ""max_ms"": 0.4656999954022467}","{""alpha"": 1000.0}",,M100D_to_AMOVFLY
+Ridge_D_seed42,Ridge,D,tabular,42,9000.0,"{""p50_ms"": 0.2626999921631068, ""p95_ms"": 0.29854000313207507, ""max_ms"": 0.32160000409930944}","{""alpha"": 1000.0}",,M100D_to_AMOVFLY
+Ridge_A_ensemble,Ridge,A,ensemble,42,,,"{""alpha"": 10.0}","[""Ridge_A_seed42""]",M100D_to_AMOVFLY
+XGBoost_A_seed42,XGBoost,A,tabular,42,,"{""p50_ms"": 0.8771999855525792, ""p95_ms"": 1.2821400101529432, ""max_ms"": 1.8430000054650009}","{""max_depth"": 6}",,M100D_to_AMOVFLY
+XGBoost_B_seed42,XGBoost,B,tabular,42,,"{""p50_ms"": 1.3154999760445207, ""p95_ms"": 2.6478249812498684, ""max_ms"": 4.486699996050447}","{""max_depth"": 6}",,M100D_to_AMOVFLY
+XGBoost_C_seed42,XGBoost,C,tabular,42,,"{""p50_ms"": 1.1584000021684915, ""p95_ms"": 1.4901049697073174, ""max_ms"": 2.7587999938987195}","{""max_depth"": 6}",,M100D_to_AMOVFLY
+XGBoost_D_seed42,XGBoost,D,tabular,42,,"{""p50_ms"": 1.2300999951548874, ""p95_ms"": 1.7145750054623932, ""max_ms"": 3.296299953944981}","{""max_depth"": 6}",,M100D_to_AMOVFLY
+XGBoost_D_seed43,XGBoost,D,tabular,43,,"{""p50_ms"": 1.1147999903187156, ""p95_ms"": 2.6110749924555416, ""max_ms"": 4.93230001302436}","{""max_depth"": 6}",,M100D_to_AMOVFLY
+XGBoost_D_seed44,XGBoost,D,tabular,44,,"{""p50_ms"": 1.4794500020798296, ""p95_ms"": 2.9527900449465956, ""max_ms"": 4.880899970885366}","{""max_depth"": 6}",,M100D_to_AMOVFLY
+XGBoost_D_ensemble,XGBoost,D,ensemble,42+43+44,,,"{""max_depth"": 6}","[""XGBoost_D_seed42"", ""XGBoost_D_seed43"", ""XGBoost_D_seed44""]",M100D_to_AMOVFLY
+DLinear_A_seed42,DLinear,A,neural,42,3721.0,"{""p50_ms"": 1.0051499702967703, ""p95_ms"": 1.9450949679594483, ""max_ms"": 2.548099961131811}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+DLinear_B_seed42,DLinear,B,neural,42,3722.0,"{""p50_ms"": 0.9630999702494591, ""p95_ms"": 1.2880650232546031, ""max_ms"": 1.5231000143103302}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+DLinear_C_seed42,DLinear,C,neural,42,3723.0,"{""p50_ms"": 0.8817000198177993, ""p95_ms"": 1.2108899623854086, ""max_ms"": 2.171900006942451}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+DLinear_D_seed42,DLinear,D,neural,42,3725.0,"{""p50_ms"": 0.8859499939717352, ""p95_ms"": 1.1812700249720365, ""max_ms"": 1.5798999811522663}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+DLinear_B_seed43,DLinear,B,neural,43,3722.0,"{""p50_ms"": 0.8008499862626195, ""p95_ms"": 1.261489975149743, ""max_ms"": 1.4669999945908785}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+DLinear_B_seed44,DLinear,B,neural,44,3722.0,"{""p50_ms"": 1.1114499939139932, ""p95_ms"": 1.773784987744875, ""max_ms"": 2.666699991095811}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+DLinear_B_ensemble,DLinear,B,ensemble,42+43+44,,,"{""learning_rate"": 0.001}","[""DLinear_B_seed42"", ""DLinear_B_seed43"", ""DLinear_B_seed44""]",M100D_to_AMOVFLY
+GRU_A_seed42,GRU,A,neural,42,7044.0,"{""p50_ms"": 5.538600002182648, ""p95_ms"": 6.369800012907945, ""max_ms"": 8.896400046069175}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+GRU_B_seed42,GRU,B,neural,42,7116.0,"{""p50_ms"": 5.973649997031316, ""p95_ms"": 6.91893498878926, ""max_ms"": 7.814900018274784}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+GRU_C_seed42,GRU,C,neural,42,7188.0,"{""p50_ms"": 6.024150003213435, ""p95_ms"": 6.666739995125681, ""max_ms"": 7.686200027819723}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+GRU_D_seed42,GRU,D,neural,42,7332.0,"{""p50_ms"": 3.603249992011115, ""p95_ms"": 6.201610012794845, ""max_ms"": 6.967300025280565}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+GRU_D_seed43,GRU,D,neural,43,7332.0,"{""p50_ms"": 5.426099989563227, ""p95_ms"": 5.799535021651536, ""max_ms"": 6.411999987903982}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+GRU_D_seed44,GRU,D,neural,44,7332.0,"{""p50_ms"": 5.82055002450943, ""p95_ms"": 6.772250065114349, ""max_ms"": 7.747999974526465}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+GRU_D_ensemble,GRU,D,ensemble,42+43+44,,,"{""learning_rate"": 0.001}","[""GRU_D_seed42"", ""GRU_D_seed43"", ""GRU_D_seed44""]",M100D_to_AMOVFLY
+LSTM_A_seed42,LSTM,A,neural,42,8892.0,"{""p50_ms"": 2.2361999726854265, ""p95_ms"": 9.816369984764606, ""max_ms"": 67.17289995867759}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+LSTM_B_seed42,LSTM,B,neural,42,8988.0,"{""p50_ms"": 2.057800011243671, ""p95_ms"": 3.0275899975094935, ""max_ms"": 4.330200026743114}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+LSTM_C_seed42,LSTM,C,neural,42,9084.0,"{""p50_ms"": 2.1863499423488975, ""p95_ms"": 3.475020022597164, ""max_ms"": 4.226100048981607}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+LSTM_D_seed42,LSTM,D,neural,42,9276.0,"{""p50_ms"": 1.9024999346584082, ""p95_ms"": 2.5475399452261627, ""max_ms"": 4.274100065231323}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+LSTM_D_seed43,LSTM,D,neural,43,9276.0,"{""p50_ms"": 2.635899989400059, ""p95_ms"": 3.935839998302981, ""max_ms"": 4.619500017724931}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+LSTM_D_seed44,LSTM,D,neural,44,9276.0,"{""p50_ms"": 2.5305000599473715, ""p95_ms"": 4.725205089198425, ""max_ms"": 7.539000012911856}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+LSTM_D_ensemble,LSTM,D,ensemble,42+43+44,,,"{""learning_rate"": 0.001}","[""LSTM_D_seed42"", ""LSTM_D_seed43"", ""LSTM_D_seed44""]",M100D_to_AMOVFLY
+StandardTCN_A_seed42,StandardTCN,A,neural,42,15756.0,"{""p50_ms"": 6.839800043962896, ""p95_ms"": 10.411135014146565, ""max_ms"": 41.23289999552071}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+StandardTCN_B_seed42,StandardTCN,B,neural,42,15780.0,"{""p50_ms"": 6.487949984148145, ""p95_ms"": 9.364464972168207, ""max_ms"": 20.503400010056794}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+StandardTCN_C_seed42,StandardTCN,C,neural,42,15804.0,"{""p50_ms"": 6.901649991050363, ""p95_ms"": 12.088050047168506, ""max_ms"": 18.355100066401064}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+StandardTCN_D_seed42,StandardTCN,D,neural,42,15852.0,"{""p50_ms"": 7.023049984127283, ""p95_ms"": 9.379424998769537, ""max_ms"": 16.53909997548908}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+StandardTCN_D_seed43,StandardTCN,D,neural,43,15852.0,"{""p50_ms"": 7.590599998366088, ""p95_ms"": 18.372054939391088, ""max_ms"": 39.11300003528595}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+StandardTCN_D_seed44,StandardTCN,D,neural,44,15852.0,"{""p50_ms"": 7.371349958702922, ""p95_ms"": 10.66760495887138, ""max_ms"": 12.186800013296306}","{""learning_rate"": 0.001}",,M100D_to_AMOVFLY
+StandardTCN_D_ensemble,StandardTCN,D,ensemble,42+43+44,,,"{""learning_rate"": 0.001}","[""StandardTCN_D_seed42"", ""StandardTCN_D_seed43"", ""StandardTCN_D_seed44""]",M100D_to_AMOVFLY

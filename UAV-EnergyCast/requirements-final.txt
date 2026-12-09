@@ -1,0 +1,3 @@
+# Complete application dependencies; previous requirements remain preserved.
+-r requirements-demo.txt
+websockets==16.0

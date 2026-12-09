@@ -1,0 +1,55 @@
+{
+  "experiment_id": "EXP64_joint_uncertainty",
+  "frozen_before": "any EXP64 interval is computed (committed before the EXP61/62 selection lock and before EXP63 is run)",
+  "hypothesis": "V5 range intervals were either uncalibrated (transformed energy, residual scenarios) or wide (direct calibration). Trajectory-level paired power-speed residual scenarios give an interval shape that adapts to the forecast conditions; a split-conformal adjustment on separate calibration flights restores marginal flight-level coverage. Together they may give calibrated and narrower Task C intervals than direct calibration. This is a changed hypothesis relative to V5 (Task C instead of Task D, additive paired trajectory residuals instead of 60 s ratios, conformal adjustment on held-out calibration flights).",
+  "point_forecast": "per direction, the V6 range method frozen in results/EXP63_adaptive_range/<direction>/policy_frozen.json (power and speed trajectories); V5 controls use the V5 Gate E arm",
+  "calibration_cohort": "source calibration flights only (untouched by every expert and selector); source validation decides Gate V6-G; tests are exposed and exploratory",
+  "units": {
+    "primary": "one anchor per flight: the earliest eligible threshold-task origin at the budget (V4/V5 primary unit)",
+    "secondary": "all eligible windows with flight-blocked weights (V4 A2 rule), sensitivity only",
+    "unit_sensitivity": "200 resamples of one random eligible origin per calibration flight (numpy default_rng(6411)); distribution of the source-validation anchor coverage of the direct absolute interval"
+  },
+  "levels": [0.8, 0.9, 0.95],
+  "feasibility_rule": "a level a is feasible with n calibration units only if ceil((n + 1) a) <= n; otherwise NOT_EVALUABLE (never imputed)",
+  "targets": {
+    "endpoint_power_w": "per-horizon (1/5/10/30/60 s) marginal asymmetric split-conformal on all calibration windows",
+    "endpoint_speed_mps": "as above",
+    "energy_wh": "cumulative energy at each horizon, marginal",
+    "distance_m": "cumulative distance at each horizon, marginal",
+    "simultaneous_bands": "V5 normalised max-over-horizons band per target",
+    "joint_energy_distance_60s": "three regions: (a) product of the two marginal intervals (no dependence assumption claimed), (b) V5 joint max-normalised band over both targets and horizons (all windows), (c) flight-level joint region: one anchor per calibration flight, score max(|r_E|/s_E, |r_D|/s_D) at 60 s, split-conformal",
+    "task_B_time": "direct one-anchor split-conformal on the truncated crossing time, and the joint-scenario interval",
+    "task_C_distance": "primary uncertainty target (10 Wh, 10% reserve)",
+    "task_D_range": "V5 control methods with the V6 point forecast, plus the censoring-aware analysis"
+  },
+  "task_C_methods": {
+    "M1_V4_transformed_observed_speed": "60 s energy marginal 90% interval (calibration windows) mapped by scaling the predicted power trajectory to the bound energies, observed constant speed, Task C recomputed",
+    "M2_V5_transformed_predicted_speed": "as M1 with the predicted speed trajectory",
+    "M3_direct_one_anchor_absolute": "split-conformal on |y - y_hat| over calibration anchors (energycast.direct_range.calibration_record)",
+    "M4_direct_one_anchor_scaled": "split-conformal on |y - y_hat| / max(y_hat, 10 m)",
+    "M5_joint_residual_scenarios": "empirical scenarios: paired 60 s power and speed residual trajectories of calibration windows added to the point trajectories, clipped at 0, Task C per scenario; flight-balanced sample of at most 256 scenario windows (default_rng(6411)); interval = scenario quantiles (alpha/2, 1 - alpha/2). No coverage guarantee claimed.",
+    "M6_conformalized_joint_scenarios": "calibration flights split once (default_rng(6411) permutation) into a scenario library (floor(n/2) flights) and a conformal half; scenarios from the library half as in M5; CQR score s = max(lo - y, y - hi) on the conformal-half anchors; interval [lo - q, hi + q] with q the finite-sample (1 - alpha) quantile, lower bound clipped at 0. Guarantee: marginal coverage >= 1 - alpha for the anchor of a new flight exchangeable with the conformal-half flights; no conditional or all-window guarantee.",
+    "M3b_M4b_all_windows_blocked": "secondary sensitivity"
+  },
+  "one_sided_lower_methods": {
+    "L1_direct_one_sided": "one-sided split-conformal lower bound from calibration anchors (energycast.direct_range one_sided_q, absolute)",
+    "L2_conformalized_scenario_lower": "scenario alpha quantile from the library half, adjusted by the finite-sample (1 - alpha) quantile of (lower - y) on the conformal-half anchors",
+    "reported": "violation frequency, positive lower-bound availability, mean and median lower bound, underestimation severity (mean of y - lower when y >= lower), abstention, acceptance fraction and violations among accepted for required 60 s segment distances of 100, 200 and 400 m. Never described as certified safe distances."
+  },
+  "censoring_aware_task_D": {
+    "estimand": "horizontal path length from the anchor to the full energy-threshold crossing (Task D outcome), censored by the end of the recording",
+    "method": "conformalized survival lower bound in the style of Candes, Lei and Ren (JRSSB 2023) under completely independent censoring: threshold c0 = median recorded path length to recording end among calibration anchors; units with censoring distance >= c0 give the observed outcome min(T, c0); lower bound = min(point - q, c0) with q the finite-sample (1 - alpha) quantile of point - min(T, c0); weights 1",
+    "assumption_status": "completely independent censoring is NOT justified here (recording length and energy profile depend on the same flight); the bound is reported as an analysis next to the restricted uncensored evaluation, never as a guaranteed interval",
+    "verification": "unit test with synthetic data under independent censoring (tests/v6)"
+  },
+  "regime_calibration": "regime-conditioned calibration only if every regime has >= 9 calibration anchor flights (the 90% feasibility minimum); otherwise pooled calibration and the regime counts are reported",
+  "gate_V6_G": {
+    "rule": "configs/v6/V6_gates.json V6_G_joint_uncertainty",
+    "two_sided_candidates": ["M3_direct_one_anchor_absolute", "M4_direct_one_anchor_scaled", "M6_conformalized_joint_scenarios"],
+    "one_sided_candidates": ["L1_direct_one_sided", "L2_conformalized_scenario_lower"],
+    "pass_per_direction": "two-sided: at least one candidate meets all two-sided criteria on the source-validation anchors at 10 Wh / 90%; among passing ones the lowest interval score is selected. One-sided: at least one candidate meets all one-sided criteria; among passing ones the highest median lower bound is selected",
+    "availability": "finite-interval availability = finite intervals / scored validation anchors; abstention = anchors without a finite point forecast or bound",
+    "evaluable": "a direction is evaluable if the 90% level is feasible with its calibration anchors and >= 5 validation anchors are scored"
+  },
+  "bootstrap": {"replicates": 2000, "seed": 6411}
+}

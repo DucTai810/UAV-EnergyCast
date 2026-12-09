@@ -1,0 +1,124 @@
+{
+ "created_utc": "2026-12-05T16:54:02+00:00",
+ "nature": "editorial re-tabulation of stored fold results; no refit, no rescoring, no new selection",
+ "rules": {
+  "G1_EXP57": "CEM-Net 60-s distance MAE lower than Speed-TCN in >= 6 of 8 folds AND CEM-Net 60-s energy MAE within 1.05 x Power-TCN in >= 6 of 8 (configs/v5/EXP57_generalization.json, gate_G)",
+  "E1_LOUO": "ACEM-Net 60-s distance MAE lower than the fold Speed-TCN in >= 2 of 3 folds, and in no fold higher with paired CI lower bound > 0 (configs/v6/V6_gates.json, V6_E_generalization)",
+  "E2_LOSO": "the same in >= 3 of 5 folds, and in no fold higher with CI lower bound > 0"
+ },
+ "selection_limitation": "CEM-Net's structure and loss weights, the source-selected speed family and ACEM-Net's structure were selected on the original AMOVFLY validation flights, some of which are test flights of a fold; learning rates, moving-average windows and loss scales were chosen or computed per fold on the fold's own training and validation flights (scripts/v5/exp57_fit.py: source_statistics on fold train windows)",
+ "exposure": "exposed: fold-test flights were scored in EXP57 before EXP62; descriptive, not independent confirmation; scope: three UAVs and five scenarios of AMOVFLY",
+ "checks": [
+  {
+   "check": "test flights over the folds of each protocol",
+   "value": "LOUO 271, LOSO 271",
+   "expected": "equal (each flight held out once)",
+   "ok": true,
+   "source": "fold_info.json"
+  },
+  {
+   "check": "Speed-TCN minus constant speed, 60-s path length: folds with 95% CI below zero",
+   "value": 8,
+   "expected": 8,
+   "ok": true,
+   "source": "results/EXP57_generalization/fold_paired_flight_bootstrap.csv"
+  },
+  {
+   "check": "Source-selected speed model minus constant speed: folds with CI below zero",
+   "value": 8,
+   "expected": 8,
+   "ok": true,
+   "source": "results/EXP57_generalization/fold_paired_flight_bootstrap.csv"
+  },
+  {
+   "check": "CEM-Net lower 60-s path-length error than Speed-TCN (folds)",
+   "value": 6,
+   "expected": 6,
+   "ok": true,
+   "source": "results/EXP57_generalization/gate_G.json"
+  },
+  {
+   "check": "CEM-Net 60-s energy error within 1.05 x Power-TCN (folds)",
+   "value": 5,
+   "expected": 5,
+   "ok": true,
+   "source": "results/EXP57_generalization/gate_G.json"
+  },
+  {
+   "check": "fold rule G1 recomputed (at least 6 of 8 for both)",
+   "value": false,
+   "expected": false,
+   "ok": true,
+   "source": "results/EXP57_generalization/gate_G.json"
+  },
+  {
+   "check": "CEM-Net / Speed-TCN path-length ratio: min, median, max",
+   "value": "0.849, 0.989, 1.058",
+   "expected": "0.85, 0.99, 1.06 (rounded)",
+   "ok": true,
+   "source": "results/EXP57_generalization/fold_paired_flight_bootstrap.csv"
+  },
+  {
+   "check": "ACEM-Net LOUO rule recomputed (lower in >= 2 of 3, none higher with CI above zero)",
+   "value": "lower in 2; higher with CI above zero: ['LOUO_UavR']; pass False",
+   "expected": "stored: pass False",
+   "ok": true,
+   "source": "results/EXP62_regime_aware_forecasting/gate_E.json"
+  },
+  {
+   "check": "ACEM-Net LOSO rule recomputed (lower in >= 3 of 5, none higher with CI above zero)",
+   "value": "lower in 3; higher with CI above zero: none; pass True",
+   "expected": "stored: pass True",
+   "ok": true,
+   "source": "results/EXP62_regime_aware_forecasting/gate_E.json"
+  },
+  {
+   "check": "ACEM-Net / Speed-TCN path-length ratio range",
+   "value": "0.876-1.108",
+   "expected": "0.876-1.108",
+   "ok": true,
+   "source": "results/EXP62_regime_aware_forecasting/folds/fold_comparisons.csv"
+  },
+  {
+   "check": "ACEM-Net minus Speed-TCN: folds with CI below / above zero",
+   "value": "4 / 1",
+   "expected": "4 / 1",
+   "ok": true,
+   "source": "results/EXP62_regime_aware_forecasting/folds/fold_comparisons.csv"
+  },
+  {
+   "check": "folds in which the source-selected MA is significantly better than ACEM-Net (CI above zero)",
+   "value": 0,
+   "expected": 0,
+   "ok": true,
+   "source": "results/EXP62_regime_aware_forecasting/folds/fold_comparisons.csv"
+  },
+  {
+   "check": "ACEM-Net / Power-TCN 60-s energy ratio range",
+   "value": "0.790-1.384",
+   "expected": "0.790-1.384",
+   "ok": true,
+   "source": "results/EXP62_regime_aware_forecasting/folds/fold_comparisons.csv"
+  },
+  {
+   "check": "Power-TCN minus source-selected MA, 60-s energy: folds with CI below / above zero",
+   "value": "5 / 0",
+   "expected": "reported as found",
+   "ok": true,
+   "source": "results/EXP57_generalization/fold_paired_flight_bootstrap.csv"
+  },
+  {
+   "check": "EXP62 Speed-TCN reference equals the EXP57 fold Speed-TCN (same flights and model)",
+   "value": true,
+   "expected": true,
+   "ok": true,
+   "source": "fold_comparisons.csv vs fold_paired_flight_bootstrap.csv"
+  }
+ ],
+ "all_ok": true,
+ "outputs": [
+  "results/EXP87_refocus_fold_matrix/fold_counts.csv",
+  "results/EXP87_refocus_fold_matrix/fold_comparisons_60s.csv",
+  "results/EXP87_refocus_fold_matrix/fold_metrics_all_horizons.csv"
+ ]
+}

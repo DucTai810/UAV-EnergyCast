@@ -1,0 +1,4 @@
+L,target,tag,seed,lr,score,parameters,selected_update,completed_updates,stop_reason,training_seconds,training_windows,checkpoint_sha256
+30,power_w,T30_P_lr0.0003_seed42,42,0.0003,0.6291598190495624,19404,1280,1600,maximum_updates,321.3894289000018,1436,de5fc61fea4742bb13bd60bd1c28faf734e8f786449d0cde04d0e1716389978f
+30,power_w,T30_P_lr0.0003_seed43,43,0.0003,0.6361536513697003,19404,1040,1520,source_validation_plateau,254.8833975000016,1436,f644c71a65a20e199f0ad4b3ad72ce859349df84a271cd0e139be9f10b2fea2c
+30,power_w,T30_P_lr0.0003_seed44,44,0.0003,0.6286904147274751,19404,1040,1520,source_validation_plateau,185.842656599998,1436,c690cbf31b6687f4d4fd21cf8ee98d53b9269dadfb9c12229f325caa92c742eb

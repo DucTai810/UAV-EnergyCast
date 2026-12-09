@@ -1,0 +1,26 @@
+{
+ "status": "CHECK_ONLY_NO_FIT",
+ "verdict": "not directly comparable",
+ "matches": {
+  "code_public": true,
+  "split": false,
+  "metric": false,
+  "sampling": false
+ },
+ "reasons": [
+  "split: they split the concatenated rows of their prepared file 80:20 in time order (train.py keeps the last 3778 rows as test) and report three single test flights (177, 197, 277); this article splits by flight and tests 27 flights, and their three test flights are in our training or calibration flights (177: train, 197: train, 277: calibration)",
+  "metric and horizon: they score one-step-ahead power (pred_length = 1, a 60-step input) by MSE, MAE in W and R2 per test flight; this article scores macro-flight MAE of endpoint power and cumulative energy at 1-60 s ahead",
+  "sampling: their data are at a 0.1 s interval (their Table 2); this article uses a 1-s grid, so one step is 0.1 s there and 1 s here",
+  "inputs: their model reads wind speed, altitude, one velocity component, payload and power; this article's models read no wind and no payload",
+  "scaling: their scaler is fitted on all rows, test rows included (train.py), and refitted on the test flight (evaluate.py)"
+ ],
+ "their_test_flights_in_our_split": {
+  "177": "train",
+  "197": "train",
+  "277": "calibration"
+ },
+ "quotations": 18,
+ "quotations_found": 18,
+ "licence_file": null,
+ "repository": "https://github.com/zalzakarima/Multi-Dilated-Fourier-Autoformer"
+}

@@ -1,0 +1,96 @@
+{
+  "created_utc": "2026-12-04T09:34:04+00:00",
+  "source": {
+    "doi": "10.5281/zenodo.7643456",
+    "title": "Drone onboard multi-modal sensor dataset",
+    "licence": {
+      "id": "cc-by-4.0"
+    },
+    "access": "open",
+    "file": "kios_drone_onboard_multimodal.csv",
+    "bytes": 15644028,
+    "sha256": "422e6c7634b899115d038cd82fdf3813e5a783d1c18aba52718ac2a8cd05b8c6",
+    "zenodo_md5": "md5:e2f188e8f5cbf498c7009f422d401207"
+  },
+  "columns": [
+    "flight",
+    "seq",
+    "uid",
+    "timestamp",
+    "wind_speed",
+    "wind_angle",
+    "battery_voltage",
+    "battery_current",
+    "position_x",
+    "position_y",
+    "position_z",
+    "altitude",
+    "orientation_x",
+    "orientation_y",
+    "orientation_z",
+    "orientation_w",
+    "velocity_x",
+    "velocity_y",
+    "velocity_z",
+    "angular_x",
+    "angular_y",
+    "angular_z",
+    "linear_acceleration_x",
+    "linear_acceleration_y",
+    "linear_acceleration_z",
+    "payload",
+    "yaw",
+    "IDLE_HOVER",
+    "ASCEND",
+    "TURN",
+    "HMSL",
+    "DESCEND"
+  ],
+  "required_signals_present": {
+    "battery_voltage": true,
+    "battery_current": true,
+    "velocity_x": true,
+    "velocity_y": true,
+    "velocity_z": true
+  },
+  "outcome_values_read": false,
+  "fields_read": [
+    "flight",
+    "seq",
+    "uid",
+    "timestamp",
+    "position_x",
+    "position_y",
+    "position_z",
+    "altitude",
+    "wind_speed",
+    "wind_angle",
+    "payload"
+  ],
+  "flights": 7,
+  "rows": 54726,
+  "mean_rows_per_second": 9.988319036320496,
+  "second_coverage": 1.0,
+  "flights_meeting_1hz": 7,
+  "exposure_method": "rounded (0.01 deg) longitude/latitude/wind triples of each KIOS flight versus every M100D (MDFA) flight; MDFA stores longitude/latitude under local_x_m/local_y_m (EXP51)",
+  "kios_extent_deg": {
+    "lon": [
+      33.41456604,
+      33.41534042
+    ],
+    "lat": [
+      35.14521027,
+      35.14596176
+    ]
+  },
+  "m100d_flights_checked": 179,
+  "m100d_flights_with_majority_overlap": 0,
+  "flight_id_overlap": [],
+  "eligibility": {
+    "rights": true,
+    "signals": true,
+    "sampling_1hz": true,
+    "untouched": true,
+    "decision": "ELIGIBLE"
+  }
+}

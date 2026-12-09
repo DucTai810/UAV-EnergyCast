@@ -1,0 +1,47 @@
+{
+ "flights_scanned": 271,
+ "not_in_flight_info": [
+  "UavR_P0A30VarS8_8"
+ ],
+ "content_groups": [
+  [
+   "UavR_P0A30VarS8_1",
+   "UavR_P0A30VarS8_8"
+  ]
+ ],
+ "columns_that_differ": [
+  "wind_angle",
+  "wind_speed"
+ ],
+ "label_source": "scenario: the dataset folder (FAVS/FAVS/); UAV: the file-name prefix Uav[A-Za-z]+ (src/energycast/data.py, inventory)",
+ "m100d_flights_checked": 179,
+ "m100d_identical_statistics": 0,
+ "amovfly_identical_statistics": [
+  "UavR_P0A30VarS8_1",
+  "UavR_P0A30VarS8_8"
+ ],
+ "stat_columns": [
+  "seconds",
+  "native_median_hz",
+  "power_missing_fraction",
+  "hspeed_missing_fraction",
+  "both_missing_fraction",
+  "hspeed_mean",
+  "hspeed_median",
+  "hspeed_p95",
+  "hspeed_max",
+  "haccel_abs_median",
+  "haccel_abs_p95",
+  "near_zero_0p1_fraction",
+  "near_zero_0p5_fraction",
+  "hover_run_fraction",
+  "velocity_path_m",
+  "power_mean_w",
+  "max_staleness_s",
+  "power_task_origins",
+  "speed_task_origins",
+  "joint_task_origins",
+  "distance_task_origins",
+  "threshold_task_origins"
+ ]
+}

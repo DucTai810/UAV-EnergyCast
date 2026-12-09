@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-12-05T04:24:40+00:00",
+  "rule": "PASS if (i) a fresh virtual environment built from the V6 lock file runs the full V6 test suite, (ii) the EXP61-EXP68 result tables regenerate from stored predictions and checkpoints with identical values, (iii) the manuscript compiles from source, and (iv) all release checksums verify; PARTIAL if (i) and (iv) hold but (ii) or (iii) is incomplete; FAIL otherwise. Third-party reproduction needs the datasets from their original sources (not redistributed); this is recorded as a limitation, not hidden.",
+  "i_fresh_environment_tests": true,
+  "ii_tables_regenerate_identically": false,
+  "ii_partial_regeneration_identical": true,
+  "ii_not_regenerated": [
+    "EXP61/EXP62 forecast metrics (need the raw telemetry windows; scored once, gate-before-score order recorded in score_verification.json)",
+    "EXP64 interval metrics",
+    "EXP65 KIOS metrics",
+    "EXP67 timings (hardware-dependent)"
+  ],
+  "iii_manuscript_compiles": true,
+  "iv_release_checksums_verify": true,
+  "V6_M": "PARTIAL",
+  "limitation": "third-party reproduction needs AMOVFLY, M100D and KIOS from their original sources; they are not redistributed"
+}

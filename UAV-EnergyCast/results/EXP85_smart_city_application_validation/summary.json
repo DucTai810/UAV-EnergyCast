@@ -1,0 +1,186 @@
+{
+  "experiment": "EXP85",
+  "written_utc": "2026-12-05T12:59:32+00:00",
+  "criteria": {
+    "T05": "PASS",
+    "T06": "PASS",
+    "T07": "PASS",
+    "T08": "PASS",
+    "T09": "PASS"
+  },
+  "checks": 191,
+  "failed": 0,
+  "backend_tests": {
+    "returncode": 0,
+    "summary": "OK",
+    "counts": {
+      "ran": 28,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "pages_checked": 32,
+  "viewports": [
+    "desktop",
+    "mobile"
+  ],
+  "scenarios": [
+    {
+      "stratum": "AMOVFLY_within",
+      "n": 20,
+      "seed": 2101,
+      "beta": 0.6,
+      "t": 300
+    },
+    {
+      "stratum": "M100D_within",
+      "n": 10,
+      "seed": 2101,
+      "beta": 0.6,
+      "t": 240
+    }
+  ],
+  "missions": [
+    {
+      "scenario": "AMOVFLY_within nearby bridge",
+      "outcome": "ASSIGN",
+      "uid": "V-17",
+      "explanation": "Energy/reserve/deadline gate then response-time ranking",
+      "candidates": 20,
+      "available": 1,
+      "outcomes": {
+        "UNAVAILABLE": 19,
+        "RECOMMENDED": 1
+      },
+      "shown": "Decision\nRecommended: V-17 via S-EAST\n\nWhy V-17: lowest ranking score among feasible UAVs; margin 9.23 Wh after reserve (plan extends beyond the validated 60-s horizon). Plan 75 s (15 s to the site); required 7.38 Wh including the 2.24 Wh reserve; remaining 16.61 Wh. The plan is longer than the vali"
+    },
+    {
+      "scenario": "AMOVFLY_within distant corridor, default policy",
+      "outcome": "NO_FEASIBLE_CANDIDATE",
+      "uid": null,
+      "explanation": "no available UAV had a feasible route under its issued forecast",
+      "candidates": 20,
+      "available": 1,
+      "outcomes": {
+        "UNAVAILABLE": 19,
+        "INSUFFICIENT_ENERGY": 1
+      },
+      "shown": "Decision\nNo feasible candidate\n\nNo UAV is recommended. No available UAV had a feasible route under its issued forecast. 1 available UAV evaluated; 19 unavailable.\n\nThe request would wait up to 60 s and be re-evaluated every 10 s. A UAV returning from charging may become feasible."
+    },
+    {
+      "scenario": "AMOVFLY_within distant corridor, RiskAware_Selected_validated_only",
+      "outcome": "EXTRAPOLATION_REQUIRED",
+      "uid": null,
+      "explanation": "every plan exceeds the validated 60-s horizon and this variant does not extrapolate",
+      "candidates": 20,
+      "available": 6,
+      "outcomes": {
+        "UNAVAILABLE": 14,
+        "EXTRAPOLATION_REQUIRED": 6
+      },
+      "shown": "Decision\nExtrapolation required\n\nNo UAV is recommended. Every plan exceeds the validated 60-s horizon and this variant does not extrapolate. 6 available UAVs evaluated; 14 unavailable.\n\nThe request would wait up to 60 s and be re-evaluated every 10 s. A UAV returning from charging may become feasibl"
+    },
+    {
+      "scenario": "M100D_within nearby bridge",
+      "outcome": "NO_FEASIBLE_CANDIDATE",
+      "uid": null,
+      "explanation": "no available UAV had a feasible route under its issued forecast",
+      "candidates": 10,
+      "available": 1,
+      "outcomes": {
+        "UNAVAILABLE": 9,
+        "INSUFFICIENT_ENERGY": 1
+      },
+      "shown": "Decision\nNo feasible candidate\n\nNo UAV is recommended. No available UAV had a feasible route under its issued forecast. 1 available UAV evaluated; 9 unavailable.\n\nThe request would wait up to 60 s and be re-evaluated every 10 s. A UAV returning from charging may become feasible."
+    },
+    {
+      "scenario": "M100D_within distant corridor, default policy",
+      "outcome": "NO_FEASIBLE_CANDIDATE",
+      "uid": null,
+      "explanation": "no available UAV had a feasible route under its issued forecast",
+      "candidates": 10,
+      "available": 1,
+      "outcomes": {
+        "UNAVAILABLE": 9,
+        "INSUFFICIENT_ENERGY": 1
+      },
+      "shown": "Decision\nNo feasible candidate\n\nNo UAV is recommended. No available UAV had a feasible route under its issued forecast. 1 available UAV evaluated; 9 unavailable.\n\nThe request would wait up to 60 s and be re-evaluated every 10 s. A UAV returning from charging may become feasible."
+    },
+    {
+      "scenario": "M100D_within distant corridor, RiskAware_Selected_validated_only",
+      "outcome": "INSUFFICIENT_TELEMETRY",
+      "uid": null,
+      "explanation": "no available UAV has a complete 30-s telemetry window",
+      "candidates": 10,
+      "available": 0,
+      "outcomes": {
+        "UNAVAILABLE": 10
+      },
+      "shown": "Decision\nInsufficient telemetry\n\nNo UAV is recommended. No available UAV has a complete 30-s telemetry window. 0 available UAVs evaluated; 10 unavailable.\n\nThe request would wait up to 60 s and be re-evaluated every 10 s. A UAV returning from charging may become feasible."
+    }
+  ],
+  "direct_rerun_cells": 30,
+  "server_health": {
+    "service": "UAV-EnergyCast Smart City UAV Intelligence Platform",
+    "version": "smart-city-1.0.0",
+    "git": "e21ccd870ea3586d2664c6a94e323dc0a08c105e",
+    "causality": "forecasts are issued from rows <= the replay pointer; ground truth is shown only after it is observable",
+    "mode": "advisory decision support on recorded replays; synthetic city geometry; simulated energy allowances",
+    "default_policy": "MovingAverage",
+    "reassignment": "monitor_abort",
+    "sessions": 0
+  },
+  "git": {
+    "branch": "smart-city-final",
+    "commit": "7b37cb10a6f7456ee414109297b4c555bd9623fa",
+    "dirty_files": [
+      "M Paper_JINT_submission/build_esm4.py",
+      " M Paper_JINT_submission/build_paper.py",
+      " M UAV-EnergyCast/results/logs/final_smart_city_run_log.csv",
+      "?? Paper_JINT_submission/ESM_1.pdf",
+      "?? Paper_JINT_submission/ESM_1.tex",
+      "?? Paper_JINT_submission/ESM_2.csv",
+      "?? Paper_JINT_submission/ESM_4.pdf",
+      "?? Paper_JINT_submission/ESM_4.tex",
+      "?? Paper_JINT_submission/Fig1.pdf",
+      "?? Paper_JINT_submission/Fig10.pdf",
+      "?? Paper_JINT_submission/Fig11.pdf",
+      "?? Paper_JINT_submission/Fig12.pdf",
+      "?? Paper_JINT_submission/Fig2.pdf",
+      "?? Paper_JINT_submission/Fig3.pdf",
+      "?? Paper_JINT_submission/Fig4.pdf",
+      "?? Paper_JINT_submission/Fig5.pdf",
+      "?? Paper_JINT_submission/Fig6.pdf",
+      "?? Paper_JINT_submission/Fig7.pdf",
+      "?? Paper_JINT_submission/Fig8.pdf",
+      "?? Paper_JINT_submission/Fig9.pdf",
+      "?? Paper_JINT_submission/claim_checks.csv",
+      "?? Paper_JINT_submission/name_check_esm.csv",
+      "?? Paper_JINT_submission/number_sources.csv",
+      "?? Paper_JINT_submission/pending_keys.csv",
+      "?? Paper_JINT_submission/uav_energycast_jint_submission.tex",
+      "?? UAV-EnergyCast/manuscript/",
+      "?? UAV-EnergyCast/results/EXP67_runtime_application/logs/server_final_shots.log",
+      "?? UAV-EnergyCast/results/EXP85_smart_city_application_validation/capture/",
+      "?? UAV-EnergyCast/results/EXP85_smart_city_application_validation/direct_rerun.csv",
+      "?? UAV-EnergyCast/results/EXP85_smart_city_application_validation/logs/",
+      "?? UAV-EnergyCast/results/EXP85_smart_city_application_validation/mission_scenarios.csv",
+      "?? UAV-EnergyCast/results/EXP85_smart_city_application_validation/pages.csv",
+      "?? UAV-EnergyCast/results/EXP85_smart_city_application_validation/qa_checks.csv"
+    ]
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "script_sha256": "6f661061fd5eb14909b31c3ed45f4d80308178224ca8ac20d17a83058777b0b2"
+}

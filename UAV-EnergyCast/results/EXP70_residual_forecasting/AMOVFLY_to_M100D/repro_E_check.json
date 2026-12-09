@@ -1,0 +1,64 @@
+{
+  "created_utc": "2026-12-05T05:51:32+00:00",
+  "new": {
+    "tag": "REPRO_E_lr0.001_seed42",
+    "options": {
+      "kind": "Anchored",
+      "channels": [
+        "power_w",
+        "hspeed_mps",
+        "haccel_mps2",
+        "vspeed_up_mps",
+        "accel_norm_mps2"
+      ],
+      "targets": [
+        "hspeed_mps"
+      ],
+      "width": 24,
+      "scale_mode": "local",
+      "seed": 42,
+      "learning_rate": 0.001,
+      "point_weights": {
+        "hspeed_mps": 1
+      },
+      "integrated_weights": {
+        "hspeed_mps": 1
+      },
+      "selection_weights": {
+        "hspeed_mps": 1.0
+      },
+      "budget": {
+        "batch_size": 256,
+        "max_optimizer_updates": 1600,
+        "minimum_optimizer_updates": 480,
+        "validate_every_updates": 80,
+        "early_stopping_patience_checks": 6,
+        "lr_patience_checks": 3,
+        "minimum_learning_rate": 1e-05,
+        "gradient_clip": 5.0
+      },
+      "sample_weights_sha256": null
+    },
+    "checkpoint": "checkpoints/final/EXP70_residual_forecasting/AMOVFLY_to_M100D/REPRO_E_lr0.001_seed42.pt",
+    "checkpoint_sha256": "3e569a0d6c7fd2bf0c079e79707598b3c4fb67bfa368d8fc44f68885e6085725",
+    "parameters": 15852,
+    "checkpoint_bytes": 76825,
+    "selected_update": 1440,
+    "completed_updates": 1600,
+    "stop_reason": "maximum_updates",
+    "source_validation_score": 0.1902548689151638,
+    "training_seconds": 149.5691982999997,
+    "training_windows": 12000
+  },
+  "historical": {
+    "tag": "E_speed_only_w0_lr0.001_seed42",
+    "checkpoint": "checkpoints/v5/EXP53_joint_energy_motion/AMOVFLY_to_M100D/E_speed_only_w0_lr0.001_seed42.pt",
+    "checkpoint_sha256": "9a589eaca6500b710f8222230d8b7caf90934f135c3cdbfe4b672937cd4c035f",
+    "score": 0.18981558871363444,
+    "selected_update": 1440
+  },
+  "same_parameter_names": true,
+  "max_abs_weight_difference": 0.40350455045700073,
+  "same_selected_update": true,
+  "score_difference": 0.00043928020152936287
+}

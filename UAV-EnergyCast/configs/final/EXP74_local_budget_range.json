@@ -1,0 +1,51 @@
+{
+  "experiment_id": "EXP74_local_budget_range",
+  "directive": "docs/final_phase/FINAL_MASTER_PROMPT.md sections 9.2, 10 and 11",
+  "frozen_before": "any EXP74 estimate is scored; the numeric budgets are written to budgets_lock.json from source-train data before the feasibility audit counts anything, and the count-only audit is written before any method is scored",
+  "estimand": {
+    "name": "Local Energy-Budget Distance Estimation (new complementary task; does not replace historical Tasks A-D)",
+    "definition": "At a valid origin t a hypothetical available energy A(t) = B_local is assigned net of reserve (no reserve is subtracted again, and energy spent before t is not subtracted). E(k) = sum_{j<=k} P(t+j)/3600 Wh and D(k) = sum_{j<=k} v(t+j) m for k = 1..60. tau = first crossing of A by E, linear within the second (tau = k - 1 + (A - E(k-1)) / (E(k) - E(k-1)), E(0) = 0); tau60 = min(tau, 60); truncated distance D_tr = D interpolated linearly at tau60; without a crossing within 60 s, D_tr = D(60). A = 0 gives tau = 0 and D_tr = 0. The same convention applies to predicted and recorded trajectories.",
+    "not": "not battery state of charge, not usable battery energy, not a reachable radius or route feasibility (scalar ground speed integrates to horizontal path length)"
+  },
+  "eligibility": "joint_task origins (complete 30-s inputs and a complete recorded 60-s future); no pre-origin energy history is needed",
+  "budgets": {
+    "historical_Wh": [5, 10, 20],
+    "source_relative": "q x the median, over source-train windows, of the recorded 60-s energy E(60), q in {0.25, 0.5, 0.75}; computed per direction from source-train data only",
+    "primary": "q = 0.5 (half of a typical minute of flight of the source platform): the allowance is then usually exhausted inside the validated 60-s horizon, so the threshold distance is evaluated entirely within it",
+    "rationale": "the historical 5/10/20 Wh budgets exceed one minute of AMOVFLY consumption (no crossing within 60 s, the task reduces to the 60-s path length); the source-relative budgets give a crossing inside the horizon without using target information"
+  },
+  "methods": {
+    "Constant": "current power and current speed held constant",
+    "MA": "SelectedMA power + SelectedMA speed",
+    "Power_CS": "D_power_only + constant observed speed",
+    "Independent_TCNs": "D_power_only + E_speed_only",
+    "D_plus_L": "D_power_only + EXP52 learned speed model L (historical independent energy-motion method)",
+    "ACEM_Net": "EXP61 ACEM_G power and speed",
+    "RES_local": "EXP70 RES_local power and speed (speed = E_speed_only where not refitted)",
+    "substitutions": "D power + MA speed; MA power + E speed (isolates power and speed contributions)",
+    "oracle_diagnostics": "recorded power + E speed; D power + recorded speed (never deployable, never a predictive improvement)"
+  },
+  "primary_comparison": "the historical independent energy-motion method (D_plus_L) and the EXP70-selected configuration (if gate FINAL-R advanced one; otherwise RES_local is reported as a candidate without promotion) vs MA and vs Power_CS",
+  "metrics": "per budget, macro-flight: D_tr MAE and RMSE (project definition), signed bias, overestimation probability, mean optimistic error (positive part), 90th percentile of positive error, tau60 MAE, crossing-detection accuracy, sensitivity, specificity; reported for all origins and for recorded-crossing origins separately; counts of flights, origins, crossings and non-crossings",
+  "gate_FINAL_C": {
+    "evaluated_on": "source validation, primary budget",
+    "criterion": "a forecasting method improves D_tr MAE over MA by >= 5% with paired 95% CI upper bound < 0 and its mean optimistic error is not above MA's by more than 5%",
+    "decision": "PASS if met in both directions; PARTIAL if in one; FAIL otherwise; test cohorts are exploratory"
+  },
+  "uncertainty": {
+    "target": "D_tr at the primary budget",
+    "calibration": "source calibration flights, one anchor per flight drawn with seed 0 (primary), split-conformal finite-sample quantile ceil((n + 1) level) / n; unavailable if the order statistic exceeds n",
+    "methods": {"absolute": "two-sided |D_tr - D_tr_hat|", "scaled": "two-sided |D_tr - D_tr_hat| / max(D_tr_hat, 1 m)", "lower_bound": "one-sided: lower bound D_tr_hat - q of (D_tr_hat - D_tr)"},
+    "levels": [0.8, 0.9, 0.95],
+    "evaluation": "one anchor per flight (seed 0) on validation, source_test and target_test; anchor sensitivity: 200 calibration-and-evaluation anchor seeds, distribution of coverage reported; all-origin coverage reported as dependent and secondary",
+    "reported": "coverage with denominators, mean width and width normalised by mean D_tr, interval score, lower-bound violation rate, availability",
+    "no_guarantee": "exchangeability between source calibration flights and target flights does not hold under domain shift; no distribution-free target guarantee is claimed"
+  },
+  "decision_analysis": {
+    "requests": "hypothetical requested distances d_req at the 25th, 50th and 75th percentiles of the source-train recorded D_tr at the primary budget",
+    "rules": "accept if the point estimate >= d_req; accept if the 90% lower bound >= d_req",
+    "reported": "acceptance rate, false feasibility (accepted and recorded D_tr < d_req) per request and per accepted, false rejection, full risk-coverage curves over d_req",
+    "asymmetric_loss_training": "NOT RUN unless the lower-bound rule fails to reduce false feasibility; a calibrated bound tests the same risk preference without changing the point model"
+  },
+  "bootstrap": {"replicates": 2000, "seed": 7401}
+}

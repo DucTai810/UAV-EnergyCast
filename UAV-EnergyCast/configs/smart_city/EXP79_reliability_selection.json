@@ -1,0 +1,34 @@
+{
+  "experiment_id": "EXP79_reliability_aware_forecast_selection",
+  "directive": "section 7",
+  "frozen_before": "any EXP79 selection policy is fitted or scored; committed with scripts/smart_city/exp79_selection.py before it runs",
+  "historical_inspection": {
+    "EXP63_adaptive_range": "A2 statistical, A3 fixed global/MA mixture, A4 regime rule and A5 learned logistic gate were fitted on source validation; the adaptive policy did not advance (v6_range_method A1_global in both directions; Gate V6-F FAIL, M100D_to_AMOVFLY not evaluable). A learned selector over regime features is therefore not repeated.",
+    "EXP73_online_adaptation": "per-step online bias correction of MA, Independent TCNs, Residual TCN and ACEM-Net did not improve on source calibration (e.g. AMOVFLY_to_M100D power, Independent TCNs +6.2 %, CI includes 0; post-warm-up stability failed). Output correction is therefore not repeated.",
+    "new_hypotheses": "C switches between the statistical and the neural forecast per target using matured recent errors (a selection, not a correction) plus the frozen EXP63 reliability flags; D is a conservative envelope that bounds optimistic range errors; F abstains when reliability flags are raised. None of these was evaluated before."
+  },
+  "candidates": {
+    "A_MovingAverage": "source-selected moving averages of power and speed (fixed statistical baseline)",
+    "B_ACEM_Net": "fixed source-selected neural model (the EXP61 selected V6 forecaster, ACEM-Net in both directions; V6-F failed, so it is a research candidate, not a validated default)",
+    "C_reliability_switch": "per target: use MA if a frozen EXP63 reliability flag for that target is raised (unsupported regime, or disagreement above the source-validation 95th percentile); otherwise use MA if gamma x matured_error(MA) < matured_error(ACEM) else ACEM; with fewer than 10 matured issuances use ACEM",
+    "D_conservative_envelope": "power = per-step max(MA, ACEM), speed = per-step min(MA, ACEM) (no fitted parameter)",
+    "E_learned_selector": "only if C or D passes its advancement criterion on source calibration (the EXP63 A5 learned gate failed); otherwise NOT RUN",
+    "F_abstention": "C, but abstain (no forecast) when any flag is raised or fewer than 10 matured issuances exist; scored on covered origins with coverage reported"
+  },
+  "matured_error": {
+    "definition": "for model m and target T, the forecast issued at origin o is matured at o + 10 s: e_m(o) = |sum_{h=1..10} yhat_o(h) - sum_{h=1..10} y(o+h)| (Wh for power x 1/3600, m for speed); at decision origin t the score is the mean of e_m(o) over issuance origins o in [t-29, t-10] whose 10 observed values are finite (all observed by t)",
+    "records": "issuance time o, maturity time o+10, model, predicted and observed 10-s sums, matured residual; selection at t uses only o <= t-10",
+    "reset": "per flight (no state crosses flights or episodes)"
+  },
+  "fit": {
+    "parameter": "gamma in [0.8, 1.0, 1.25, 1.5, 2.0], per direction, chosen on source validation flights only (assertion in code): lowest flight-macro threshold-distance MAE at the EXP74 primary budget (q=0.5 of source-train E60); ties to the larger gamma",
+    "flags": "frozen EXP63 thresholds (source validation 95th percentiles), not refitted"
+  },
+  "metrics": "on origins with a complete recorded 60-s future: flight-macro MAE of 60-s cumulative energy (Wh), of 60-s path length (m), of the local energy-budget threshold distance at the EXP74 primary budget (m, energycast_v5.range_tasks.crossing_within convention), and mean optimistic (positive-part) threshold-distance error; F also reports coverage",
+  "advancement": {
+    "C": "advances if on source calibration flights its threshold-distance MAE is lower than both A and B with paired flight bootstrap 95% CI upper bounds below 0 (2,000 replicates, seed 7901), and its mean optimistic error is not higher than 1.05 x that of B",
+    "D": "advances if on source calibration flights its mean optimistic threshold-distance error is lower than both A and B (paired CI upper < 0) and its threshold-distance MAE is not higher than 1.05 x that of A",
+    "decision": "per direction; a policy enters the application as default only through the EXP82 mission criteria; test cohorts (exposed) are exploratory and never rescue a criterion"
+  },
+  "outputs": "results/EXP79_reliability_aware_forecast_selection/; causal per-origin selected trajectories for the simulator in checkpoints/smart_city/selection/<direction>/<flight>.npz (hashes recorded)"
+}

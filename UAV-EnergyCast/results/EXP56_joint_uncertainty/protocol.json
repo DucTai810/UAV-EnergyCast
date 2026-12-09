@@ -1,0 +1,95 @@
+{
+  "created_utc": "2026-12-04T11:28:02+00:00",
+  "config": {
+    "levels": [
+      0.8,
+      0.9,
+      0.95
+    ],
+    "calibration_split": "source calibration flights only",
+    "fixed_horizon_methods": {
+      "marginal_conformal": "per horizon, asymmetric split-conformal on calibration residuals (D - D_hat) using all calibration windows, for energy and distance separately",
+      "simultaneous_band": "one normalised max-over-horizons residual quantile per target, giving a band valid jointly over the 5 horizons"
+    },
+    "dependence_analysis": "Pearson and Spearman correlation of 60 s energy and distance residuals (calibration and source validation), per direction; independence is not assumed",
+    "range_methods_task_D": {
+      "V4_transformed_energy_observed_speed": "energy 90% interval mapped through T = 60 A / E and D = v(t) T",
+      "transformed_energy_predicted_speed": "same energy interval with D_hat(60)/60 as speed (power uncertainty only)",
+      "paired_residual_scenarios": "per calibration window, the joint pair (E60/E60_hat, D60/D60_hat) applied to the test origin; range quantiles over the calibration pairs (keeps energy-motion dependence)",
+      "direct_calibration_one_anchor": "V4 primary protocol: earliest eligible anchor per calibration flight; absolute and prediction-scaled (floor 10 m) split-conformal; needs >= 9 flights for 90%",
+      "direct_calibration_all_windows": "secondary, exploratory: all eligible windows with flight-level blocking weights (V4 A2 rule)"
+    },
+    "metrics": [
+      "coverage",
+      "width",
+      "normalised width (width / median observed)",
+      "interval score",
+      "pinball loss for quantile bounds",
+      "optimistic lower-bound violation (observed below the lower bound)",
+      "positive lower-bound fraction",
+      "finite-interval fraction",
+      "abstention",
+      "censoring",
+      "calibration n (flights, windows)",
+      "flight-level CI",
+      "runtime"
+    ],
+    "gate_F": {
+      "historical_reference": "the six V4/EXP44 criteria, applied unchanged to the V5 range intervals: source-validation 90% coverage >= 0.85; coverage improvement over transformed >= 0.10; width / validation median truth <= 4; finite fraction >= 0.9; optimistic lower-bound rate <= 0.10; positive-lower fraction >= 0.5; both directions required for default use",
+      "fixed_horizon_criterion": "new, fixed now: source-validation macro-flight coverage of the 90% 60 s distance interval in [0.85, 0.95], mean width / mean observed distance <= 1.0, and optimistic lower-bound rate <= 0.10",
+      "decision": "PASS if the range criteria pass in both directions; PARTIAL if only the fixed-horizon criterion passes or only one direction passes; FAIL otherwise. Failing methods stay experimental and are not shown as calibrated in the application"
+    },
+    "delayed_feedback": "fixed 60 s outcomes become usable for online calibration only at t+60; threshold outcomes at the crossing or censoring time (V4 EXP38 rule); no online adaptation is promoted in V5",
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 5501
+    }
+  },
+  "config_sha256": "88b63a71eb965bd3cee8c2b75a16481c7247b790c90d9303d486f929d763d1b4",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "point_models": {
+    "AMOVFLY_to_M100D": {
+      "label": "Gate E V5 method (D_power_only + Downstream)",
+      "power": "D_power_only",
+      "speed": "Downstream"
+    },
+    "M100D_to_AMOVFLY": {
+      "label": "Gate E V5 method (D_power_only + Downstream)",
+      "power": "D_power_only",
+      "speed": "Downstream"
+    }
+  },
+  "v4_advancement_criteria": {
+    "min_validation_coverage_90": 0.85,
+    "min_improvement_over_transformed": 0.1,
+    "max_width_over_validation_median_truth": 4,
+    "min_finite_fraction": 0.9,
+    "max_lower_bound_optimistic_rate": 0.1,
+    "min_positive_lower_fraction": 0.5,
+    "both_directions_required_for_default": true
+  },
+  "floors": {
+    "energy_wh": 0.016666666666666666,
+    "distance_m": 10.0
+  },
+  "interpretations": {
+    "gate_F_unit": "six V4 criteria evaluated, unchanged, on the V4 unit (earliest eligible anchor per validation flight, 90%, 10 Wh); transformed reference = frozen V4 EXP19 energy interval with observed speed",
+    "gate_F_range_pass": "a direction passes the range criteria if at least one pre-listed V5 range method ['transformed_energy_predicted_speed', 'paired_residual_scenarios', 'direct_one_anchor_absolute', 'direct_one_anchor_prediction_scaled'] meets all six; the method with the lowest 90% interval score among passing ones is selected (V4 rule)",
+    "gate_F_min_flights": "range criteria not evaluable with fewer than 5 scored validation anchors; counted as not passing",
+    "gate_F_fixed_horizon": "marginal conformal 90% 60 s distance interval; the criterion must hold in both directions for the 'fixed-horizon passes' clause",
+    "joint_band_exploratory": "max over both targets and all horizons of normalised residuals; added after the config lock and before any EXP56 result; not used by Gate F"
+  },
+  "delayed_feedback": "fixed 60 s outcomes become usable for online calibration only at t+60; threshold outcomes at the crossing or censoring time (V4 EXP38 rule); no online adaptation is promoted in V5"
+}

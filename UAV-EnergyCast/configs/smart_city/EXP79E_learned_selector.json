@@ -1,0 +1,11 @@
+{
+  "experiment_id": "EXP79E_learned_selector",
+  "parent": "configs/smart_city/EXP79_reliability_selection.json (candidate E). Eligibility: D advanced on source calibration for M100D_to_AMOVFLY (results/EXP79_reliability_aware_selection/advancement.json), so E is run under this frozen specification, written before any E fit.",
+  "hypothesis": "a lightweight logistic selector over causal reliability indicators, including matured-error ratios that the failed EXP63 A5 gate did not use, chooses between the MA and ACEM-Net trajectories better than the fixed ACEM-Net (B) and than C",
+  "features": ["log(matured score MA / ACEM), power (clipped to [-3, 3]; 0 if fewer than 10 matured issuances)", "same for speed", "enough matured issuances (power)", "enough matured issuances (speed)", "EXP63 speed disagreement", "EXP63 power disagreement", "EXP63 unsupported-regime flag", "proxy regime one-hot (5)"],
+  "label": "1 if the MA threshold-distance absolute error at the EXP74 primary budget is lower than ACEM-Net's at that origin (source validation origins with a complete 60-s future)",
+  "model": "sklearn LogisticRegression(C=1.0, max_iter=2000) on standardised features (mean/std of source validation)",
+  "threshold": "use MA for both targets if P(MA better) > tau; tau in [0.3, 0.4, 0.5, 0.6, 0.7] chosen by 5-fold flight-grouped out-of-fold predictions on source validation (lowest flight-macro threshold-distance MAE; ties to the larger tau); final model refitted on all source-validation origins",
+  "advancement": "same rule as C: on source calibration lower threshold-distance MAE than both A and B with paired flight bootstrap CI upper bounds < 0, and mean optimistic error not above 1.05 x B",
+  "data_rule": "fitted on source-validation flights only (assertion); source calibration decides; test cohorts exploratory"
+}

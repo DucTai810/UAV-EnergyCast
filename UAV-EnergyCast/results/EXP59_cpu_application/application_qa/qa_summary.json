@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-04T15:17:53+00:00",
+  "url": "http://127.0.0.1:8002",
+  "flight": "UavG_P0A10VarS6_2",
+  "origin": 150,
+  "checks": 15,
+  "failed": [],
+  "console": [],
+  "video": true,
+  "published": false,
+  "frontend_bundle": [
+    "index-CEbbjCU_.css",
+    "index-DLcMh9-I.js"
+  ]
+}

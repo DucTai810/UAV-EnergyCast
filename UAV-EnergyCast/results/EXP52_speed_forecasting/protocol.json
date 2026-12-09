@@ -1,0 +1,172 @@
+{
+  "created_utc": "2026-12-04T08:38:51+00:00",
+  "config": {
+    "experiment_id": "EXP52_speed_forecasting",
+    "purpose": "Standalone causal horizontal-ground-speed forecasting before any joint model (RQ5, Gate B)",
+    "directions": {
+      "AMOVFLY_to_M100D": [
+        "AMOVFLY",
+        "M100D"
+      ],
+      "M100D_to_AMOVFLY": [
+        "M100D",
+        "AMOVFLY"
+      ]
+    },
+    "origin_set": "EXP51 joint_task origins in every split, so that EXP52-EXP55 score the same origins",
+    "lookback_s": 30,
+    "horizon_s": 60,
+    "horizons_s": [
+      1,
+      5,
+      10,
+      30,
+      60
+    ],
+    "stride_s": 5,
+    "train_window_cap": 12000,
+    "window_cap_seed": 42,
+    "feature_sets": {
+      "A": [
+        "hspeed_mps"
+      ],
+      "B": [
+        "hspeed_mps",
+        "haccel_mps2"
+      ],
+      "C": [
+        "hspeed_mps",
+        "haccel_mps2",
+        "power_w"
+      ],
+      "D": [
+        "hspeed_mps",
+        "haccel_mps2",
+        "power_w",
+        "vspeed_up_mps",
+        "accel_norm_mps2"
+      ]
+    },
+    "floor_minimum": {
+      "power_w": 1.0,
+      "hspeed_mps": 0.05,
+      "haccel_mps2": 0.05,
+      "vspeed_up_mps": 0.05,
+      "accel_norm_mps2": 0.05
+    },
+    "statistical": {
+      "Persistence": "constant observed horizontal speed; identical to the constant-velocity kinematic baseline for path length",
+      "MA30": "mean of the 30 s history (fixed reference)",
+      "SelectedMA": {
+        "windows_s": [
+          5,
+          10,
+          20,
+          30
+        ],
+        "criterion": "source-validation macro-flight 60 s distance MAE"
+      },
+      "ConstantAcceleration": {
+        "slope_window_s": 5,
+        "cap": "99.9th percentile of source-train horizontal speed",
+        "lower_bound_mps": 0
+      }
+    },
+    "neural_families": [
+      "DLinear",
+      "GRU",
+      "LSTM",
+      "StandardTCN"
+    ],
+    "tabular_families": {
+      "Ridge": [
+        {
+          "alpha": 10.0
+        },
+        {
+          "alpha": 1000.0
+        }
+      ],
+      "XGBoost": [
+        {
+          "max_depth": 3
+        },
+        {
+          "max_depth": 6
+        }
+      ]
+    },
+    "xgboost": {
+      "rounds": 120,
+      "learning_rate": 0.05,
+      "max_bin": 64,
+      "multi_strategy": "multi_output_tree"
+    },
+    "learning_rates": [
+      0.001,
+      0.0003
+    ],
+    "tuning_seed": 42,
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "channels": 24,
+    "dropout": 0.1,
+    "positive_output_temperature_fraction": 0.02,
+    "batch_size": 256,
+    "max_optimizer_updates": 1600,
+    "minimum_optimizer_updates": 480,
+    "validate_every_updates": 80,
+    "early_stopping_patience_checks": 6,
+    "lr_patience_checks": 3,
+    "minimum_learning_rate": 1e-05,
+    "gradient_clip": 5.0,
+    "neural_loss": "speed MSE / source-train speed std + 1.0 x cumulative-distance MSE at the 5 horizons / source-train std per horizon (EXP24 recipe with speed in place of power)",
+    "config_selection": "Per family and feature set: learning rate (neural), alpha (Ridge) or depth (XGBoost) by source-validation macro-flight standardised distance MAE averaged over the 5 horizons, tuning seed 42 (EXP24 rule).",
+    "feature_set_selection": "Per family: the feature set with the lowest tuned seed-42 source-validation score. Seeds 43 and 44 are then fitted for that set only. Seed-42 results of every set are reported.",
+    "candidate_selection": "Learned candidate L per direction: the family (selected set, 3-seed ensemble; Ridge is deterministic) with the lowest source-validation macro-flight 60 s distance MAE. Best simple method S*: the statistical method with the lowest value of the same metric.",
+    "hover_definition": "origin with current horizontal speed < 0.5 m/s",
+    "gate_B": {
+      "evaluated_on": "source validation only, per direction, before any target-test score is opened",
+      "B1_distance_vs_persistence": "60 s distance MAE of L at most 0.90 x Persistence, and the paired flight-bootstrap 95% CI of (L - Persistence) has upper bound < 0",
+      "B2_speed_vs_persistence": "mean over the 5 horizons of endpoint speed MAE of L <= Persistence",
+      "B3_hovering": "on hover origins, 60 s distance MAE of L <= 1.10 x Persistence (not evaluable if fewer than 5 flights have hover origins)",
+      "B4_compute": "batch-1 CPU latency p95 <= 50 ms per UAV",
+      "B5_availability": "a prediction for 100% of joint-task origins (no added abstention)",
+      "B6_vs_simple": "60 s distance MAE of L at most 0.95 x S*, with the paired 95% CI upper bound < 0",
+      "direction_decision": "PASS if L meets B1-B6. PARTIAL if L fails some criterion but L or S* meets B1-B5 against Persistence; the downstream speed method is then S* if it meets B1-B5, otherwise L. FAIL if neither meets B1-B3; downstream then keeps Persistence (the V4 assumption).",
+      "overall": "PASS if both directions PASS; FAIL if both FAIL; otherwise PARTIAL",
+      "rationale": "10% is a practically relevant reduction of the primary distance error, larger than the 3-seed spread typical of EXP24. 5% versus the best simple method is required because a learned model must earn its added cost. Hover protection guards against invented motion during hover."
+    },
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 5201
+    },
+    "evaluation_splits": [
+      "source_validation",
+      "source_test",
+      "target_test"
+    ],
+    "exposure": "source_test and target_test cohorts were scored in V3/V4: all such results are exploratory",
+    "torch_threads": 3,
+    "tree_threads": 3,
+    "latency": "batch-1, 100 samples after 10 warm-up, measured during training under concurrent load; EXP59 is the authoritative CPU benchmark",
+    "PatchTST": "not run (optional; highest EXP24 cost without a power-accuracy advantage)"
+  },
+  "config_sha256": "bf8068413bc3387a8037fd6b6e2d43cf2ed1576002e220777464be565dfacf46",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  }
+}

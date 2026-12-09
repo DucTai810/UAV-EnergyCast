@@ -1,0 +1,58 @@
+{
+  "config_sha256": "068c0dd3ee23d30f4aed2d3a996e7a7b594708cba0e9b94c55655d37ddc2fb02",
+  "rule": "source statistics (floors, loss scales, global normalisers) from the pooled training windows only. One moving-average anchor window per target for both datasets, selected on pooled validation among {5, 10, 20, 30} s (power: mean over 5 horizons of standardised energy MAE, the A3 rule; speed: 60-s distance MAE, the EXP52 rule). No dataset-name routing, no target-test statistics.",
+  "scores": [
+    {
+      "target": "power_w",
+      "window_s": 5,
+      "score": 0.291687864927718
+    },
+    {
+      "target": "power_w",
+      "window_s": 10,
+      "score": 0.261267162932293
+    },
+    {
+      "target": "power_w",
+      "window_s": 20,
+      "score": 0.25982970682001644
+    },
+    {
+      "target": "power_w",
+      "window_s": 30,
+      "score": 0.2733897512303319
+    },
+    {
+      "target": "hspeed_mps",
+      "window_s": 5,
+      "score": 102.52409211750826
+    },
+    {
+      "target": "hspeed_mps",
+      "window_s": 10,
+      "score": 88.77137497001047
+    },
+    {
+      "target": "hspeed_mps",
+      "window_s": 20,
+      "score": 81.96238658746239
+    },
+    {
+      "target": "hspeed_mps",
+      "window_s": 30,
+      "score": 83.1470182285024
+    }
+  ],
+  "selected_windows_s": {
+    "power_w": 20,
+    "hspeed_mps": 20
+  },
+  "train_windows": {
+    "AMOVFLY": 12000,
+    "M100D": 1436
+  },
+  "validation_flights": {
+    "AMOVFLY": 41,
+    "M100D": 27
+  }
+}

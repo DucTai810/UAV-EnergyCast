@@ -1,0 +1,25 @@
+{
+  "rule": "descriptive (no advancement criterion); the application uses the EXP82 default policy with no automatic reassignment unless monitor_abort lowers the violation rate of that policy without lowering its completion rate by more than 0.02 in both within-domain strata (rule fixed here before scoring)",
+  "policy": "MovingAverage",
+  "strata": {
+    "AMOVFLY_within": {
+      "baseline_violation_rate": 0.012865497076023392,
+      "monitor_abort_violation_rate": 0.005793742757821553,
+      "baseline_completion_rate": 0.7213675213675214,
+      "monitor_abort_completion_rate": 0.7333333333333333,
+      "lowers_violations": true,
+      "completion_within_tolerance": true
+    },
+    "M100D_within": {
+      "baseline_violation_rate": 0.16417910447761194,
+      "monitor_abort_violation_rate": 0.125,
+      "baseline_completion_rate": 0.17445482866043613,
+      "monitor_abort_completion_rate": 0.19626168224299065,
+      "lowers_violations": true,
+      "completion_within_tolerance": true
+    }
+  },
+  "automatic_reassignment_enabled": true,
+  "created_utc": "2026-12-05T10:46:17+00:00",
+  "protocol_sha256": "ed72f0a87117797ea7d02a5e2180a3507016ee3bd07400f68c590c46112c3a5d"
+}

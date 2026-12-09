@@ -1,0 +1,6 @@
+held_out_scenario,test_flights,uavs_tested,uavs_in_training,uavs_tested_but_unseen,one_uav_tested,scenario_and_uav_confounded
+FAFS,33,UavY,UavG;UavR;UavY,,True,True
+FAVS,165,UavG;UavR;UavY,UavR;UavY,UavG,False,True
+VAFS,32,UavR;UavY,UavG;UavR;UavY,,False,False
+VAVS,27,UavR,UavG;UavR;UavY,,True,True
+Random,14,UavR;UavY,UavG;UavR;UavY,,False,False

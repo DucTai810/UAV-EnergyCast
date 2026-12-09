@@ -1,0 +1,37 @@
+{
+  "experiment_id": "EXP82_mission_completion_risk_evaluation",
+  "directive": "section 10 (benchmark, metrics, statistics, advancement) on the EXP78 protocol with the corrected simulator",
+  "frozen_before": "any EXP82 or EXP83 mission outcome is scored; committed with scripts/smart_city/exp82_benchmark.py. The EXP81 risk factors are read from results/EXP81_risk_aware_mission_allocation/kappa_lock.json (fitted on source-development probes) and their SHA-256 is recorded.",
+  "episodes": "EXP78: 4 strata x fleet sizes 5/10/20 x allowance levels 0.35/0.6/1.0 x seeds 2101-2105 = 180 episodes per policy; route R_continuation; gap_mode strict (primary)",
+  "sensitivities": {"locf5": "gap_mode locf5 for the main policies", "R_declared_nominal": "legs flown at v_ref; planners use v_ref as planning speed with their own power (main policies)"},
+  "policies": {
+    "Random": "1 control (V4 engine)", "Nearest": "2 control", "HighestBattery": "3 control",
+    "CurrentPower_ConstantSpeed": "4 persistence inputs, V4 engine", "MovingAverage": "5 source-selected MA, V4 engine", "Power_CS": "6 EXP19 power + observed speed, V4 engine",
+    "Independent_EM": "7 Power-TCN + source-selected speed model, V4 engine", "Independent_TCNs": "7b Power-TCN + Speed-TCN, V4 engine",
+    "CEM_Net": "8 V4 engine", "ACEM_Net": "9 V4 engine", "Reliability_Selected": "10 EXP79 policy C, V4 engine",
+    "RiskAware_Selected": "11 risk-aware management with C forecasts, kappa_0.9 (primary new policy)",
+    "matched_variants": ["RiskAware_MA", "RiskAware_ACEM", "RiskAware_Selected_validated_only", "RiskAware_Selected_abstain", "PowerCS_Upper90", "Conservative_Envelope", "Residual_TCN"],
+    "curves": "RiskAware_Selected and RiskAware_MA at q in 0.5, 0.7, 0.8, 0.9, 0.95, 0.99 (risk-coverage and completion-violation curves; q is never selected from these results)"
+  },
+  "common_rules": "identical fleet, launches, positions, stations, requests, allowance, reserve (10 %), recharge rule (each policy's own power input; risk-aware policies inflate it by kappa), max wait 60 s, re-evaluation every 10 s, no reassignment (EXP83 varies it) for every policy",
+  "metrics": "denominators per policy and stratum: total requests, requests with an AVAILABLE UAV at the first evaluation, assigned, rejected (NO_FEASIBLE_CANDIDATE), deferred (more than one evaluation), abstained (ABSTAIN), insufficient telemetry, extrapolation required, no available UAV, truth-evaluable assignments, censored assignments (recording end / telemetry gap), completed within reserve; completion rate over all requests; assignment rate; reserve violations (completed below the reserve or interrupted); violation rate among truth-evaluable assignments; observed violations per total request (censored outcomes unknown); false feasibility (assigned with a non-negative planned margin and violated); false rejection (unassigned while an UAV available at the first evaluation would have completed within the reserve, evaluation-only replay); response time; energy margin at completion; recharge advisories, early advisories (the UAV could have flown 120 s more above the reserve), reserve breaches while idle or returning, idle exhaustions; unauthorised overlapping assignments; decision latency",
+  "statistics": {
+    "violation_difference": "flight-clustered bootstrap (2,000 replicates, seed 8201): flights of the fleet dataset's test pool are resampled with replacement; each policy's pooled violation rate is recomputed over the truth-evaluable missions flown by the resampled flights (multiplicity weights); CI of the difference candidate - reference",
+    "request_rates": "completion and assignment rates are reported pooled and as macro-episode means; with 5 seeds per configuration, seed-clustered intervals are descriptive only",
+    "independence": "episodes reuse the same recordings; results are not counts of independent physical flights"
+  },
+  "advancement": {
+    "candidates": ["RiskAware_Selected", "Reliability_Selected"],
+    "references": ["MovingAverage", "Power_CS"],
+    "decision_strata": ["AMOVFLY_within", "M100D_within"],
+    "evaluable_if": "both candidate and reference have >= 30 truth-evaluable assignments in the stratum",
+    "criteria_vs_each_reference": {
+      "risk": "violation rate among truth-evaluable assignments lower by at least 0.02 (absolute) with the flight-clustered 95% CI upper bound below 0",
+      "utility": "completion rate over all requests not lower by more than 0.02 (point estimate; maximum acceptable completion degradation)",
+      "coverage": "assignment rate at least 0.8 x the reference's (minimum useful assignment coverage)"
+    },
+    "decision": "ADVANCES if all three criteria hold against both references in both decision strata; PARTIAL if they hold in exactly one evaluable decision stratum and the other is not evaluable or fails; FAIL otherwise. Transfer strata are reported separately and never rescue a decision.",
+    "application_default": "RiskAware_Selected if it ADVANCES; else Reliability_Selected if it ADVANCES; else the MovingAverage policy (validated statistical baseline). Neural and new policies remain available in research-comparison mode with their status shown."
+  },
+  "claims": "trace-driven synthetic simulation on exposed test flights; no physical safety, no physical energy saving, no route-conditioned forecasting; allowances are declared, not battery capacities"
+}

@@ -1,0 +1,133 @@
+{
+  "evaluated_utc": "2026-12-04T11:24:08+00:00",
+  "split": "source validation (3-seed ensembles)",
+  "C": {
+    "evaluated_on": "source validation, per direction, before target-test scores are opened",
+    "C1": "60 s distance MAE of J <= 0.95 x min(E_speed_only, H speed member), and paired flight-bootstrap 95% CI of (J - better reference) has upper bound < 0",
+    "C2": "Gate D holds",
+    "decision": "PASS if C1 and C2 hold in both directions; PARTIAL if in one; FAIL otherwise"
+  },
+  "D": {
+    "D1": "60 s energy MAE of J <= 1.05 x D_power_only (matched single-task encoder)",
+    "D2": "mean over the 5 horizons of power endpoint MAE of J <= 1.05 x D_power_only",
+    "decision": "PASS if D1 and D2 hold in both directions; PARTIAL if in one; FAIL otherwise",
+    "rationale": "5% is the largest degradation accepted for adding a second task; larger losses would undo the V4 energy results the range estimator depends on"
+  },
+  "integrated_loss_rule": "claimed only if G beats F on source validation by >= 5% in 60 s distance MAE with CI upper bound < 0 and energy 60 s MAE not worse by more than 5%",
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "joint_selected": "G_joint_integrated",
+      "joint_selection_scores": {
+        "F_joint_pointwise": 0.20740351473404622,
+        "G_joint_integrated": 0.19645865684005492
+      },
+      "validation_flights": 41,
+      "distance_mae_60s_m": {
+        "F_joint_pointwise": 21.96729741445402,
+        "G_joint_integrated": 21.869450790126148,
+        "E_speed_only": 20.225493843962507,
+        "H_speed_member": 21.105058710749557,
+        "EXP52_learned_candidate": 20.1102290793163,
+        "EXP52_best_simple": 26.068712580494765,
+        "EXP52_Persistence": 69.44695237787758
+      },
+      "energy_mae_60s_wh": {
+        "F_joint_pointwise": 0.14585019093824597,
+        "G_joint_integrated": 0.144832874034963,
+        "D_power_only": 0.1460286918573263,
+        "H_power_member": 0.15007144367186034,
+        "C_EXP24_StandardTCN": 0.14643235004893163,
+        "B_SelectedMA_power": 0.18667790139230286
+      },
+      "power_endpoint_mae_mean_w": {
+        "F_joint_pointwise": 18.490833353414764,
+        "G_joint_integrated": 18.60964386521316,
+        "D_power_only": 19.206526272471358
+      },
+      "C1": false,
+      "C1_reference": "E_speed_only",
+      "C1_ratio": 1.0812814242681337,
+      "C1_bootstrap": {
+        "n_flights": 41,
+        "difference": 1.6439569461636427,
+        "ci95_low": 1.0464666817246415,
+        "ci95_high": 2.239216555473281,
+        "relative": 0.08128142209477532,
+        "reference_mean": 20.225494384765625
+      },
+      "D1": true,
+      "D1_ratio": 0.9918110762538936,
+      "D2": true,
+      "D2_ratio": 0.9689229380268671,
+      "gate_C": "FAIL",
+      "gate_D": "PASS",
+      "integrated_loss_claim": false,
+      "G_minus_F_distance_bootstrap": {
+        "n_flights": 41,
+        "difference": -0.09784662432786895,
+        "ci95_low": -0.4923495650291443,
+        "ci95_high": 0.3110503545621545,
+        "relative": -0.0044541946882368936,
+        "reference_mean": 21.96729850769043
+      }
+    },
+    "M100D_to_AMOVFLY": {
+      "joint_selected": "G_joint_integrated",
+      "joint_selection_scores": {
+        "F_joint_pointwise": 0.49731594824685493,
+        "G_joint_integrated": 0.4714243411882182
+      },
+      "validation_flights": 27,
+      "distance_mae_60s_m": {
+        "F_joint_pointwise": 47.55075595996998,
+        "G_joint_integrated": 44.59317475778085,
+        "E_speed_only": 44.55838005631058,
+        "H_speed_member": 47.133625719282364,
+        "EXP52_learned_candidate": 42.34146478441026,
+        "EXP52_best_simple": 165.6208743342647,
+        "EXP52_Persistence": 191.71149939077873
+      },
+      "energy_mae_60s_wh": {
+        "F_joint_pointwise": 0.5805769446823332,
+        "G_joint_integrated": 0.5678655797684634,
+        "D_power_only": 0.5852630099764576,
+        "H_power_member": 0.5806621246867709,
+        "C_EXP24_StandardTCN": 0.5754569713716153,
+        "B_SelectedMA_power": 0.7845474912060632
+      },
+      "power_endpoint_mae_mean_w": {
+        "F_joint_pointwise": 69.77674645317924,
+        "G_joint_integrated": 70.28375080249927,
+        "D_power_only": 71.16914931403267
+      },
+      "C1": false,
+      "C1_reference": "E_speed_only",
+      "C1_ratio": 1.0007808789598343,
+      "C1_bootstrap": {
+        "n_flights": 27,
+        "difference": 0.0347947014702691,
+        "ci95_low": -3.8888412122373226,
+        "ci95_high": 3.0245537086769385,
+        "relative": 0.0007808790254482131,
+        "reference_mean": 44.55837631225586
+      },
+      "D1": true,
+      "D1_ratio": 0.970274167491477,
+      "D2": true,
+      "D2_ratio": 0.9875592371123253,
+      "gate_C": "FAIL",
+      "gate_D": "PASS",
+      "integrated_loss_claim": true,
+      "G_minus_F_distance_bootstrap": {
+        "n_flights": 27,
+        "difference": -2.9575812021891275,
+        "ci95_low": -5.483264562818739,
+        "ci95_high": -0.3746145001164209,
+        "relative": -0.06219841236223718,
+        "reference_mean": 47.550750732421875
+      }
+    }
+  },
+  "gate_C_overall": "FAIL",
+  "gate_D_overall": "PASS"
+}

@@ -1,0 +1,39 @@
+{
+  "evaluated_utc": "2026-12-04T11:38:51+00:00",
+  "rule": {
+    "scenario": "R_continuation, primary mission types, primary model mapping, all budgets and multipliers",
+    "comparison": "V5_method versus (a) V4_frozen and (b) CurrentPower_ConstantSpeed",
+    "criterion": "reserve-violation rate over evaluable assignments lower with paired-episode bootstrap 95% CI upper bound < 0, AND completion rate over all requests not lower by more than 0.02 (mean difference >= -0.02)",
+    "decision": "PASS if both references are beaten under the criterion; PARTIAL if one; FAIL if none",
+    "note": "a policy that rejects more requests is never ranked better on violations alone"
+  },
+  "references": {
+    "V4_frozen": {
+      "violation_difference": 0.13513513513513514,
+      "violation_ci95": [
+        0.0,
+        0.28378378378378377
+      ],
+      "completion_difference": -0.010802469135802469,
+      "completion_ci95": [
+        -0.020061728395061727,
+        -0.0030864197530864196
+      ],
+      "passes": false
+    },
+    "CurrentPower_ConstantSpeed": {
+      "violation_difference": 0.14102564102564102,
+      "violation_ci95": [
+        0.01282051282051282,
+        0.2692307692307692
+      ],
+      "completion_difference": -0.010802469135802469,
+      "completion_ci95": [
+        -0.020061728395061727,
+        -0.0030864197530864196
+      ],
+      "passes": false
+    }
+  },
+  "decision": "FAIL"
+}

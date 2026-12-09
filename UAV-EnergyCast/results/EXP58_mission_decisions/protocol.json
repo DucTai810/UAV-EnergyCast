@@ -1,0 +1,141 @@
+{
+  "created_utc": "2026-12-04T11:29:15+00:00",
+  "config": {
+    "experiment_id": "EXP58_mission_decisions",
+    "locked_before": "any EXP53-EXP57 test score was computed (EXP52 and EXP53 training still running at commit time)",
+    "parent_protocol": "configs/final_mission_protocol_v1.json (V4 EXP45/EXP46); values below are reused unchanged unless stated",
+    "engine": "energycast.mission_intelligence (V4, unchanged): route_assessment, rank_candidates, station_recommendation, reassign",
+    "seeds": [
+      1045,
+      1046,
+      1047
+    ],
+    "datasets": [
+      "AMOVFLY",
+      "M100D"
+    ],
+    "fleet_sizes": [
+      5,
+      10,
+      20
+    ],
+    "initial_budgets_wh": [
+      5,
+      10,
+      20
+    ],
+    "reserve_fraction": 0.1,
+    "requests_per_episode": 12,
+    "arrival_interval_s": 30,
+    "base_origin_s": 29,
+    "scenario_multipliers": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "mission_types": [
+      "traffic",
+      "bridge",
+      "construction",
+      "environment",
+      "emergency",
+      "search_rescue",
+      "medical",
+      "delivery",
+      "survey",
+      "patrol"
+    ],
+    "primary_mission_types": [
+      "traffic",
+      "bridge"
+    ],
+    "virtual_uavs": "recorded test flights of each dataset (original V4 test split); each agent replays its own recorded power and speed",
+    "model_mapping": {
+      "primary_V4_matched": "AMOVFLY flights use M100D_to_AMOVFLY models, M100D flights use AMOVFLY_to_M100D models (V4 EXP45 mapping)",
+      "secondary_within_domain": "AMOVFLY flights use AMOVFLY_to_M100D models, M100D flights use M100D_to_AMOVFLY models"
+    },
+    "agent_state": "an agent is available at a request time t only if its 30 s V5 and V4 input windows are complete and finite, its power record is complete since recording start, observed current power and 10 s mean power are >= 1 W (V4 input-quality rule); no future value decides availability",
+    "policy_inputs": "average power = 60 x predicted E(60 s) (W); planning speed = predicted D(60 s) / 60 (m/s) for forecasting policies, observed v(t) for constant-speed policies; agents with planning speed < 0.1 m/s cannot be assigned by the V4 engine",
+    "policies": {
+      "Random": "V4 control (current power, policy speed as below)",
+      "Nearest": "V4 control",
+      "HighestBattery": "V4 control",
+      "CurrentPower_ConstantSpeed": "current power + observed v(t)",
+      "MovingAverage": "source-selected MA power (V4 A3 lock) + EXP52 source-selected MA speed",
+      "V4_frozen": "EXP19 frozen point power + observed v(t) (V4 range assumption)",
+      "Independent": "EXP53 D_power_only power + EXP53 E_speed_only speed (matched independent encoders)",
+      "Joint_CEM_Net": "EXP53 selected joint model J (power and speed)",
+      "V5_method": "the Gate E V5 arm (J if Gates C and D pass; otherwise D_power_only + EXP52 downstream speed); identical to Joint_CEM_Net or Independent when the arms coincide",
+      "Uncertainty_aware": "only if Gate F passes: energy upper bound of the selected calibrated method; otherwise NOT_APPLICABLE and not simulated"
+    },
+    "route_response_assumptions": {
+      "R_continuation": "primary for motion: after assignment the agent keeps its recorded motion; time to cover a route leg = time for the recorded horizontal path length (from t) to reach the leg length, linear within the second; service + hover seconds are consumed on the same recorded trace; all policies plan with their own speed estimate",
+      "R_declared_5": "V4 assumption: legs flown at a declared 5 m/s; every policy plans with the declared speed (motion forecasts unused)",
+      "R_declared_3": "sensitivity: declared 3 m/s",
+      "R_declared_8": "sensitivity: declared 8 m/s"
+    },
+    "truth": "recorded future electrical power over the true route duration, multiplied by the scenario factor (V4 recorded_cost); the true duration depends only on the route-response assumption and the recorded trace, never on a forecasting model",
+    "censoring": "a decision whose true duration runs past the recording end or a power/speed gap is not evaluable; counted explicitly and excluded from completion/violation denominators; never scored as completed",
+    "metrics": [
+      "assignment rate over all requests",
+      "evaluable assignment rate",
+      "censored / non-evaluable assignments",
+      "completion rate over all requests",
+      "reserve violation rate over evaluable assignments",
+      "reserve violations over all requests",
+      "false rejection rate (unassigned while at least one available agent had a truly feasible route under the same assumption)",
+      "unassigned missions",
+      "mission interruption rate (true cost exceeds the remaining energy before return)",
+      "planned and true response time",
+      "remaining reserve after completed missions",
+      "station utilization",
+      "reassignment switches, successes, unnecessary switches, handoff delay",
+      "Return-to-Home false-safe and false-alarm rates",
+      "decision runtime"
+    ],
+    "return_to_home": "for every available agent at every request time: nearest station by straight-line distance; planned duration, return energy, reserve, margin, extrapolation status (duration > 60 s), uncertainty status, advisory feasibility; truth = recorded cost over the true return duration under the same route-response assumption",
+    "statistics": "matched episode = dataset x seed x fleet size x budget x multiplier; paired episode-level bootstrap (2,000 replicates, seed 5801) of policy differences; exploratory: episodes reuse flights, so the V4 weighting limitation applies and no flight-weighted metric is used to rank policies",
+    "gate_H": {
+      "scenario": "R_continuation, primary mission types, primary model mapping, all budgets and multipliers",
+      "comparison": "V5_method versus (a) V4_frozen and (b) CurrentPower_ConstantSpeed",
+      "criterion": "reserve-violation rate over evaluable assignments lower with paired-episode bootstrap 95% CI upper bound < 0, AND completion rate over all requests not lower by more than 0.02 (mean difference >= -0.02)",
+      "decision": "PASS if both references are beaten under the criterion; PARTIAL if one; FAIL if none",
+      "note": "a policy that rejects more requests is never ranked better on violations alone"
+    },
+    "application_acceptance": "the application shows a V5 policy as default only if Gate H passes and the underlying Gates B-F permit it; otherwise V5 policies are shown as experimental beside the V4 default",
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 5801
+    }
+  },
+  "config_sha256": "34a97136b422d85819b824d541a8b0d4b71d79a60b3c99310570dd1b6f1f4293",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "engine_sha256": "b174416df910029380035006d0f5bfd39c1de154961557904c79b17d82cd5fb4",
+  "policies": [
+    "Random",
+    "Nearest",
+    "HighestBattery",
+    "CurrentPower_ConstantSpeed",
+    "MovingAverage",
+    "V4_frozen",
+    "Independent",
+    "Joint_CEM_Net",
+    "V5_method"
+  ],
+  "uncertainty_aware": "NOT_APPLICABLE (Gate F PARTIAL)",
+  "busy_rule": "V4 rule: an assigned agent is busy until arrival + planned duration",
+  "previously_exposed_cohorts": true,
+  "models_trained": 0
+}

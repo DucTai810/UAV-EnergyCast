@@ -1,0 +1,69 @@
+{
+  "evaluated_utc": "2026-12-04T15:32:29+00:00",
+  "rule": {
+    "FAIL": "any technical item fails: manuscript completeness (final build, no pending keys, all claims hold, abstract 150-250 words, 4-6 keywords), supplementary material, figures (20 created within JINT size), reproducibility report clean, Gate J not FAIL",
+    "BLOCKED": "technical items pass but author decisions or confirmations are outstanding (data reuse terms, declarations, approvals)",
+    "PASS": "everything passes and nothing awaits the authors"
+  },
+  "items": {
+    "manuscript_complete": {
+      "ok": true,
+      "built_pdf_newer_than_template": true,
+      "pending_keys": 0,
+      "pending_markers_in_tex": 0,
+      "claims": 85,
+      "claims_failing": 0,
+      "abstract_words": 248,
+      "keywords": 6
+    },
+    "supplementary_material": {
+      "ok": true,
+      "esm_1_pdf": true,
+      "esm_1_pending_markers": 0,
+      "esm_2_csv": true
+    },
+    "figures": {
+      "ok": true,
+      "created": 20,
+      "size_ok": 20
+    },
+    "reproducibility": {
+      "ok": true,
+      "source": "docs/V5_REPRODUCIBILITY_REPORT.md",
+      "summary": "Summary: 38 logged runs; 3 with a script version not found in git; 0 configuration(s) changed after their run; 1 distinct recorded environment(s); 304 checkpoints with 0 hash mismatches; tests pass"
+    },
+    "scientific_contribution": {
+      "ok": true,
+      "gate_J": "PARTIAL",
+      "supported": [
+        "D1"
+      ]
+    },
+    "data_rights": {
+      "ok": false,
+      "author_decision": true,
+      "note": "AMOVFLY has no licence file; the authors must confirm reuse terms before submission (docs/V5_DATASET_PROVENANCE.md)"
+    },
+    "author_confirmations": {
+      "ok": false,
+      "author_decision": true,
+      "todo_markers_in_template": 16,
+      "pending_user_decisions": 6,
+      "pending": [
+        "JINT publishing model and any article processing charge",
+        "JINT paper category numbers",
+        "V5 author list, CRediT roles, funding, competing interests and acknowledgments",
+        "Reuse terms: the FDSE conference paper, AMOVFLY and M100D",
+        "An mp4 encoder for the demonstration video",
+        "Submission, publication of code, data or website, and any upload"
+      ]
+    }
+  },
+  "technical_failures": [],
+  "awaiting_authors": [
+    "data_rights",
+    "author_confirmations"
+  ],
+  "decision": "BLOCKED",
+  "note": "Gate K never authorises submission: submission, publication and any payment need the authors' explicit approval"
+}

@@ -1,0 +1,20 @@
+{
+  "config_sha256": "8382b78cbf01eee2fdfe66b67414e269841b4f6f9cd2ebede01a11ca5a48f1b8",
+  "lookback": 10,
+  "target": "hspeed_mps",
+  "learning_rate": 0.001,
+  "learning_rate_source": "results/EXP70_residual_forecasting/M100D_to_AMOVFLY/fits_RES_local_V.csv",
+  "anchors": {
+    "power_w": 10,
+    "hspeed_mps": 20
+  },
+  "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "train_windows": 1436,
+  "train_flights": 106
+}

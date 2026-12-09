@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-09T08:05:07+00:00",
+  "rule": "UAV-EnergyCast/configs/r1/R1_exp77_rerun_v2.json",
+  "rule_sha256": "3e92d94adbf14e862721efbb48ad7414b62afd8c095f87a04d03e165739a3b38",
+  "rule_version_1": "UAV-EnergyCast/configs/r1/R1_exp77_rerun.json",
+  "rule_version_1_sha256": "789cf234112198ff15300fdc71b7fa1f4850b32ba69e0acba7fe8f827973e9d9",
+  "outcome": "not_reproduced",
+  "reproduced_from": [],
+  "commits_run": [
+    "1739406",
+    "603228d"
+  ],
+  "rule_text": "If no commit reproduces them, stop (rule R10) and report where the files differ; no number is changed.",
+  "per_commit": {
+    "1739406": {
+      "controlled_requests.csv.gz": true,
+      "controlled_missions.csv.gz": true,
+      "controlled_audit.csv.gz": false,
+      "controlled_comparison_summary.csv": true,
+      "controlled_comparison_record.json": true
+    },
+    "603228d": {
+      "controlled_requests.csv.gz": true,
+      "controlled_missions.csv.gz": true,
+      "controlled_audit.csv.gz": false,
+      "controlled_comparison_summary.csv": true,
+      "controlled_comparison_record.json": true
+    }
+  }
+}

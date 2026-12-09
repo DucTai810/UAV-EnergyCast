@@ -1,0 +1,9 @@
+direction,split,candidate,cum_mae_60s,lowest_main_table_model,lowest_main_table_mae,lower_than_every_main_table_model,lowest_any_stored_model,lowest_any_stored_mae,lower_than_every_stored_model
+AMOVFLY_to_M100D,source_test,"Kinematic power model, constant speed",0.3502063636414159,Direct TCN (global standardisation),0.1601370723648134,False,Direct TCN (global standardisation),0.1601370723648134,False
+AMOVFLY_to_M100D,source_test,"Kinematic power model, Speed-TCN speed",0.32047198223873785,Direct TCN (global standardisation),0.1601370723648134,False,Direct TCN (global standardisation),0.1601370723648134,False
+AMOVFLY_to_M100D,target_test,"Kinematic power model, constant speed",1.400934129241405,"Residual TCN (selected MA anchor, local scale)",0.596270796837335,False,"Residual TCN (selected MA anchor, local scale)",0.596270796837335,False
+AMOVFLY_to_M100D,target_test,"Kinematic power model, Speed-TCN speed",1.199893058236616,"Residual TCN (selected MA anchor, local scale)",0.596270796837335,False,"Residual TCN (selected MA anchor, local scale)",0.596270796837335,False
+M100D_to_AMOVFLY,source_test,"Kinematic power model, constant speed",1.5825408453893584,Direct TCN (global standardisation),0.4206950453756249,False,Direct TCN (global standardisation),0.4206950453756249,False
+M100D_to_AMOVFLY,source_test,"Kinematic power model, Speed-TCN speed",1.5941018871998969,Direct TCN (global standardisation),0.4206950453756249,False,Direct TCN (global standardisation),0.4206950453756249,False
+M100D_to_AMOVFLY,target_test,"Kinematic power model, constant speed",3.3239239640529896,Source-selected MA,0.2492408388932333,False,Source-selected MA,0.2492408388932333,False
+M100D_to_AMOVFLY,target_test,"Kinematic power model, Speed-TCN speed",3.3534356563977945,Source-selected MA,0.2492408388932333,False,Source-selected MA,0.2492408388932333,False

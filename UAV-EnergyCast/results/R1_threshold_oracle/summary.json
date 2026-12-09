@@ -1,0 +1,28 @@
+{
+ "created_utc": "2026-12-08T06:07:31+00:00",
+ "selected_adaptive_model": {
+  "AMOVFLY_to_M100D": "ACEM_G",
+  "M100D_to_AMOVFLY": "ACEM_G"
+ },
+ "checks": 54,
+ "all_equal": true,
+ "source_test_10wh_task_c_mae_m": {
+  "AMOVFLY_to_M100D": {
+   "ACEM-Net power, recorded speed": 1.981722562222871,
+   "CEM-Net power, recorded speed": 2.064434664454992,
+   "Power-TCN power, recorded speed": 2.0443792361293176,
+   "Recorded power and speed": 0.0
+  },
+  "M100D_to_AMOVFLY": {
+   "ACEM-Net power, recorded speed": 11.141826665176271,
+   "CEM-Net power, recorded speed": 12.02072531555663,
+   "Power-TCN power, recorded speed": 11.450449240831043,
+   "Recorded power and speed": 0.0
+  }
+ },
+ "inputs": {
+  "UAV-EnergyCast/results/EXP55_trajectory_range/metrics_macro_flight.csv": "60b5481be6bc13a08f11fb815659be19710d5ee6e8563c20e09068c603bc9577",
+  "UAV-EnergyCast/results/EXP63_adaptive_range/range_metrics_macro_flight.csv": "6dbebbb8b7bcab5444ea1637f53f00fdbc58513f22db9b389ea904db2dac1498",
+  "UAV-EnergyCast/results/EXP61_adaptive_energy_motion/selection_lock_validation.json": "2c9b792e14163beee6aa45d833c92a43b0a0a1d632ccf36bba56463572790050"
+ }
+}

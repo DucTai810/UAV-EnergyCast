@@ -1,0 +1,135 @@
+{
+ "created_utc": "2026-12-08T06:00:10+00:00",
+ "stored_cells_checked": 144,
+ "stored_pairs_checked": 32,
+ "all_equal": true,
+ "post_hoc_cells_per_matrix": 10,
+ "budgets": {
+  "AMOVFLY_to_M100D": {
+   "q0.25": 1.0041568607754177,
+   "q0.5": 2.0083137215508353,
+   "q0.75": 3.012470582326253,
+   "10Wh": 10.0
+  },
+  "M100D_to_AMOVFLY": {
+   "q0.25": 2.1131069458855523,
+   "q0.5": 4.2262138917711045,
+   "q0.75": 6.339320837656657,
+   "10Wh": 10.0
+  }
+ },
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 7401
+ },
+ "primary": {
+  "AMOVFLY_to_M100D|source_test": {
+   "budget": "q0.5",
+   "ma_m": 15.107350152466699,
+   "ma_power_speed_tcn_m": 11.779497076000633,
+   "power_tcn_ma_speed_m": 14.685296290420792,
+   "speed_alone_relative": -0.22028039615688,
+   "power_alone_relative": -0.02793698814063661,
+   "best_matrix_cell": "TCN power x TCN speed",
+   "best_matrix_m": 10.818290635353403,
+   "best_stored_method": "ACEM_Net",
+   "best_stored_m": 10.615399263820214,
+   "share_speed_alone_of_best_matrix": 0.7758934244647276,
+   "share_power_alone_of_best_matrix": 0.0984024260707777,
+   "share_speed_alone_of_best_stored": 0.740848054433831,
+   "share_power_alone_of_best_stored": 0.09395780864671918,
+   "power_tcn_recorded_speed_m": 4.494855789215139,
+   "recorded_power_speed_tcn_m": 9.971922034359029,
+   "speed_dominates_at_ma": "True",
+   "min_speed_gain_over_power_rows_m": 3.3278530764660665,
+   "max_power_gain_over_speed_columns_m": 0.9612064406472296,
+   "speed_dominates_every_row_and_column": "True"
+  },
+  "AMOVFLY_to_M100D|validation": {
+   "budget": "q0.5",
+   "ma_m": 13.594552165228615,
+   "ma_power_speed_tcn_m": 10.115137982333863,
+   "power_tcn_ma_speed_m": 13.46815736969546,
+   "speed_alone_relative": -0.2559418023194764,
+   "power_alone_relative": -0.009297459305532718,
+   "best_matrix_cell": "TCN power x selected speed",
+   "best_matrix_m": 9.539661063653426,
+   "best_stored_method": "ACEM_Net",
+   "best_stored_m": 9.490766084339986,
+   "share_speed_alone_of_best_matrix": 0.8580783295371648,
+   "share_power_alone_of_best_matrix": 0.031170946979082896,
+   "share_speed_alone_of_best_stored": 0.8478546674492653,
+   "share_power_alone_of_best_stored": 0.0307995575407249,
+   "power_tcn_recorded_speed_m": 3.9029494709130206,
+   "recorded_power_speed_tcn_m": 8.801364933793423,
+   "speed_dominates_at_ma": "True",
+   "min_speed_gain_over_power_rows_m": 3.479414182894752,
+   "max_power_gain_over_speed_columns_m": 0.486144533292844,
+   "speed_dominates_every_row_and_column": "True"
+  },
+  "M100D_to_AMOVFLY|source_test": {
+   "budget": "q0.5",
+   "ma_m": 67.87229130648471,
+   "ma_power_speed_tcn_m": 28.305649196295715,
+   "power_tcn_ma_speed_m": 67.66151811776814,
+   "speed_alone_relative": -0.5829572178655575,
+   "power_alone_relative": -0.0031054379432219337,
+   "best_matrix_cell": "TCN power x selected speed",
+   "best_matrix_m": 24.473251278856722,
+   "best_stored_method": "ACEM_Net",
+   "best_stored_m": 21.2808885999558,
+   "share_speed_alone_of_best_matrix": 0.9116939472624446,
+   "share_power_alone_of_best_matrix": 0.004856632510359531,
+   "share_speed_alone_of_best_stored": 0.8492262480143031,
+   "share_power_alone_of_best_stored": 0.0045238644143039885,
+   "power_tcn_recorded_speed_m": 8.871141847930845,
+   "recorded_power_speed_tcn_m": 22.792848105413114,
+   "speed_dominates_at_ma": "True",
+   "min_speed_gain_over_power_rows_m": 39.04604841926511,
+   "max_power_gain_over_speed_columns_m": 1.881182143699327,
+   "speed_dominates_every_row_and_column": "True"
+  },
+  "M100D_to_AMOVFLY|validation": {
+   "budget": "q0.5",
+   "ma_m": 65.86533247313938,
+   "ma_power_speed_tcn_m": 27.1342664689254,
+   "power_tcn_ma_speed_m": 66.01575422383426,
+   "speed_alone_relative": -0.5880341683541784,
+   "power_alone_relative": 0.0022837772929520384,
+   "best_matrix_cell": "TCN power x selected speed",
+   "best_matrix_m": 24.39900305056704,
+   "best_stored_method": "ACEM_Net",
+   "best_stored_m": 22.68699280549117,
+   "share_speed_alone_of_best_matrix": 0.9340365193532318,
+   "share_power_alone_of_best_matrix": -0.0036275636833436836,
+   "share_speed_alone_of_best_stored": 0.8970022076424028,
+   "share_power_alone_of_best_stored": -0.003483731700957321,
+   "power_tcn_recorded_speed_m": 6.162189427863628,
+   "recorded_power_speed_tcn_m": 24.259243694096902,
+   "speed_dominates_at_ma": "True",
+   "min_speed_gain_over_power_rows_m": 38.73106600421397,
+   "max_power_gain_over_speed_columns_m": 0.6679366258206159,
+   "speed_dominates_every_row_and_column": "True"
+  }
+ },
+ "speed_dominates_at_ma_every_budget_and_split": true,
+ "speed_dominates_every_row_and_column_every_budget_and_split": true,
+ "figure_size_mm": {
+  "validation": {
+   "width_mm": 121.9,
+   "height_mm": 90.9
+  },
+  "source_test": {
+   "width_mm": 121.9,
+   "height_mm": 90.9
+  }
+ },
+ "duplicate_test_flight": "UavR_P0A30VarS8_1",
+ "without_duplicate_max_abs_relative_change": 0.02250484776270656,
+ "inputs": {
+  "UAV-EnergyCast/results/EXP74_local_budget_range/budgets_lock.json": "5e54f189bc88e9c427270d875160c07073a7ee393d37190ac088995a53ecfd78",
+  "UAV-EnergyCast/results/EXP74_local_budget_range/local_budget_metrics.csv": "49a9eabbe2856235ef8536ca3c1843507d348c01523253d68704dcce08feecf3",
+  "UAV-EnergyCast/results/EXP74_local_budget_range/paired_primary_budget.csv": "b5cc811b3accfc47bea5bb9c93db44f09a162f14b05c8113785c96e13a6a64a9",
+  "UAV-EnergyCast/results/R1_flight_duplicates/summary.json": "7ba8586ff4e4b0fa60095247ee38da0eef79b5548706cfeaaefdf4c1f99e8f68"
+ }
+}

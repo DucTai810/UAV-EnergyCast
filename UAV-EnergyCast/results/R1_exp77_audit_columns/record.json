@@ -1,0 +1,213 @@
+{
+  "created_utc": "2026-12-09T08:39:31+00:00",
+  "script": "UAV-EnergyCast/scripts/r1/r1_32_exp77_audit_columns.py",
+  "repository_head": "1c1e2c8818f886700a8496b53dec942002b3b4ed",
+  "wall_clock_columns": [
+    "decision_ms_p50",
+    "decision_ms_p95"
+  ],
+  "decision_of_r1_31": "not_reproduced",
+  "environment": {
+    "python": "3.14.4",
+    "libraries": {
+      "numpy": "2.4.4",
+      "pandas": "3.0.3",
+      "scipy": "1.17.1",
+      "torch": "2.14.0+cpu",
+      "xgboost": "3.2.0",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.9"
+    }
+  },
+  "input_checks": {
+    "forecast_store": {
+      "manifest": "UAV-EnergyCast/results/EXP77_mission_simulator_correction/forecast_store_manifest.csv",
+      "files": 250,
+      "differing_or_missing": []
+    },
+    "ignored_inputs": {
+      "listed_by": "git ls-files --others --ignored --exclude-standard -- UAV-EnergyCast/data UAV-EnergyCast/checkpoints UAV-EnergyCast/results",
+      "copied_if_modified_before_utc": "2026-12-05T10:17:06.756+00:00",
+      "files_eligible": 5328,
+      "bytes_eligible": 4200194036,
+      "by_folder": {
+        "checkpoints": 2263,
+        "data": 289,
+        "results": 2776
+      },
+      "not_copied_modified_later": {
+        "UAV-EnergyCast/checkpoints/r1/baselines": 114,
+        "UAV-EnergyCast/checkpoints/smart_city/selection": 251,
+        "UAV-EnergyCast/data/external/r1_dataset_papers": 13
+      }
+    }
+  },
+  "runs": [
+    {
+      "commit": "1739406",
+      "worktree_head": "17394062b350d088c4728a856fa182396a62f4f5",
+      "copies": {
+        "copied": {
+          "checkpoints": 2263,
+          "data": 289,
+          "results": 2776
+        },
+        "already_in_worktree_same": {},
+        "already_in_worktree_different": {}
+      },
+      "exp66_input_sha256_as_recorded": true,
+      "outputs_present_before_run": [],
+      "module_probe": {
+        "ok": true,
+        "modules": 2198,
+        "count_by_location": {
+          "environment": 2150,
+          "worktree": 46,
+          "no_file_path": 2
+        },
+        "from_worktree": [
+          "_bootstrap",
+          "_scpath",
+          "_v5path",
+          "_v6path",
+          "audit_range_feasibility",
+          "energycast",
+          "energycast.adaptive_models",
+          "energycast.benchmark_models",
+          "energycast.data",
+          "energycast.mission_intelligence",
+          "energycast.models",
+          "energycast.operational_range",
+          "energycast.remote_data",
+          "energycast_final",
+          "energycast_final.models",
+          "energycast_final.training",
+          "energycast_smartcity",
+          "energycast_smartcity.common",
+          "energycast_smartcity.episodes",
+          "energycast_smartcity.fleet",
+          "energycast_smartcity.forecasters",
+          "energycast_smartcity.policies",
+          "energycast_smartcity.simulator",
+          "energycast_v5",
+          "energycast_v5.baselines",
+          "energycast_v5.common",
+          "energycast_v5.experiment_data",
+          "energycast_v5.frozen_v4",
+          "energycast_v5.inference",
+          "energycast_v5.metrics",
+          "energycast_v5.models",
+          "energycast_v5.motion_data",
+          "energycast_v5.range_tasks",
+          "energycast_v5.training",
+          "energycast_v6",
+          "energycast_v6.common",
+          "energycast_v6.evaluation",
+          "energycast_v6.independent",
+          "energycast_v6.models",
+          "energycast_v6.regimes",
+          "energycast_v6.training",
+          "exp51_motion_audit",
+          "exp55_range",
+          "exp57_independent",
+          "exp63_adaptive_range",
+          "exp65_independent"
+        ],
+        "from_working_copy": []
+      },
+      "command": ".venv-final-clean/Scripts/python.exe -E -s -X utf8 scripts/smart_city/exp77_controlled_comparison.py",
+      "seconds": 76.4,
+      "exit_code": 0
+    },
+    {
+      "commit": "603228d",
+      "worktree_head": "603228da0af985851e621594bae096786a528585",
+      "copies": {
+        "copied": {
+          "checkpoints": 2263,
+          "data": 289,
+          "results": 2776
+        },
+        "already_in_worktree_same": {},
+        "already_in_worktree_different": {}
+      },
+      "exp66_input_sha256_as_recorded": true,
+      "outputs_present_before_run": [],
+      "module_probe": {
+        "ok": true,
+        "modules": 2198,
+        "count_by_location": {
+          "environment": 2150,
+          "worktree": 46,
+          "no_file_path": 2
+        },
+        "from_worktree": [
+          "_bootstrap",
+          "_scpath",
+          "_v5path",
+          "_v6path",
+          "audit_range_feasibility",
+          "energycast",
+          "energycast.adaptive_models",
+          "energycast.benchmark_models",
+          "energycast.data",
+          "energycast.mission_intelligence",
+          "energycast.models",
+          "energycast.operational_range",
+          "energycast.remote_data",
+          "energycast_final",
+          "energycast_final.models",
+          "energycast_final.training",
+          "energycast_smartcity",
+          "energycast_smartcity.common",
+          "energycast_smartcity.episodes",
+          "energycast_smartcity.fleet",
+          "energycast_smartcity.forecasters",
+          "energycast_smartcity.policies",
+          "energycast_smartcity.simulator",
+          "energycast_v5",
+          "energycast_v5.baselines",
+          "energycast_v5.common",
+          "energycast_v5.experiment_data",
+          "energycast_v5.frozen_v4",
+          "energycast_v5.inference",
+          "energycast_v5.metrics",
+          "energycast_v5.models",
+          "energycast_v5.motion_data",
+          "energycast_v5.range_tasks",
+          "energycast_v5.training",
+          "energycast_v6",
+          "energycast_v6.common",
+          "energycast_v6.evaluation",
+          "energycast_v6.independent",
+          "energycast_v6.models",
+          "energycast_v6.regimes",
+          "energycast_v6.training",
+          "exp51_motion_audit",
+          "exp55_range",
+          "exp57_independent",
+          "exp63_adaptive_range",
+          "exp65_independent"
+        ],
+        "from_working_copy": []
+      },
+      "command": ".venv-final-clean/Scripts/python.exe -E -s -X utf8 scripts/smart_city/exp77_controlled_comparison.py",
+      "seconds": 83.6,
+      "exit_code": 0
+    }
+  ],
+  "result": {
+    "1739406": "reproduced_except_wall_clock",
+    "603228d": "reproduced_except_wall_clock"
+  },
+  "columns_differing": {
+    "1739406": [
+      "decision_ms_p50",
+      "decision_ms_p95"
+    ],
+    "603228d": [
+      "decision_ms_p50",
+      "decision_ms_p95"
+    ]
+  }
+}

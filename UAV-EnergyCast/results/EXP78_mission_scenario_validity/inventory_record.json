@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-12-05T10:20:15+00:00",
+  "design_sha256": "24ebe832e35abe5cbcef2ceec425a3b34219aff9b6f85f4ecbae761e1b6ab57a",
+  "constants_sha256": "e90dec0fd36c43935e542307500fbdaf102895e1c5c263d0f886d802276e70a3",
+  "episodes": 60,
+  "requests": 994,
+  "outcomes_scored": false
+}

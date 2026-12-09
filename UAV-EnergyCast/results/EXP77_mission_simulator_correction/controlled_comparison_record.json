@@ -1,0 +1,57 @@
+{
+  "created_utc": "2026-12-05T10:18:56+00:00",
+  "episodes": 324,
+  "runs": 6480,
+  "policies": {
+    "Random": "Random",
+    "Nearest": "Nearest",
+    "HighestBattery": "HighestBattery",
+    "CurrentPower_ConstantSpeed": "CurrentPower_ConstantSpeed",
+    "MovingAverage": "MovingAverage",
+    "V4_frozen": "Power_CS",
+    "Independent": "Independent_TCNs",
+    "Joint_CEM_Net": "CEM_Net",
+    "V5_method": "Independent_EM",
+    "V6_forecasting": "ACEM_Net"
+  },
+  "gap_modes": [
+    "strict (primary)",
+    "locf5 (sensitivity)"
+  ],
+  "original_source": "results/EXP66_robust_mission_decisions/mission_decisions.csv.gz (scenario H_EXP58, route R_continuation)",
+  "original_sha256": "6c3673be14575b1fb61bf7c722e1b62f507b8cc3bf86fcf5d00cf5c30f22bfcd",
+  "historical_overlap_finding": null,
+  "corrected_unauthorised_assignments": 0,
+  "corrected_reassigned_while_running": 0,
+  "corrected_ledger_max_abs_difference_wh": 3.197442310920451e-14,
+  "corrected_duplicate_rows": 0,
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.9"
+  },
+  "git": {
+    "branch": "smart-city-final",
+    "commit": "17394062b350d088c4728a856fa182396a62f4f5",
+    "dirty_files": [
+      "M UAV-EnergyCast/src/energycast_smartcity/episodes.py",
+      " M UAV-EnergyCast/src/energycast_smartcity/simulator.py",
+      "?? UAV-EnergyCast/configs/smart_city/EXP78_mission_protocol.json",
+      "?? UAV-EnergyCast/results/EXP67_runtime_application/logs/server_final_shots.log",
+      "?? UAV-EnergyCast/results/EXP77_mission_simulator_correction/controlled_audit.csv.gz",
+      "?? UAV-EnergyCast/results/EXP77_mission_simulator_correction/controlled_comparison_summary.csv",
+      "?? UAV-EnergyCast/results/EXP77_mission_simulator_correction/controlled_missions.csv.gz",
+      "?? UAV-EnergyCast/results/EXP77_mission_simulator_correction/controlled_requests.csv.gz",
+      "?? UAV-EnergyCast/results/logs/final_smart_city_exp77_controlled.log"
+    ]
+  },
+  "seconds": 109.24381439998979
+}

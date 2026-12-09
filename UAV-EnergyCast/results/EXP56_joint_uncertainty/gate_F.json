@@ -1,0 +1,194 @@
+{
+  "evaluated_utc": "2026-12-04T11:28:21+00:00",
+  "rule": {
+    "historical_reference": "the six V4/EXP44 criteria, applied unchanged to the V5 range intervals: source-validation 90% coverage >= 0.85; coverage improvement over transformed >= 0.10; width / validation median truth <= 4; finite fraction >= 0.9; optimistic lower-bound rate <= 0.10; positive-lower fraction >= 0.5; both directions required for default use",
+    "fixed_horizon_criterion": "new, fixed now: source-validation macro-flight coverage of the 90% 60 s distance interval in [0.85, 0.95], mean width / mean observed distance <= 1.0, and optimistic lower-bound rate <= 0.10",
+    "decision": "PASS if the range criteria pass in both directions; PARTIAL if only the fixed-horizon criterion passes or only one direction passes; FAIL otherwise. Failing methods stay experimental and are not shown as calibrated in the application"
+  },
+  "directions": {
+    "AMOVFLY_to_M100D": {
+      "validation_anchors_scored": 37,
+      "range_evaluable": true,
+      "baseline_coverage": 0.5172413793103449,
+      "candidates": [
+        {
+          "method": "transformed_energy_predicted_speed",
+          "criteria": {
+            "coverage": false,
+            "improvement": false,
+            "width": true,
+            "availability": true,
+            "lower_optimistic": true,
+            "lower_useful": true
+          },
+          "passes": false,
+          "coverage": 0.42857142857142855,
+          "scored": 35,
+          "normalized_width": 0.915061048400605,
+          "interval_score": 3843.5119388321023,
+          "lower_optimistic_rate": 0.05714285714285714,
+          "positive_lower_fraction": 1.0,
+          "finite_fraction": 0.9459459459459459
+        },
+        {
+          "method": "paired_residual_scenarios",
+          "criteria": {
+            "coverage": false,
+            "improvement": false,
+            "width": true,
+            "availability": true,
+            "lower_optimistic": false,
+            "lower_useful": true
+          },
+          "passes": false,
+          "coverage": 0.4864864864864865,
+          "scored": 37,
+          "normalized_width": 0.773372227748358,
+          "interval_score": 3604.244221466865,
+          "lower_optimistic_rate": 0.13513513513513514,
+          "positive_lower_fraction": 1.0,
+          "finite_fraction": 1.0
+        },
+        {
+          "method": "direct_one_anchor_absolute",
+          "criteria": {
+            "coverage": true,
+            "improvement": true,
+            "width": true,
+            "availability": true,
+            "lower_optimistic": false,
+            "lower_useful": true
+          },
+          "passes": false,
+          "coverage": 0.9459459459459459,
+          "scored": 37,
+          "normalized_width": 2.233686186254786,
+          "interval_score": 1499.961499781907,
+          "lower_optimistic_rate": 0.13513513513513514,
+          "positive_lower_fraction": 1.0,
+          "finite_fraction": 1.0
+        },
+        {
+          "method": "direct_one_anchor_prediction_scaled",
+          "criteria": {
+            "coverage": true,
+            "improvement": true,
+            "width": false,
+            "availability": true,
+            "lower_optimistic": false,
+            "lower_useful": true
+          },
+          "passes": false,
+          "coverage": 0.9459459459459459,
+          "scored": 37,
+          "normalized_width": 4.857285663726603,
+          "interval_score": 2488.4327528746007,
+          "lower_optimistic_rate": 0.10810810810810811,
+          "positive_lower_fraction": 1.0,
+          "finite_fraction": 1.0
+        }
+      ],
+      "range_pass": false,
+      "selected": null,
+      "fixed_horizon": {
+        "coverage_macro": 0.8877849673236616,
+        "width_over_mean_observed": 0.41035842716148097,
+        "optimistic_lower_rate": 0.05888835629025683,
+        "passes": true
+      }
+    },
+    "M100D_to_AMOVFLY": {
+      "validation_anchors_scored": 1,
+      "range_evaluable": false,
+      "baseline_coverage": NaN,
+      "candidates": [
+        {
+          "method": "transformed_energy_predicted_speed",
+          "criteria": {
+            "coverage": false,
+            "improvement": false,
+            "width": false,
+            "availability": false,
+            "lower_optimistic": false,
+            "lower_useful": false
+          },
+          "passes": false,
+          "coverage": NaN,
+          "scored": 0,
+          "normalized_width": NaN,
+          "interval_score": NaN,
+          "lower_optimistic_rate": NaN,
+          "positive_lower_fraction": NaN,
+          "finite_fraction": 0.0
+        },
+        {
+          "method": "paired_residual_scenarios",
+          "criteria": {
+            "coverage": false,
+            "improvement": false,
+            "width": false,
+            "availability": false,
+            "lower_optimistic": false,
+            "lower_useful": false
+          },
+          "passes": false,
+          "coverage": NaN,
+          "scored": 0,
+          "normalized_width": NaN,
+          "interval_score": NaN,
+          "lower_optimistic_rate": NaN,
+          "positive_lower_fraction": NaN,
+          "finite_fraction": 0.0
+        },
+        {
+          "method": "direct_one_anchor_absolute",
+          "criteria": {
+            "coverage": false,
+            "improvement": false,
+            "width": false,
+            "availability": false,
+            "lower_optimistic": false,
+            "lower_useful": false
+          },
+          "passes": false,
+          "coverage": NaN,
+          "scored": 0,
+          "normalized_width": NaN,
+          "interval_score": NaN,
+          "lower_optimistic_rate": NaN,
+          "positive_lower_fraction": NaN,
+          "finite_fraction": 0.0
+        },
+        {
+          "method": "direct_one_anchor_prediction_scaled",
+          "criteria": {
+            "coverage": false,
+            "improvement": false,
+            "width": false,
+            "availability": false,
+            "lower_optimistic": false,
+            "lower_useful": false
+          },
+          "passes": false,
+          "coverage": NaN,
+          "scored": 0,
+          "normalized_width": NaN,
+          "interval_score": NaN,
+          "lower_optimistic_rate": NaN,
+          "positive_lower_fraction": NaN,
+          "finite_fraction": 0.0
+        }
+      ],
+      "range_pass": false,
+      "selected": null,
+      "fixed_horizon": {
+        "coverage_macro": 0.8908189937127319,
+        "width_over_mean_observed": 0.9424204372887658,
+        "optimistic_lower_rate": 0.05034550627529755,
+        "passes": true
+      }
+    }
+  },
+  "decision": "PARTIAL",
+  "application_rule": "methods failing Gate F stay experimental and are not shown as calibrated in the application"
+}

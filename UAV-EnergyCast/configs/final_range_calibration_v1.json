@@ -1,0 +1,30 @@
+{
+  "experiment": "EXP44_range_calibration",
+  "horizons_s": [1, 5, 10, 30, 60],
+  "levels": [0.8, 0.9, 0.95],
+  "initial_budget_wh": 10,
+  "reserve_wh": 1,
+  "point_model": "Frozen EXP19, unchanged weights and point estimator",
+  "candidates": ["absolute", "prediction_scaled"],
+  "scale_floor_m": 10,
+  "calibration_unit": "One earliest full30/60 eligible origin per flight, chosen before threshold outcome; score available uncensored anchors only",
+  "source_calibration_split": "Original cal flight split; no validation/test labels fitted",
+  "source_validation_split": "Original validation flights; choose method by 90% interval score among passing candidates, then freeze before exposed test evaluation",
+  "estimand": "Conditional distance to simulated threshold among observed uncensored eligible anchor outcomes; no unconditional or physical endurance coverage guarantee",
+  "censoring": "First power gap or recording end; censored outcomes never replaced by endpoints; report [covered_observed/N, (covered_observed+censored)/N] sensitivity bounds",
+  "feedback": "No online adaptation promoted; threshold outcome available at actual crossing or censoring time, never automatically t+60",
+  "selection_horizon_s": 60,
+  "advancement": {
+    "min_validation_coverage_90": 0.85,
+    "min_improvement_over_transformed": 0.1,
+    "max_width_over_validation_median_truth": 4,
+    "min_finite_fraction": 0.9,
+    "max_lower_bound_optimistic_rate": 0.1,
+    "min_positive_lower_fraction": 0.5,
+    "both_directions_required_for_default": true
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 1044,
+  "literature": ["https://proceedings.neurips.cc/paper/2019/file/5103c3584b063c431bd1268e9b5e76fb-Paper.pdf", "https://doi.org/10.1214/23-AOS2276", "https://candes.su.domains/publications/downloads/ConformalSurvivalAnalysis.pdf"],
+  "scope": "Exploratory existing cohorts; no new architecture training or target adaptation"
+}

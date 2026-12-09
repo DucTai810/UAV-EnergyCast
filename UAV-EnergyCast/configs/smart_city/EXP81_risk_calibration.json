@@ -1,0 +1,19 @@
+{
+  "experiment_id": "EXP81_risk_aware_mission_allocation",
+  "directive": "section 9 (module: src/energycast_smartcity/risk_policy.py)",
+  "frozen_before": "any risk factor is fitted and any mission outcome under the risk-aware policy is scored; committed with scripts/smart_city/exp81_risk_calibration.py",
+  "calibration_data": "mission probes on source-development flights of each model direction only (source validation fits, source calibration checks; assertion in code). A probe: at an origin k with a complete window (every 10 s), a UAV at a station receives one synthetic mission drawn from the EXP78 mixes (route class, mission type, service) with the waypoint r x v_ref(source dataset) from the station and the return to the same station; planned point energy = issued 60-s mean power x (2 r / issued mean speed + service) / 3600; true energy = recorded power over the replayed mission (recorded-trajectory continuation, strict gaps; censored probes excluded and counted). Probe seed = 8101.",
+  "risk_factor": "kappa_q = one-sided q-quantile of (true / planned point energy) over evaluable source-validation probes, separately for plans <= 60 s (validated) and > 60 s (extrapolated), per direction and forecast method; q = 0.9 is the primary level fixed a priori; q in [0.5, 0.7, 0.8, 0.9, 0.95, 0.99] produce the risk-coverage curves; kappa is floored at 1.0 (never below the point estimate)",
+  "methods": ["Reliability_Selected", "MovingAverage", "ACEM_Net"],
+  "t_norm": "median planned total duration of the source-validation probes of the Reliability_Selected method (ranking normaliser)",
+  "check": "empirical coverage P(true <= kappa x planned) on source-calibration probes, reported per class; never used to refit",
+  "policy_variants_for_EXP82": {
+    "RiskAware_Selected": "Reliability_Selected forecasts, kappa_0.9, extrapolation allowed and labelled (the primary 'Risk-Aware Mission Management' policy)",
+    "RiskAware_MA": "MovingAverage forecasts, kappa_0.9 (matched: isolates the decision logic from the forecaster)",
+    "RiskAware_ACEM": "ACEM-Net forecasts, kappa_0.9",
+    "RiskAware_Selected_validated_only": "as RiskAware_Selected, EXTRAPOLATION_REQUIRED for plans > 60 s",
+    "RiskAware_Selected_abstain": "as RiskAware_Selected, ABSTAIN when EXP63 reliability flags are raised (policy F behaviour)",
+    "PowerCS_Upper90": "Power-CS planning with the frozen EXP19 90% energy upper bound (existing source-calibrated interval) instead of kappa"
+  },
+  "joint_reliability_note": "kappa is a marginal one-sided factor on total mission energy; it does not give joint mission-level reliability and is not a certified safety margin"
+}

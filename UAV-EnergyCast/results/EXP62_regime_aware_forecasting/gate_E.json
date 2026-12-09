@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-12-04T18:37:23+00:00",
+  "candidate": "ACEM_G",
+  "lock_sha256": "2c9b792e14163beee6aa45d833c92a43b0a0a1d632ccf36bba56463572790050",
+  "E1_LOUO": {
+    "pass_": false,
+    "lower_folds": 2,
+    "folds": 3,
+    "higher_with_ci": [
+      "LOUO_UavR"
+    ]
+  },
+  "E2_LOSO": {
+    "pass_": true,
+    "lower_folds": 3,
+    "folds": 5,
+    "higher_with_ci": []
+  },
+  "E3_cross_dataset": {
+    "pass_": false,
+    "directions": {
+      "AMOVFLY_to_M100D": {
+        "ratio": 0.8589710593223572,
+        "difference": -23.3124912403248,
+        "ci95_low": -28.787296379937064,
+        "ci95_high": -18.08179374977395,
+        "meaningful": true
+      },
+      "M100D_to_AMOVFLY": {
+        "ratio": 1.1711140871047974,
+        "difference": 12.548938099930924,
+        "ci95_low": 2.088149447557403,
+        "ci95_high": 24.033889871690327,
+        "meaningful": false
+      }
+    }
+  },
+  "V6_E": "PARTIAL",
+  "label": "exposed cohorts (fold-test flights scored in V5 EXP57; main target tests scored in V3-V5); scope limited to AMOVFLY UAVs and scenarios and the two datasets; never independent confirmation",
+  "selected_per_direction": {
+    "AMOVFLY_to_M100D": "ACEM_G",
+    "M100D_to_AMOVFLY": "ACEM_G"
+  }
+}

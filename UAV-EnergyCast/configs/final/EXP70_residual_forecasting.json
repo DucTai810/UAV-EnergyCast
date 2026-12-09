@@ -1,0 +1,60 @@
+{
+  "experiment_id": "EXP70_residual_forecasting",
+  "directive": "docs/final_phase/FINAL_MASTER_PROMPT.md sections 3 and 4",
+  "frozen_before": "any EXP70 candidate is fitted or scored; committed with scripts/final/exp70_fit.py before it runs. The evaluation script is committed before any calibration, source-test or target-test prediction of an EXP70 candidate is scored; source-validation selection and the gate inputs are written to a lock first.",
+  "preflight_equivalence": "The historical D_power_only and E_speed_only (EXP53, V5 StandardTCN) already output T*s*softplus((m/s + f)/T) with m, s the 30-s mean and floored std of the target channel: a correction around a 30-s moving average with a local scale. tests/final/test_final_models.py shows that AnchoredForecaster(scale_mode='local') with a 30-s anchor has the same initial weights and outputs. EXP70 therefore isolates single factors instead of introducing residual learning as if it were new.",
+  "hypothesis": "Anchoring the correction at the source-selected moving average (instead of the 30-s mean), or learning it in fixed source units, lowers the 60-s cumulative error relative to the historical anchored TCNs and to the selected MA; and window anchoring itself (historical) beats a direct TCN with global source normalisation. Hypotheses, not expected outcomes.",
+  "data": "energycast_v5.experiment_data.direction_data(direction, 12000, 42): the EXP52/EXP53 directions, original splits, joint_task origins (stride 5 s), 30-s history at 1 Hz, 60 per-second targets; the script asserts identical flight_id and origin_s to EXP53 truth.npz for every split",
+  "inputs": ["power_w", "hspeed_mps", "haccel_mps2", "vspeed_up_mps", "accel_norm_mps2"],
+  "targets": {"power_w": "electrical power P(t+h), W, endpoint", "hspeed_mps": "horizontal ground speed v(t+h), m/s, endpoint (not airspeed, not 3-D speed)"},
+  "integrated_quantities": "E(h) = sum_{k<=h} P_hat(t+k) / 3600 Wh and D(h) = sum_{k<=h} v_hat(t+k) m (delta_t = 1 s, right-endpoint sum; energycast_v5.motion_data.integrate); truth uses the same convention",
+  "anchors_source_selected": {
+    "power_w": {"AMOVFLY_to_M100D": 20, "M100D_to_AMOVFLY": 10, "source": "V4 A3 lock analysis_v4/outputs/A3/A3_ma_selection_source_validation.csv (source-validation energy score), read by energycast_v5.frozen_v4.selected_ma_window"},
+    "hspeed_mps": {"AMOVFLY_to_M100D": 30, "M100D_to_AMOVFLY": 20, "source": "EXP52 results/EXP52_speed_forecasting/<direction>/statistical_selection.json (source-validation 60-s distance MAE)"}
+  },
+  "scale_definitions": {
+    "local": "floored population std of the target channel over the 30-s window (the historical scale; floor = source floor)",
+    "fixed": "one constant per target: population std over source-train windows and all 60 steps of (y - anchor)",
+    "global": "direct comparator: inputs standardised with source-train channel mean/std; output around the source-train target mean with the source-train target std; no per-window anchor"
+  },
+  "output_mapping": "historical temperature-softplus T*s*softplus((b/s + f)/T), T = 0.02, for every neural variant: nonnegative, zero speed reachable, identical constraint for all matched controls; energy and distance are integrated from the final constrained trajectories",
+  "candidates": {
+    "RES_local": {"role": "primary candidate", "scale_mode": "local", "loss": {"point": 1, "integrated": 1}},
+    "RES_fixed": {"role": "co-primary candidate (scale factor)", "scale_mode": "fixed", "loss": {"point": 1, "integrated": 1}},
+    "DIRECT_global": {"role": "matched direct comparator (tests window anchoring itself)", "scale_mode": "global", "loss": {"point": 1, "integrated": 1}},
+    "RES_local_pointwise": {"role": "loss ablation of RES_local: integrated weight 0, pointwise weight held at 1, everything else identical", "scale_mode": "local", "loss": {"point": 1, "integrated": 0}},
+    "RIDGE_residual": {"role": "is a neural correction necessary?", "model": "sklearn Ridge on the flattened window-normalised 30x5 inputs predicting (y - anchor)/s_local per step; alpha in {10, 1000} by the same source-validation score; prediction max(0, anchor + s * output)"}
+  },
+  "not_refitted": {
+    "RES_local hspeed_mps AMOVFLY_to_M100D": "anchor MA30 = window mean, so the candidate is E_speed_only (EXP53) exactly; E's predictions are reused and one seed-42 fit (tag REPRO_E) checks that the final loop reproduces E's weights"
+  },
+  "reused_controls": {
+    "D_power_only / E_speed_only": "EXP53 historical anchored TCNs (Power-TCN / Speed-TCN), same inputs, objective and budget",
+    "L": "EXP52 source-selected learned speed model (family per direction from its source_selection_lock.json)",
+    "ACEM-Net": "EXP61 ACEM_G 3-seed ensemble (historical architectural control; joint model, not matched in task count)",
+    "statistical": "Persistence (current value), MA30, SelectedMA (power: A3 lock window; speed: EXP52 window)"
+  },
+  "training_budget": "configs/v5/EXP52_speed_forecasting.json budget keys, unchanged (batch 256, 480-1600 updates, validation every 80, patience 6 checks, LR halving after 3, clip 5); learning rate in {1e-3, 3e-4} with seed 42 by the single-target source-validation score (standardised cumulative MAE averaged over 1/5/10/30/60 s, macro-flight); seeds 43 and 44 refitted at the chosen rate; the 3-seed ensemble mean is the evaluated model; every seed is reported",
+  "torch": {"threads_per_process": 3, "deterministic_algorithms": true},
+  "evaluation": {
+    "splits": {"validation": "selection and gate (source only)", "calibration": "reported", "source_test": "held-out source flights (exposed in V3-V6: exploratory)", "target_test": "cross-dataset transfer without target adaptation (exposed: exploratory)"},
+    "metrics": "per horizon 1/5/10/30/60 s: endpoint power/speed MAE and per-flight RMSE averaged over flights; cumulative energy (Wh) and distance (m) MAE and per-flight RMSE; signed bias; mean absolute correction |y_hat - anchor|; all macro over flights (each flight weight 1)",
+    "paired_statistics": "per-flight differences on matched origins; flight bootstrap 2000 replicates, seed 7001, percentile 95% CI (97.5% for the two co-primary candidates in the gate)",
+    "diagnostics_only": "strata by the selected MA's realised 60-s error tercile (source-train cut points) and by EXP62 proxy regimes; never used for selection"
+  },
+  "gate_FINAL_R": {
+    "evaluated_on": "source validation only, per direction and target, from the 3-seed ensembles; target-test results cannot change the decision",
+    "R1_window_anchoring": "historical anchored TCN (D or E) vs DIRECT_global: 60-s cumulative MAE ratio <= 0.95 and paired 95% CI upper bound < 0 -> window anchoring supported for that target and direction (descriptive mechanism test)",
+    "R2_candidate_advance": "a co-primary candidate (RES_local or RES_fixed) advances for a target if its 60-s cumulative MAE <= 0.95 x the historical anchored TCN and <= 0.95 x SelectedMA, both paired 97.5% CIs have upper bound < 0, and its mean over the 5 horizons of cumulative MAE is <= 1.02 x the historical TCN; if both advance, the one with the lower source-validation 60-s MAE is selected. RES_local for AMOVFLY-source speed is the historical model and cannot advance over itself",
+    "R3_energy_preservation": "an advanced power candidate must also keep the mean over the 5 horizons of endpoint power MAE <= 1.05 x D_power_only",
+    "decision": "PASS if a candidate advances (R2, and R3 for power) for at least one target in both directions; PARTIAL if in one direction; FAIL otherwise",
+    "reference_thresholds": "5% improvement and 5% degradation are the historical engineering thresholds of V5 gates C/D (configs/v5/EXP53_54_joint_energy_motion.json); 2% is the tolerance for horizon trade-offs. Engineering advancement on source validation is not cross-domain or independent confirmation"
+  },
+  "conditional_follow_ups": {
+    "shared_or_adaptive_residual": "fitted only if R2 advances both targets in the same direction; otherwise recorded NOT RUN",
+    "shrinkage": "fixed-shrinkage vs learned-gate variants only if a candidate advances; otherwise NOT RUN (the EXP24 fixed hybrid is not repeated)",
+    "loss_claim": "the integrated loss is credited only if RES_local beats RES_local_pointwise by >= 5% at 60 s with CI upper < 0 on source validation"
+  },
+  "compute_budget": "15 three-learning-rate-and-seed jobs (5 fits each) + 1 reproduction fit + Ridge, about 76 neural fits of 2-7 min each on the i7-1355U CPU, 3 processes x 3 threads; no hyperparameter search beyond the two learning rates; no extra candidates if results disappoint",
+  "bootstrap": {"replicates": 2000, "seed": 7001}
+}

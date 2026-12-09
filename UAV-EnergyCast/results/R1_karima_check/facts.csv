@@ -1,0 +1,22 @@
+question,source,fact,kind
+split,article p. 8,The data were partitioned into training and testing sets using an 80:20 ratio,"quotation, found"
+split,train.py,labels_length = 3778    # test length,"quotation, found"
+split,train.py,train_size = int((len(df_data)-labels_length) * (1-val_data-test_data)),"quotation, found"
+split,train.py,"df_test = pd.DataFrame(df_data.iloc[train_size+val_size:, :])","quotation, found"
+split,article p. 15,The test was conducted using Flight 177 on 9 July 2019,"quotation, found"
+split,article p. 17,a flight experiment was conducted using Flight 197 on 15 July 2019,"quotation, found"
+split,article p. 18,a heavy flight experiment was conducted using Flight 277 on 24 October 2019,"quotation, found"
+split,evaluate.py,df = pd.read_csv('./dataset/flight_197.csv'),"quotation, found"
+scaling,train.py,scaler = MinMax.fit(df),"quotation, found"
+scaling,evaluate.py,scaler = MinMax.fit(df_data),"quotation, found"
+metric,article p. 15,"Three evaluation metrics are used in this study: the mean squared error (MSE), the mean absolute error (MAE), and the coefficient of determination (R2).","quotation, found"
+metric,article p. 16,the lowest MAE 35.3635 W,"quotation, found"
+horizon,train.py,seq_length = 60         # history data length,"quotation, found"
+horizon,train.py,pred_length = 1         # prediction length,"quotation, found"
+horizon,article p. 9,W = 60 time steps are used as the model’s input.,"quotation, found"
+sampling,article p. 7,Table 2. Flight data availability and sampling interval.,"quotation, found"
+sampling,article p. 7,0.1 s,"quotation, found"
+inputs,train.py,"col = ['wind_speed', 'position_z', 'velocity_y', 'payload', 'power']","quotation, found"
+code public,"repository file list (GitHub API, retrieval 2026-12-08)","https://github.com/zalzakarima/Multi-Dilated-Fourier-Autoformer: train.py, evaluate.py, model/MDFA.py present; prepared data dataset/flight_training.csv and dataset/flight_177.csv, dataset/flight_197.csv, dataset/flight_277.csv; licence file: none",file list
+split,results/EXP24_strong_baselines_v1/MDFA_flight_splits.csv,"their three test flights in our split: flight 177: train, flight 197: train, flight 277: calibration",stored file
+all,configs/v5/EXP52_speed_forecasting.json; MDFA_flight_splits.csv,"flight-level split of the 179 flights (results/EXP24_strong_baselines_v1/MDFA_flight_splits.csv), 27 test flights; 1-s grid, 30-s window, horizons [1, 5, 10, 30, 60] s; macro-flight MAE of endpoint power (W) and cumulative energy (Wh)",this project

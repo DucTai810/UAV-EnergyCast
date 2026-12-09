@@ -1,0 +1,55 @@
+direction,split,budget_wh,combo,stored_in,stored,recomputed,equal
+AMOVFLY_to_M100D,source_test,5,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,3.6571812433107103,3.6571812433107103,True
+AMOVFLY_to_M100D,source_test,5,"CEM-Net power, recorded speed",EXP55 8b,3.988950792798535,3.988950792798535,True
+AMOVFLY_to_M100D,source_test,5,Recorded power and speed,definition,0.0,0.0,True
+AMOVFLY_to_M100D,source_test,10,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,1.981722562222871,1.981722562222871,True
+AMOVFLY_to_M100D,source_test,10,"CEM-Net power, recorded speed",EXP55 8b,2.064434664454992,2.064434664454992,True
+AMOVFLY_to_M100D,source_test,10,Recorded power and speed,definition,0.0,0.0,True
+AMOVFLY_to_M100D,source_test,20,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,0.7127075240993562,0.7127075240993562,True
+AMOVFLY_to_M100D,source_test,20,"CEM-Net power, recorded speed",EXP55 8b,0.7754382634722123,0.7754382634722123,True
+AMOVFLY_to_M100D,source_test,20,Recorded power and speed,definition,0.0,0.0,True
+AMOVFLY_to_M100D,target_test,5,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,8.590369731739063,8.590369731739063,True
+AMOVFLY_to_M100D,target_test,5,"CEM-Net power, recorded speed",EXP55 8b,8.359998111940856,8.359998111940856,True
+AMOVFLY_to_M100D,target_test,5,Recorded power and speed,definition,0.0,0.0,True
+AMOVFLY_to_M100D,target_test,10,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,11.974405785972891,11.974405785972891,True
+AMOVFLY_to_M100D,target_test,10,"CEM-Net power, recorded speed",EXP55 8b,12.94409920491892,12.944099204918919,True
+AMOVFLY_to_M100D,target_test,10,Recorded power and speed,definition,0.0,0.0,True
+AMOVFLY_to_M100D,target_test,20,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,1.138405231171904,1.138405231171904,True
+AMOVFLY_to_M100D,target_test,20,"CEM-Net power, recorded speed",EXP55 8b,1.5306893736254656,1.5306893736254656,True
+AMOVFLY_to_M100D,target_test,20,Recorded power and speed,definition,0.0,0.0,True
+AMOVFLY_to_M100D,validation,5,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,3.810509087654368,3.8105090876543684,True
+AMOVFLY_to_M100D,validation,5,"CEM-Net power, recorded speed",EXP55 8b,4.347845230355592,4.347845230355592,True
+AMOVFLY_to_M100D,validation,5,Recorded power and speed,definition,0.0,0.0,True
+AMOVFLY_to_M100D,validation,10,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,1.548608831727819,1.5486088317278195,True
+AMOVFLY_to_M100D,validation,10,"CEM-Net power, recorded speed",EXP55 8b,1.4724033336452396,1.4724033336452396,True
+AMOVFLY_to_M100D,validation,10,Recorded power and speed,definition,0.0,0.0,True
+AMOVFLY_to_M100D,validation,20,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,0.8215834523802845,0.8215834523802842,True
+AMOVFLY_to_M100D,validation,20,"CEM-Net power, recorded speed",EXP55 8b,0.778515908387924,0.778515908387924,True
+AMOVFLY_to_M100D,validation,20,Recorded power and speed,definition,0.0,0.0,True
+M100D_to_AMOVFLY,source_test,5,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,12.88408482206667,12.88408482206667,True
+M100D_to_AMOVFLY,source_test,5,"CEM-Net power, recorded speed",EXP55 8b,14.039003085958214,14.039003085958214,True
+M100D_to_AMOVFLY,source_test,5,Recorded power and speed,definition,0.0,0.0,True
+M100D_to_AMOVFLY,source_test,10,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,11.141826665176271,11.141826665176271,True
+M100D_to_AMOVFLY,source_test,10,"CEM-Net power, recorded speed",EXP55 8b,12.02072531555663,12.02072531555663,True
+M100D_to_AMOVFLY,source_test,10,Recorded power and speed,definition,0.0,0.0,True
+M100D_to_AMOVFLY,source_test,20,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,0.7427862706067874,0.7427862706067874,True
+M100D_to_AMOVFLY,source_test,20,"CEM-Net power, recorded speed",EXP55 8b,0.7596157569950218,0.7596157569950218,True
+M100D_to_AMOVFLY,source_test,20,Recorded power and speed,definition,0.0,0.0,True
+M100D_to_AMOVFLY,target_test,5,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,6.080618876240619,6.080618876240619,True
+M100D_to_AMOVFLY,target_test,5,"CEM-Net power, recorded speed",EXP55 8b,8.488739054137167,8.488739054137167,True
+M100D_to_AMOVFLY,target_test,5,Recorded power and speed,definition,0.0,0.0,True
+M100D_to_AMOVFLY,target_test,10,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,2.4098376510098016,2.4098376510098016,True
+M100D_to_AMOVFLY,target_test,10,"CEM-Net power, recorded speed",EXP55 8b,2.633052369376272,2.633052369376272,True
+M100D_to_AMOVFLY,target_test,10,Recorded power and speed,definition,0.0,0.0,True
+M100D_to_AMOVFLY,target_test,20,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,1.0187671603766972,1.0187671603766972,True
+M100D_to_AMOVFLY,target_test,20,"CEM-Net power, recorded speed",EXP55 8b,1.111590655077511,1.111590655077511,True
+M100D_to_AMOVFLY,target_test,20,Recorded power and speed,definition,0.0,0.0,True
+M100D_to_AMOVFLY,validation,5,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,40.56054132022955,40.56054132022955,True
+M100D_to_AMOVFLY,validation,5,"CEM-Net power, recorded speed",EXP55 8b,47.505067717760106,47.505067717760106,True
+M100D_to_AMOVFLY,validation,5,Recorded power and speed,definition,0.0,0.0,True
+M100D_to_AMOVFLY,validation,10,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,5.811134299220125,5.811134299220127,True
+M100D_to_AMOVFLY,validation,10,"CEM-Net power, recorded speed",EXP55 8b,6.734025037453867,6.734025037453867,True
+M100D_to_AMOVFLY,validation,10,Recorded power and speed,definition,0.0,0.0,True
+M100D_to_AMOVFLY,validation,20,"ACEM-Net power, recorded speed",EXP63 V6_power_oracle_speed,0.8112605990088644,0.8112605990088654,True
+M100D_to_AMOVFLY,validation,20,"CEM-Net power, recorded speed",EXP55 8b,0.8228533395234877,0.8228533395234877,True
+M100D_to_AMOVFLY,validation,20,Recorded power and speed,definition,0.0,0.0,True

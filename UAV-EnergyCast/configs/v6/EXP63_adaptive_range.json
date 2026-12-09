@@ -1,0 +1,80 @@
+{
+  "experiment_id": "EXP63_adaptive_range",
+  "frozen_before": "any EXP63 selector is fitted, any EXP63 range quantity is computed and the EXP61/62 selection lock is written (committed before the lock)",
+  "question": "Does a lightweight causal reliability mechanism that selects or combines frozen forecasters reduce 60 s distance and Task C error relative to one globally source-selected model, and does the selected V6 range method improve the V5 method on the conditional range tasks?",
+  "experts": {
+    "eligibility": "frozen experts with stored predictions on source validation, calibration and both tests of the direction; nothing is refitted in EXP63",
+    "speed": {
+      "S_V6": "selected V6 forecaster speed (EXP61/62 selection lock, per direction)",
+      "S_E": "V5 E_speed_only (EXP53, V5 independent speed encoder)",
+      "S_J": "V5 CEM-Net G_joint_integrated speed (EXP53)",
+      "S_Downstream": "EXP52 Gate B downstream speed method (V5 application speed method)",
+      "S_MA": "EXP52 SelectedMA speed (source-selected moving average)",
+      "S_Persistence": "constant observed horizontal speed"
+    },
+    "power": {
+      "P_V6": "selected V6 forecaster power if the selected forecaster is multi-task, else D_power_only",
+      "P_D": "V5 D_power_only (EXP53)",
+      "P_J": "V5 CEM-Net G_joint_integrated power (EXP53)",
+      "P_EXP24": "frozen EXP24 StandardTCN ensemble (V4-era frozen forecasting reference, inference only)",
+      "P_MA": "V4 A3-lock SelectedMA power",
+      "P_Constant": "constant observed power (last observed value)"
+    },
+    "not_eligible": "EXP19 frozen V4 application reference: stored predictions exist only on the test splits, so it cannot be a selector expert; it remains the V4 range comparison on the test splits"
+  },
+  "reliability_features": {
+    "regime": "the 10 causal regime descriptors of energycast_v6.regimes (source-train z-scores clipped at +-5; statistics from results/EXP61_adaptive_energy_motion/<direction>/protocol.json)",
+    "disagreement_speed": "standard deviation across the six speed experts of the 60 s cumulative predicted distance divided by (S_V6 predicted 60 s distance + 10 m)",
+    "disagreement_power": "standard deviation across the six power experts of the 60 s cumulative predicted energy divided by (P_V6 predicted 60 s energy + 0.1 Wh)",
+    "reference_level": "log(1 + S_V6 predicted 60 s distance in m) and log(1 + P_V6 predicted 60 s energy in Wh)",
+    "validity": "fraction of finite, non-negative power and speed samples in the 30 s window (all EXP51 joint-task origins are complete by construction; the flag is computed and reported)",
+    "excluded": "future errors at inference, unobserved outcomes, target-test rankings, dataset names or identifiers, future realised power or speed"
+  },
+  "alternatives": {
+    "A1_global": "the selected V6 forecaster for both targets (S_V6, P_V6)",
+    "A2_statistical": "S_MA speed and P_MA power",
+    "A3_fixed_mixture": "per target, w x global + (1 - w) x statistical, w in {0, 0.1, ..., 1.0}, chosen by the lowest macro-flight 60 s cumulative MAE on the selector-training flights",
+    "A4_regime_rule": "per target and per proxy regime (vertical, low_speed, accelerating, decelerating, steady), the expert with the lowest macro-flight 60 s cumulative MAE on the selector-training flights; regimes with fewer than 5 training flights use A1",
+    "A5_learned_gate": "per target, multinomial logistic regression (scikit-learn, L2, C = 1.0, lbfgs, max_iter 2000, standardised features) predicting which of four experts (global, V5 independent, statistical, persistence/constant) has the lowest absolute 60 s cumulative error; the forecast is the probability-weighted mixture of the four expert trajectories",
+    "A6_abstention": "the adaptive policy (A3, A4 or A5 as selected below) with explicit abstention: (i) invalid telemetry in the window, (ii) any regime feature at the +-5 clip (unsupported range), (iii) speed or power disagreement above the 95th percentile of the source-validation values; abstentions are outputs and stay in every denominator (abstention rate, error on answered origins, and the composite error with the A2 statistical fallback reported separately)"
+  },
+  "cross_fitting": {
+    "selector_training_cohort": "source validation flights; the experts were fitted on source train only (validation flights were used by the experts only for learning-rate choice and early stopping, disclosed)",
+    "folds": "5 flight-grouped folds of the source-validation flights (permutation by numpy default_rng(6311)); A3-A5 are fitted on 4 folds and predict the held-out fold; out-of-fold predictions give the decision metrics",
+    "final_policy": "refitted on all source-validation flights and frozen (JSON with parameters and SHA-256) before calibration, test or any range quantity of the V6 methods is scored",
+    "calibration": "untouched by experts and selectors; the frozen policy is reported on it as a second development cohort, and it remains available for EXP64 interval calibration"
+  },
+  "advancement": "per direction, the adaptive policy is the lowest out-of-fold 60 s distance MAE among A3, A4 and A5; it advances to be the V6 range method if its out-of-fold 60 s distance MAE <= 0.95 x A1 with paired flight-bootstrap CI upper bound < 0 AND its out-of-fold 60 s energy MAE <= 1.05 x A1. Otherwise the V6 range method is A1. The EXP24 fixed-hybrid NO-GO result is preserved and not revisited.",
+  "range": {
+    "tasks": "V5 Tasks A-D unchanged (energycast_v5.range_tasks: observed_outcomes, crossing_within, extrapolated_range); Task E NOT_APPLICABLE",
+    "energy_accounting": "A(t) = 0.9 x B - recorded energy spent since recording start; reserve subtracted once (verified in V5 range_tasks.observed_outcomes); origins with A(t) <= 0 are counted as already exhausted",
+    "budgets_wh": [5, 10, 20],
+    "primary": "10 Wh, 10% reserve, Task C distance",
+    "methods": {
+      "V4": "EXP19_frozen power + observed constant speed (test splits only)",
+      "V4_statistical": "SelectedMA power + observed constant speed",
+      "V5_method": "D_power_only + EXP52 downstream speed (V5 Gate E arm)",
+      "V5_independent": "D_power_only + E_speed_only",
+      "V5_CEM_Net": "G_joint_integrated power + speed",
+      "SelectedMA_energy_motion": "SelectedMA power + SelectedMA speed",
+      "V6_selected": "A1",
+      "V6_adaptive": "the adaptive policy (reported whether or not it advances)",
+      "V6_speed_with_V5_power": "D_power_only + S_V6 (power held fixed, isolates speed)",
+      "V6_power_with_V5_speed": "P_V6 + EXP52 downstream speed (speed held fixed, isolates power)",
+      "oracle_power_observed_speed": "recorded power + observed constant speed (diagnostic)",
+      "V6_power_oracle_speed": "P_V6 + recorded speed (diagnostic)",
+      "oracle_both": "recorded power + recorded speed (diagnostic)"
+    },
+    "gate": "V6-F as in configs/v6/V6_gates.json on source-validation threshold-task flights; a direction is evaluable with >= 5 eligible flights at 10 Wh",
+    "censoring_categories": "recording right-censoring (Task D outcome beyond the recording), prediction-horizon truncation (no crossing within 60 s, predicted or observed), missing telemetry (incomplete power prefix), invalid energy accounting (already exhausted), model abstention (Task D power guard; A6 abstention); all denominators reported per split and budget"
+  },
+  "supplementary_protocol_origin_declared_energy": {
+    "status": "exploratory, reported separately, never used for Gate V6-F, frozen here before scoring",
+    "estimand": "horizontal path length travelled until a declared remaining usable energy A is consumed or 60 s elapse (Task C with A declared at the origin)",
+    "A_wh": [1, 2, 4],
+    "rationale": "the V5 threshold task needs a complete power record since recording start, which leaves 1 M100D source-validation flight at 10 Wh (NOT_EVALUABLE). Declaring the remaining usable energy at the origin needs no prefix and covers every joint-task origin. The values give crossings within 60 s for average power between about 60 and 240 W (1 Wh), 120 and 480 W (2 Wh) and 240 and 960 W (4 Wh), which spans the recorded power of both platforms. A is a declared scenario, not a battery measurement; no reserve is applied because A is already the usable remainder.",
+    "metrics": "Task C MAE, signed bias, overestimation rate, mean optimistic error, crossing-detection accuracy, per declared A, all methods above except V4 (EXP19 test-only)"
+  },
+  "bootstrap": {"replicates": 2000, "seed": 6311},
+  "torch_threads": 3
+}

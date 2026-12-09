@@ -1,0 +1,13 @@
+direction,method,role,probes,plannable,evaluable,evaluable_plannable,censored_recording_end,censored_gap,validated_share
+AMOVFLY_to_M100D,ACEM_Net,source_calibration,1611,1584,1143,1143,423,45,0.3106060606060606
+AMOVFLY_to_M100D,ACEM_Net,source_validation,2369,2318,1756,1756,599,14,0.32786885245901637
+AMOVFLY_to_M100D,MovingAverage,source_calibration,1611,1514,1143,1111,423,45,0.32232496697490093
+AMOVFLY_to_M100D,MovingAverage,source_validation,2369,2244,1756,1684,599,14,0.32754010695187163
+AMOVFLY_to_M100D,Reliability_Selected,source_calibration,1611,1523,1143,1115,423,45,0.32042022324359815
+AMOVFLY_to_M100D,Reliability_Selected,source_validation,2369,2249,1756,1688,599,14,0.33659404179635394
+M100D_to_AMOVFLY,ACEM_Net,source_calibration,251,224,47,47,99,105,0.30357142857142855
+M100D_to_AMOVFLY,ACEM_Net,source_validation,396,354,69,69,101,226,0.384180790960452
+M100D_to_AMOVFLY,MovingAverage,source_calibration,251,226,47,44,99,105,0.3185840707964602
+M100D_to_AMOVFLY,MovingAverage,source_validation,396,345,69,61,101,226,0.34492753623188405
+M100D_to_AMOVFLY,Reliability_Selected,source_calibration,251,228,47,46,99,105,0.2982456140350877
+M100D_to_AMOVFLY,Reliability_Selected,source_validation,396,355,69,66,101,226,0.37464788732394366
