@@ -1,5 +1,5 @@
-"""R1, answers at stop G, part 4 (9 Dec 2026): Fig. 1 of the article drawn again as an illustrated workflow, after the authors
-approved the preview of 9 Dec 2026 ("ok tôi duyệt"). Conceptual diagram, not a result; no value is read or changed.
+"""R1 (9 Dec 2026): Fig. 1 of the article drawn again as an illustrated workflow, after the authors approved the preview of
+9 Dec 2026. Conceptual diagram, not a result; no value is read or changed.
 
 Same content as Fig. 1 of results/R1_revised_figures (r1_38), in five numbered steps with a drawn quadrotor:
   01 the UAV is recorded at 1 Hz up to the forecast origin t; the path of the next 1-60 s ends at the threshold distance C;

@@ -11,11 +11,11 @@ these rules are included because a resource cites them or the reproduction check
 - `UAV-EnergyCast/results/EXP57_generalization/fold_paired_flight_bootstrap.csv`: stored fold comparisons that the reproduction check compares with
 - `UAV-EnergyCast/results/EXP92_premium_ui_performance/premium/superseded_runs.jsonl`: timing rows of the two set-aside runs cited in Online Resource 4, S11
 
-Every other file tracked in the repository folders `UAV-EnergyCast/` and `analysis_v4/` is left out (2181 files; 638 are included). The files left out, by reason:
+Every other file tracked in the repository folders `UAV-EnergyCast/` and `analysis_v4/` is left out (2193 files; 654 are included). The files left out, by reason:
 
 | Reason | Files |
 |---|---|
-| result table not cited by Online Resources 1, 2 and 4 (per-call, per-tick, per-seed, profiling or intermediate) | 543 |
+| result table not cited by Online Resources 1, 2 and 4 (per-call, per-tick, per-seed, profiling or intermediate) | 568 |
 | register or note of the project not cited by the article or an Online Resource | 230 |
 | not cited by the resources (outside the packaged experiments) | 181 |
 | per-run raw record | 172 |
@@ -23,17 +23,17 @@ Every other file tracked in the repository folders `UAV-EnergyCast/` and `analys
 | script whose output no Online Resource reports (earlier stages, figures, inventories, packaging) | 149 |
 | run log | 142 |
 | screenshot or capture | 80 |
-| code of the earlier interface of the prototype and of earlier demonstrators, not cited by an Online Resource | 80 |
 | literature notes and copies of source texts of the project (third-party text is not redistributed) | 76 |
 | analysis of the conference stage that the article does not report (only the motivating diagnostic is included) | 69 |
 | per-event, per-episode, per-window or per-origin record | 68 |
+| code of the earlier interface of the prototype and of earlier demonstrators, not cited by an Online Resource | 66 |
 | preflight, release, status or report-writing script, not cited by the article or an Online Resource and not read by the reproduction check | 31 |
 | protocol of a study of an earlier stage that the article does not report (not cited by an Online Resource) | 31 |
 | working notes of the analyses after the main analyses (not cited by an Online Resource) | 31 |
 | environment, manifest or checksum record of an earlier stage or release, not cited by an Online Resource | 31 |
 | test of code of an earlier stage that is not included | 30 |
 | superseded run or trial | 27 |
-| script of the work after the main analyses that writes no file the article or an Online Resource reports (checks, inventories and notes) | 22 |
+| script of the work after the main analyses that writes no file the article or an Online Resource reports (checks, inventories and notes) | 23 |
 | instructions, notes and settings of the project at the top of the repository | 8 |
 | submission draft or internal note | 7 |
 | trial report superseded by CLEAN_ENVIRONMENT_REPRODUCTION_REPORT.md | 2 |

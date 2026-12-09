@@ -12,7 +12,7 @@ ESM_2.csv is a comma-separated file (UTF-8) in long format: one header line, the
 
 | Column | Meaning |
 |---|---|
-| record_type | metadata: the file's own metadata (value in the text column); article_number: a value printed in the article; claim: a condition asserted by the article build (holds = True); result_forecast, result_fold, result_fold_comparison, result_mission, result_mission_difference, result_timing: stored results in long format (one value per row) |
+| record_type | metadata: the file's own metadata (value in the text column); article_number: a value printed in the article, or in a passage of the article moved to Online Resource 1 or 4 (article_ref then names that Online Resource); claim: a condition asserted by the article build (holds = True); result_forecast, result_fold, result_fold_comparison, result_mission, result_mission_difference, result_timing: stored results in long format (one value per row) |
 | record_id | stable identifier: the article key, the claim identifier, or the identifying fields of the source row joined by | |
 | study_block | study block of Table 3 of the article (1-10); empty for article numbers and claims |
 | experiment | original experiment identifier of the result folder (EXP57, EXP62, EXP82, EXP84) or final_phase (the five-horizon matrix re-scored from the stored predictions of the earlier stages; nothing refitted). Online Resource 1, S9.4, and Online Resource 4, S10, map identifiers to the article's names |
@@ -35,7 +35,7 @@ ESM_2.csv is a comma-separated file (UTF-8) in long format: one header line, the
 | exposure | when the cohort was first scored: development cohorts (validation, calibration) or test cohorts scored in earlier stages (exposed); empty where not applicable |
 | evidence_status | decision cohort (frozen criteria were decided on it), exploratory (exposed cohort; descriptive), measurement (timing on one laptop), article value or build check |
 | article_ref | where the value is reported: table or figure of the article and section of Online Resource 1 or 4 |
-| text | plain text: for article numbers the printed text (where the article's passage is longer than 200 characters, an excerpt that ends at a whole word, marked with an ellipsis) or, for the rows read from the fact sheet, the row's statement; for claims the asserted statement |
+| text | plain text: for article numbers the printed text (where the article's passage is longer than 200 characters, an excerpt that ends at a whole word, marked with an ellipsis) or, for the rows read from the fact sheet, the row's statement; "paragraph" (or "table", or the figure file) where the row gives the sources of a whole passage (table, figure); a table or section of Online Resource 1 or 4 is named with its resource ("Table S40 of Online Resource 1"), also where that Online Resource prints the passage; for claims the asserted statement |
 | holds | claims only: True if the condition held when the article was built (the build stops otherwise) |
 | source_file | the stored files the value is read from: one or more repository paths, separated by "; "; each is in Online Resource 3 or listed in its EXCLUSIONS.md; the rows read from the fact sheet (results/R1_author_pack_final/fact_sheet.csv) have the selector id = <row id> |
 | source_sha256 | first 16 hex digits of the SHA-256 of each file of source_file, in the same order and separated by "; " (the repository file; where the copy in Online Resource 3 differs, the selector says so) |

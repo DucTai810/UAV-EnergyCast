@@ -4,7 +4,7 @@ Article: Forecasting Ground Speed as Well as Power for Short-Horizon Energy–Di
 Journal: Journal of Intelligent & Robotic Systems
 Authors: Hoang Duc Tai, Phan Tan Nhat Truong, Quach The Duong, Thu Le (FPT University, Ho Chi Minh City, Vietnam)
 Corresponding author: Hoang Duc Tai, ductaiph810@gmail.com
-Repository: https://github.com/DucTai810/UAV-EnergyCast, tag v1.1-jint-submission (archived on Zenodo; DOI in the article)
+Repository: https://github.com/DucTai810/UAV-EnergyCast, tag v1.2-jint-submission (archived on Zenodo; DOI in the article)
 
 This archive has the layout of the authors' repository (https://github.com/DucTai810/UAV-EnergyCast): the project folder `UAV-EnergyCast/` and, in
 `analysis_v4/`, the motivating diagnostic of the article's introduction. Paths printed under the tables of Online Resources 1
@@ -14,7 +14,7 @@ be moved.
 
 | Folder or file | Content |
 |---|---|
-| `results/EXP51...` to `results/EXP95...`, `results/final_phase/`, `results/R1_...` | decision files (gates) and summaries of every stage and every result file that Online Resources 1, 2 and 4 cite (369 files); the other per-run tables are not included (EXCLUSIONS.md) |
+| `results/EXP51...` to `results/EXP95...`, `results/final_phase/`, `results/R1_...` | decision files (gates) and summaries of every stage and every result file that Online Resources 1, 2 and 4 cite (371 files); the other per-run tables are not included (EXCLUSIONS.md) |
 | `results/R1_reference_records_g1b/` | every reference of the article with its DOI or arXiv identifier and the record it was checked against. Every reference was checked against its DOI record (Crossref or DataCite) or, where the reference gives no DOI, against its OpenAlex or arXiv record or its publisher's page; the page of the dataset repository [59] was checked to resolve. |
 | `configs/v5`, `configs/v6`, `configs/final`, `configs/smart_city` | frozen protocols, each committed before the outcomes it judges (of the protocols at the top of `configs/`, five are included because a study reported in the article or in Online Resource 1 uses them: `ardulogs_mapping_v1.json`, `final_mission_protocol_v1.json`, `final_range_calibration_v1.json`, `idf_confirmation_mapping_v1.json`, `independent_range_protocol_v1.json`; the other 32 belong to studies of earlier stages that the article does not report and are not included; EXCLUSIONS.md) |
 | `configs/r1/R1_baselines.json`, `configs/r1/R1_headline_family.json` | the two protocol files written after the main analyses (provenance below; commit times in Online Resource 1, Table S11) |
@@ -22,7 +22,7 @@ be moved.
 | `docs/final_phase/` | registers that the resources cite: `02_historical_exposure_registry.csv`, `07_negative_results_and_not_run_register.md`, `MANUSCRIPT_EXPERIMENT_MAPPING.csv`, `MANUSCRIPT_MODEL_MAPPING.csv` |
 | `src/`, `scripts/`, `tests/`, `web/smart_city/` | analysis code, study scripts, tests, server and redesigned interface of the prototype (MIT licence); in `scripts/r1/` and `scripts/polish/`, the scripts that wrote the result files of the analyses after the main analyses and of the redesigned interface; preflight, release and report-writing scripts are not included (EXCLUSIONS.md) |
 | `../analysis_v4/` | the diagnostic of Online Resource 1, Section S1 (Power-CS pipeline): its result table, the two tables its script reads, the script and its helper |
-| `pyproject.toml`, `requirements*.txt`, `reproducibility/` | software environment (222 code, test and environment files in all) |
+| `pyproject.toml`, `requirements*.txt`, `reproducibility/` | software environment (236 code, test and environment files in all) |
 | `ESM_2_data_dictionary.md` | columns of Online Resource 2 |
 | `MODEL_AND_EXPERIMENT_INDEX.md` | experiment folders and the studies of the article |
 | `DATA_ACCESS.md`, `THIRD_PARTY_NOTICES.md`, `EXCLUSIONS.md` | where the data come from, what is not distributed and why |
@@ -49,7 +49,7 @@ Protocols of earlier stages that a reported study uses, included exactly as comm
 
 7 passages in 4 included files keep the wording of the project's internal management checklists: 5 in the frozen protocols `configs/final/final_gate_rules.json`, `configs/smart_city/acceptance_criteria.json` and `configs/v6/V6_gates.json`, and 2 in the frozen script `scripts/v5/exp60_synthesis.py`. These files are kept byte-identical to the repository; their SHA-256 values are listed in SHA256SUMS.txt.
 
-The files in `configs/r1/` and the scripts in `scripts/r1/` are also included exactly as committed (two docstrings of the
+The files in `configs/r1/` and the scripts in `scripts/r1/` are also included exactly as committed (three docstrings of the
 scripts were shortened, code unchanged), so they keep the working wording of the time they were written: "revision" for the work after the main analyses, decision points of the authors named "checkpoint", work items named
 "WP", the authors' working rules R1 to R12, the names of the authors' internal notes that asked for a step, and the path
 of an internal citation log that is not distributed. The
